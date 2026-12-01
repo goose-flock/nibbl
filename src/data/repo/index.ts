@@ -7,6 +7,7 @@ import { createEntryRepo } from './entry'
 import { createFoodRepo } from './food'
 import { createDayRepo } from './day'
 import { createInboxRepo } from './inbox'
+import { createLocalRepo } from './local'
 import { createOffCacheRepo } from './offCache'
 import { createSavedMealRepo } from './savedMeal'
 import { createScanRepo } from './scan'
@@ -26,6 +27,7 @@ export function createRepos(db: Db, opts?: RepoOptions) {
     offCache: createOffCacheRepo(db, opts),
     scans: createScanRepo(db, opts),
     inbox: createInboxRepo(db, opts),
+    local: createLocalRepo(db, opts),
     settings: createSettingRepo(db, opts),
   }
 }
@@ -36,6 +38,7 @@ export * from './day'
 export * from './entry'
 export * from './food'
 export * from './inbox'
+export * from './local'
 export * from './offCache'
 export * from './savedMeal'
 export * from './scan'

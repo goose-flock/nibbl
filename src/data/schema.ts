@@ -199,6 +199,18 @@ CREATE TABLE setting (
 );
 `,
   },
+  {
+    version: 2,
+    name: 'local_kv',
+    sql: `
+-- ── Local key/value state: never synced, never exported (the flock inbox: accepted senders, held events).
+CREATE TABLE local_kv (
+  id TEXT PRIMARY KEY,
+  value TEXT NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+`,
+  },
 ]
 
 export const LATEST_VERSION = MIGRATIONS[MIGRATIONS.length - 1].version
@@ -206,5 +218,5 @@ export const LATEST_VERSION = MIGRATIONS[MIGRATIONS.length - 1].version
 /** Tables in the schema, in creation order (tests and docs read this). */
 export const TABLES = [
   'food', 'off_product', 'meal_entry', 'water_entry', 'target', 'target_adjustment',
-  'saved_meal', 'saved_meal_item', 'scan_event', 'event_inbox', 'setting',
+  'saved_meal', 'saved_meal_item', 'scan_event', 'event_inbox', 'setting', 'local_kv',
 ] as const

@@ -138,14 +138,11 @@ export default function YouScreen() {
       <View style={{ marginTop: space[24] }}>
         <NavRow label="Target" value={values.target} onPress={() => router.push(toTargets())} />
         <NavRow label="Protein" value={values.protein} onPress={() => router.push(toTargets())} />
-        {/* Hidden in release builds until a transport delivers training events (docs/events.md). */}
-        {__DEV__ ? (
-          <NavRow
-            label="Training adds to target"
-            sub="From Repr and Runr, on this phone"
-            right={<Switch value={training} onChange={(v) => void setTrainingOn(v)} accessibilityLabel="Training adds to target" tone="ink" />}
-          />
-        ) : null}
+        <NavRow
+          label="Training adds to target"
+          sub="From Repr and Runr, on this phone"
+          right={<Switch value={training} onChange={(v) => void setTrainingOn(v)} accessibilityLabel="Training adds to target" tone="ink" />}
+        />
       </View>
 
       <View style={{ marginTop: space[24], gap: space[8] }}>

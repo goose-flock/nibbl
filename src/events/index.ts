@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Additional permission: see ADDITIONAL-PERMISSION.md
 
-import { parseEnvelope, validateFlockEvent, type RunCompletedEvent, type SessionFinishedEvent } from '@goose/flock-events'
+import { parseEnvelope, validateFlockEvent, type MealCookedEvent, type RunCompletedEvent, type SessionFinishedEvent } from '@goose/flock-events'
 import type { Repos } from '../data/repo'
 import { dayOf } from '../domain/date'
 import { isUsableProfile } from '../domain/estimate'
 import type { Adjustment } from '../domain/targets'
 import { readGoal } from './goal'
+import { handleMealCooked } from './meal'
 import { decideReprAdjustment, type SkipReason } from './repr'
 import { defaultTrainingAdjust, type ReprSessionFinishedPayload, type TrainingAdjustConfig, type TrainingSource } from './types'
 
@@ -16,8 +17,9 @@ export { readGoal } from './goal'
 
 export type HandleResult =
   | { status: 'applied'; adjustmentId: string; kcal: number; date: string }
+  | { status: 'logged'; entryId: string; kcal: number; date: string; updated: boolean }
   | { status: 'duplicate' }
-  | { status: 'ignored'; reason: SkipReason | 'unknown_type' | 'not_handled' }
+  | { status: 'ignored'; reason: SkipReason | 'unknown_type' | 'no_estimate' }
   | { status: 'rejected'; reason: string }
 
 /** A Repr `run` session and a runr run that are the same run are counted once when their start times are this close. */
@@ -63,8 +65,9 @@ function isSameRun(a: Adjustment, s: Source): boolean {
 
 /**
  * Apply one flock event. Safe to call twice with the same event (the inbox remembers it) and with
- * garbage (it is rejected, never thrown). Handles `repr.session.finished` and `runr.run.completed`: one target
- * adjustment per session or run, and a run that both apps report is counted once. Everything else is `ignored`.
+ * garbage (it is rejected). A database error is thrown, so the inbox retries. Handles `repr.session.finished` and
+ * `runr.run.completed` (one target adjustment per session or run, a run both apps report is counted once) and
+ * `recpy.meal_cooked` (one diary entry per cook). Everything else is `ignored`.
  */
 export async function handleFlockEvent(repos: Repos, input: unknown, o: { now?: number } = {}): Promise<HandleResult> {
   const now = o.now ?? Date.now()
@@ -84,11 +87,11 @@ export async function handleFlockEvent(repos: Repos, input: unknown, o: { now?: 
     return { status: 'rejected', reason }
   }
   const ev = checked.event
+  if (ev.type === 'recpy.meal_cooked') return handleMealCooked(repos, ev as MealCookedEvent, input, now)
   if (ev.type !== 'repr.session.finished' && ev.type !== 'runr.run.completed') {
-    // recpy.meal_cooked is not handled yet; the others are not for Nibbl.
-    const reason = ev.type === 'recpy.meal_cooked' ? 'not_handled' : 'unknown_type'
-    await repos.inbox.record({ id, type, payload: input, status: 'ignored', result: { reason } })
-    return { status: 'ignored', reason }
+    // The other event types are not for Nibbl.
+    await repos.inbox.record({ id, type, payload: input, status: 'ignored', result: { reason: 'unknown_type' } })
+    return { status: 'ignored', reason: 'unknown_type' }
   }
 
   const s: Source = ev.type === 'repr.session.finished'

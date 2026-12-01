@@ -9,6 +9,7 @@ import * as SplashScreen from 'expo-splash-screen'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { AppProvider, ThemeProvider, useAppFonts } from '@goose/ui-native'
 import { fontFamily, paper } from '@goose/tokens'
+import { FlockInbox } from '../features/flock/FlockInbox'
 import { DataProvider, bootstrapData, type AppData } from './_db'
 
 // A link straight into a sub-screen still has Today underneath, so Back goes somewhere.
@@ -72,6 +73,7 @@ export default function Layout() {
         {/* Screens read useTheme() above their own <Screen>; without this the fallback is the dark palette on paper. */}
         <ThemeProvider mode="theme">
         <DataProvider value={data}>
+          <FlockInbox />
           <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: ground } }}>
             <Stack.Screen name="(tabs)" />
             <Stack.Screen name="day/[date]" />

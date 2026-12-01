@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Additional permission: see ADDITIONAL-PERMISSION.md
 
-import { useCallback, useRef, useState, type ComponentProps, type RefObject } from 'react'
+import { useCallback, useEffect, useRef, useState, type ComponentProps, type RefObject } from 'react'
 import { AppState, Pressable, ScrollView, Text, View, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native'
 import { useFocusEffect, useRouter } from 'expo-router'
 import { Body, ChevronRight, Egg, Figure, Label, Mark, Pill, Screen, Sheet, Slab, tick, useTheme } from '@goose/ui-native'
@@ -21,6 +21,7 @@ import { amountText } from '../portion/amount'
 import { loadToday, logRow, todayCount, type TodayRow, type TodayView } from './load'
 import { waterAddText, waterText, type MealGroup } from './model'
 import { handleError } from '../common/errors'
+import { onFlockApplied } from '../../events/changed'
 
 const EGG_GAP = 6
 /** Water eggs share one row: 14 px when they fit, smaller for a long day, never wrapping. */
@@ -68,6 +69,9 @@ export function TodayScreen({ date, inTabs = true }: { date?: string; inTabs?: b
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [load]),
   )
+
+  // A flock event was applied (a training adjustment, a cooked meal): read again.
+  useEffect(() => onFlockApplied(() => void load()), [load])
 
   const clearAdded = useCallback(() => {
     undo.clear()
