@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Additional permission: see ADDITIONAL-PERMISSION.md
 
+import type { MealEntry } from '../../data/repo/entry'
 import type { Food } from '../../data/repo/food'
 import type { FoodDraft } from '../../domain/types'
 import { joinOr, shortDate } from './format'
@@ -66,4 +67,14 @@ export function sourceWords(f: Food | FoodDraft): string {
   if (f.source === 'custom' && typeof prov.from === 'string') words += ' · edited by you'
   else if (prov.editedByUser === true) words += ' · edited by you'
   return words
+}
+
+/**
+ * Where a diary entry came from, for the line under the name on its detail page. An entry from another app says so
+ * ("From Recpy, an estimate", the same fact the diary row's note gives); otherwise the stored food's source, or
+ * "Entered by you" when the entry has no food behind it.
+ */
+export function entrySourceWords(e: Pick<MealEntry, 'source'>, stored: Food | null): string {
+  if (e.source === 'event') return 'From Recpy, an estimate'
+  return stored ? sourceWords(stored) : 'Entered by you'
 }

@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from 'vitest'
 import type { FoodDraft } from '../../../domain/types'
-import { sourceWords } from '../source'
+import { entrySourceWords, sourceWords } from '../source'
 
 const n = { kcal: 100, protein_g: 1, carbs_g: 1, fat_g: 1, fiber_g: null, sugar_g: null, sat_fat_g: null, sodium_mg: null }
 const draft = (o: Partial<FoodDraft>): FoodDraft => ({ source: 'custom', name: 'x', baseUnit: 'g', basisAmount: 100, nutrients: n, ...o })
@@ -30,5 +30,15 @@ describe('sourceWords', () => {
     expect(sourceWords(draft({ source: 'off', complete: false, provenance: { missing: ['energy', 'protein', 'fat'] } }))).toBe('Open Food Facts · no energy, protein or fat listed')
     expect(sourceWords(draft({ source: 'off', complete: false }))).toBe('Open Food Facts · some values not listed')
     expect(sourceWords(draft({ source: 'custom', provenance: { from: 'generic:usda:170000' } }))).toBe('USDA · edited by you')
+  })
+})
+
+describe('entrySourceWords', () => {
+  it('says an entry came from Recpy, as an estimate', () => {
+    expect(entrySourceWords({ source: 'event' }, null)).toBe('From Recpy, an estimate')
+  })
+
+  it('keeps "Entered by you" for entries with no food behind them', () => {
+    expect(entrySourceWords({ source: 'manual' }, null)).toBe('Entered by you')
   })
 })

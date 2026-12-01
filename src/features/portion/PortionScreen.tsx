@@ -19,7 +19,7 @@ import { MacroCells } from '../common/MacroCells'
 import { TopBar } from '../common/TopBar'
 import { handleError } from '../common/errors'
 import { slotName, slotOr, thousands } from '../common/format'
-import { sourceWords } from '../common/source'
+import { entrySourceWords, sourceWords } from '../common/source'
 import { handoffUndo, makeUndo } from '../common/undo'
 import { toDay, toFood, toNewFood } from '../routes'
 import { foodLike, prefillAmount, type FoodLike } from './amount'
@@ -77,7 +77,7 @@ export function PortionScreen({ pick, entry, date: dateParam, slot: slotParam }:
           const food: FoodLike = { name: e.name, baseUnit: e.unit as FoodLike['baseUnit'], basisAmount: e.quantity, nutrients: e.nutrients, portions, complete: stored?.complete, provenance: stored?.provenance }
           const p = e.portionLabel ? portions.find((x) => x.label === e.portionLabel) ?? null : null
           if (!live) return
-          setLoaded({ food, stored, pick: null, entry: e, name: e.name, source: stored ? sourceWords(stored) : 'Entered by you', lastQuantity: e.quantity })
+          setLoaded({ food, stored, pick: null, entry: e, name: e.name, source: entrySourceWords(e, stored), lastQuantity: e.quantity })
           setMode(p && e.portionCount ? 'portion' : food.baseUnit === 'serving' ? 'portion' : 'grams')
           setPortion(p ?? portions[0] ?? null)
           setCount(e.portionCount ?? (food.baseUnit === 'serving' ? e.quantity : 1))
