@@ -38,7 +38,7 @@ export function MacroRow({ protein, carbs, fat }: MacroRowProps) {
             accessibilityLabel={`${label} ${m.atLeast ? 'at least ' : ''}${Math.round(m.grams)}${m.target ? ` of ${Math.round(m.target)}` : ''} grams`}
           >
             <Figure size="list" weight="medium" value={`${m.atLeast ? '≥ ' : ''}${Math.round(m.grams)}`} unit={m.target ? `/ ${Math.round(m.target)} G` : 'G'} />
-            <Label tone="ink2" style={{ marginTop: 6 }}>{label}</Label>
+            <Label tone="ink2" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={{ marginTop: 6 }}>{label}</Label>
             {ratio !== null ? (
               <View style={{ height: 2, backgroundColor: palette.hair, marginTop: 8 }}>
                 <View style={{ height: 2, width: `${Math.round(Math.min(1, Math.max(0, ratio)) * 100)}%`, backgroundColor: ratio > 1 ? palette.ink : accent }} />

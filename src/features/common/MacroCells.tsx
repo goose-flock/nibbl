@@ -17,7 +17,7 @@ export interface MacroCellsProps {
 
 const grams = (v: number | null): string => (v === null ? '—' : String(Math.round(v * 10) / 10))
 
-/** Portion: four readout cells, kcal, protein, carbs, fat (28 figures, G units), between two hairlines. */
+/** Portion: four readout cells (a label never wraps: it shrinks to fit its cell), kcal, protein, carbs, fat (28 figures, G units), between two hairlines. */
 export function MacroCells({ kcal, protein, carbs, fat, kcalAtLeast }: MacroCellsProps) {
   const { palette } = useTheme()
   const cells: [string, string, string | undefined][] = [
@@ -33,10 +33,10 @@ export function MacroCells({ kcal, protein, carbs, fat, kcalAtLeast }: MacroCell
           key={label}
           accessible
           accessibilityLabel={`${label} ${v}${unit ? ' grams' : ''}`}
-          style={{ flex: 1, minWidth: 0, paddingVertical: 12, paddingLeft: i ? 12 : 0, borderLeftWidth: i ? 1 : 0, borderLeftColor: palette.hair }}
+          style={{ flex: 1, minWidth: 0, paddingVertical: 12, paddingLeft: i ? 10 : 0, borderLeftWidth: i ? 1 : 0, borderLeftColor: palette.hair }}
         >
           <Figure size="list" weight="medium" value={v} unit={unit} />
-          <Label tone="ink2" style={{ marginTop: 6 }}>{label}</Label>
+          <Label tone="ink2" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={{ marginTop: 6 }}>{label}</Label>
         </View>
       ))}
     </View>
