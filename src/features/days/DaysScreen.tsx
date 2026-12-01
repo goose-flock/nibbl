@@ -1,0 +1,99 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Additional permission: see ADDITIONAL-PERMISSION.md
+
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { AppState, Pressable, View } from 'react-native'
+import { router, useFocusEffect } from 'expo-router'
+import { Body, Figure, Label, Mark, Screen, useTheme } from '@goose/ui-native'
+import { space } from '@goose/tokens'
+import { useRepos } from '../../app/_db'
+import { dayOf } from '../../domain/date'
+import { toDay } from '../routes'
+import { DaysChart } from './DaysChart'
+import { loadDays } from './data'
+import { dayLabel, dayList, lastSevenDates, thousands, weekModel, type DayInput } from './model'
+
+/** `/days` (`09-days`, top half): opens on the 7-day average against the target, neutral bars, then the last 30 days. */
+export default function DaysScreen() {
+  const repos = useRepos()
+  const { palette } = useTheme()
+  const [days, setDays] = useState<DayInput[] | null>(null)
+  const [today, setToday] = useState(() => dayOf(Date.now()))
+  const gen = useRef(0)
+
+  const refresh = useCallback(() => {
+    const t = dayOf(Date.now())
+    const g = ++gen.current
+    void loadDays(repos, t).then((d) => {
+      if (g !== gen.current) return
+      setToday(t)
+      setDays(d)
+    })
+  }, [repos])
+
+  // Re-read on focus and when the app returns to the foreground (midnight passes).
+  useFocusEffect(refresh)
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (s) => s === 'active' && refresh())
+    return () => sub.remove()
+  }, [refresh])
+
+  const seven = new Set(lastSevenDates(today))
+  const week = days ? weekModel(days.filter((d) => seven.has(d.date))) : null
+  const list = days ? dayList(days) : []
+  const empty = days != null && list.length === 0
+
+  return (
+    <Screen scroll>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[12], paddingTop: space[16] }}>
+        <Mark size={20} color={palette.ink} />
+        <Label color={palette.ink}>{dayLabel(today)}</Label>
+      </View>
+      {empty ? (
+        <View style={{ paddingTop: space[48] }}>
+          <Body tone="ink2">Days you log show up here.</Body>
+        </View>
+      ) : week ? (
+        <>
+          <View style={{ marginTop: space[24] }}>
+            <Label>Last 7 days, not counting today</Label>
+          </View>
+          {week.average != null ? (
+            <View style={{ marginTop: space[8] }}>
+              <Figure size="current" value={`${week.atLeast ? '≥ ' : ''}${thousands(week.average)}`} unit="KCAL A DAY" steps={[104, 88, 72]} />
+            </View>
+          ) : (
+            <View style={{ marginTop: space[8] }}>
+              <Body tone="ink2">Nothing logged in the last 7 days.</Body>
+            </View>
+          )}
+          {week.line ? <Body tone="ink2" style={{ marginTop: space[4] }}>{week.line}</Body> : null}
+          {week.loggedLine ? <Body size="secondary" tone="ink3" style={{ marginTop: space[4] }}>{week.loggedLine}</Body> : null}
+          {week.average != null ? <DaysChart days={week.days} max={week.max} target={week.target} /> : null}
+          <View style={{ marginTop: space[32] }}>
+            <Label>Last 30 days</Label>
+          </View>
+          <View style={{ marginTop: space[8] }}>
+            {list.map((r) => (
+              <Pressable
+                key={r.date}
+                onPress={() => router.push(toDay(r.date))}
+                accessibilityRole="button"
+                accessibilityLabel={`${r.label}, ${r.atLeast ? 'at least ' : ''}${thousands(r.kcal)} kcal${r.diff ? `, ${r.diff} from target` : ''}`}
+                style={{ flexDirection: 'row', alignItems: 'center', minHeight: 56, borderTopWidth: 1, borderTopColor: palette.hair2, gap: space[12] }}
+              >
+                <View style={{ flex: 1 }}>
+                  <Body>{r.label}</Body>
+                </View>
+                {r.diff ? <Body tone="ink2">{r.diff}</Body> : null}
+                <View style={{ minWidth: 84, alignItems: 'flex-end' }}>
+                  <Figure size="list" value={`${r.atLeast ? '≥ ' : ''}${thousands(r.kcal)}`} />
+                </View>
+              </Pressable>
+            ))}
+          </View>
+        </>
+      ) : null}
+    </Screen>
+  )
+}

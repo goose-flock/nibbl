@@ -1,0 +1,45 @@
+# name | portion label | portion grams | ingredients as fdcId:grams;... (raw weights, whole recipe) | cooked weight / ingredient weight | (ingredient names, for the reader)
+# Recipe estimates for typical home cooking across Europe, computed from USDA ingredients (src/data/generic/build.ts, computeDish).
+Goulash | 1 bowl | 350 | 169493:600;170000:300;170108:150;170459:30;171329:15;169230:10;171025:25;170026:300;170393:100 | 1.08 | beef chuck, onion, pepper red, tomato paste, paprika, garlic, sunflower oil, potato, carrot
+Lasagne | 1 slice | 300 | 171796:400;170000:100;170393:50;170051:400;170459:30;169736:200;171265:500;173410:50;168936:50;170848:40;170847:150;171413:20 | 0.98 | beef mince, onion, carrot, tomato canned, tomato paste, pasta dry, milk, butter, flour, parmesan, mozzarella, olive oil
+Spaghetti bolognese | 1 plate | 400 | 169736:320;171796:400;170000:100;170393:50;169988:50;170051:400;170459:30;171413:20;169230:10;174833:100 | 1.29 | pasta dry, beef mince, onion, carrot, celery, tomato canned, tomato paste, olive oil, garlic, red wine
+Spaghetti with tomato sauce | 1 plate | 350 | 169736:320;170051:400;170000:100;171413:30;169230:10;170848:30 | 1.55 | pasta dry, tomato canned, onion, olive oil, garlic, parmesan
+Spaghetti carbonara | 1 plate | 300 | 169736:320;171287:150;170848:80;168277:150 | 1.72 | pasta dry, egg, parmesan, bacon
+Macaroni and cheese | 1 bowl | 300 | 169736:250;328637:200;171265:400;173410:40;168936:30 | 1.39 | pasta dry, cheddar, milk, butter, flour
+Doner kebab | 1 kebab | 350 | 171796:60;174370:60;174915:80;169248:30;170457:40;170000:20;169977:20;171284:40;171413:5;169230:2 | 0.9 | beef mince, lamb mince, pita, lettuce, tomato, onion, cabbage red, yogurt, olive oil, garlic
+Kofta kebab | 2 skewers | 200 | 171796:200;174370:100;170000:60;170416:15;174928:20;171287:25;170923:2;171413:10 | 0.8 | beef mince, lamb mince, onion, parsley, breadcrumbs, egg, cumin, olive oil
+Chili con carne | 1 bowl | 350 | 171796:500;173740:400;170051:400;170000:150;170108:100;169230:10;171319:8;170923:5;171413:15;170459:30 | 0.96 | beef mince, kidney beans, tomato canned, onion, pepper red, garlic, chili powder, cumin, olive oil, tomato paste
+Moussaka | 1 portion | 300 | 169228:600;174370:400;170000:150;170051:400;171413:60;171265:400;173410:40;168936:40;171287:100;170848:30 | 0.85 | eggplant, lamb mince, onion, tomato canned, olive oil, milk, butter, flour, egg, parmesan
+Paella | 1 plate | 350 | 168877:300;173627:300;174210:200;174223:100;170108:100;170016:100;170457:150;170000:100;171413:50;169230:10;171329:5 | 1.35 | rice white, chicken thigh, shrimp, squid, pepper red, peas, tomato, onion, olive oil, garlic, paprika
+Mushroom risotto | 1 bowl | 300 | 168879:300;170000:100;173410:60;170848:60;174110:100;171413:20;169251:200 | 1.76 | rice arborio, onion, butter, parmesan, white wine, olive oil, mushroom
+Shepherd's pie | 1 portion | 350 | 174370:500;170000:150;170393:150;170016:100;170459:30;168936:15;170026:800;173410:50;171265:100 | 0.94 | lamb mince, onion, carrot, peas, tomato paste, flour, potato, butter, milk
+Pork schnitzel | 1 piece | 180 | 168286:150;171287:30;168936:15;174928:30;171025:20 | 0.85 | pork loin, egg, flour, breadcrumbs, sunflower oil
+Ratatouille | 1 bowl | 250 | 169228:300;169291:300;170108:200;170457:400;170000:150;171413:50;169230:10 | 0.7 | eggplant, zucchini, pepper red, tomato, onion, olive oil, garlic
+Pierogi | 5 pieces | 200 | 168936:300;171287:50;170026:400;172179:200;170000:100;173410:40 | 1.08 | flour, egg, potato, cottage cheese, onion, butter
+Shakshuka | 1 portion | 350 | 171287:300;170051:800;170000:200;170108:200;171413:40;169230:10;170923:5;171329:5 | 0.8 | egg, tomato canned, onion, pepper red, olive oil, garlic, cumin, paprika
+Dal | 1 bowl | 300 | 174284:300;170000:150;170457:200;171025:30;170924:10;169231:15;169230:10;172231:3 | 2.41 | red lentils, onion, tomato, sunflower oil, curry powder, ginger, garlic, turmeric
+Chicken curry | 1 portion | 350 | 173627:600;170000:200;170457:200;170173:200;171025:30;170924:15;169231:20;169230:10 | 0.92 | chicken thigh, onion, tomato, coconut milk, sunflower oil, curry powder, ginger, garlic
+Chicken tikka masala | 1 portion | 350 | 171077:600;171284:150;170459:60;170859:100;170000:200;173410:30;170924:15;169231:20;169230:10;170051:200 | 0.85 | chicken breast, yogurt, tomato paste, cream, onion, butter, curry powder, ginger, garlic, tomato canned
+Beef stew | 1 bowl | 350 | 169493:600;170000:150;170393:250;170026:400;169988:50;170459:30;168936:20;174833:150;171025:20 | 1.06 | beef chuck, onion, carrot, potato, celery, tomato paste, flour, red wine, sunflower oil
+Fish and chips | 1 plate | 450 | 171955:200;168936:60;171287:50;171025:60;170026:350;171265:60 | 0.75 | cod, flour, egg, sunflower oil, potato, milk
+Roast chicken with potatoes | 1 plate | 450 | 171447:500;170026:500;171413:20;169230:5 | 0.75 | chicken whole, potato, olive oil, garlic
+Spanish omelette | 1 slice | 150 | 170026:500;171287:300;170000:150;171413:80 | 0.9 | potato, egg, onion, olive oil
+Beef tacos | 2 tacos | 200 | 173241:80;171796:150;169248:40;170457:60;328637:30;174524:40;170000:20 | 0.9 | tortilla corn, beef mince, lettuce, tomato, cheddar, salsa, onion
+Greek salad | 1 bowl | 250 | 168409:150;170457:200;173420:100;169094:40;170000:50;171413:20 | 1.0 | cucumber, tomato, feta, olives, onion, olive oil
+Tabbouleh | 1 bowl | 200 | 170688:60;170416:120;170457:150;170000:50;167747:30;171413:30 | 1.2 | bulgur dry, parsley, tomato, onion, lemon juice, olive oil
+Falafel | 3 pieces | 100 | 173756:250;170000:60;170416:30;169230:10;170923:5;168936:20;171025:40 | 1.2 | chickpeas raw, onion, parsley, garlic, cumin, flour, sunflower oil
+Lentil soup | 1 bowl | 350 | 172420:200;170393:100;170000:100;169988:50;171413:20;170459:20 | 3.66 | green lentils, carrot, onion, celery, olive oil, tomato paste
+Homemade tomato soup | 1 bowl | 300 | 170051:800;170000:100;173410:30;170859:50 | 1.18 | tomato canned, onion, butter, cream
+Chicken soup with noodles | 1 bowl | 350 | 173627:300;170393:150;169988:80;170000:100;169736:60 | 3.12 | chicken thigh, carrot, celery, onion, pasta dry
+Borscht | 1 bowl | 350 | 169145:300;169975:200;170026:200;170393:100;170000:100;169493:200;170459:30;171257:80 | 1.79 | beet, cabbage, potato, carrot, onion, beef chuck, tomato paste, sour cream
+Potato gratin | 1 portion | 250 | 170026:800;170859:250;171265:150;328637:100;169230:10;173410:20 | 0.9 | potato, cream, milk, cheddar, garlic, butter
+Cheeseburger | 1 burger | 220 | 171796:120;174924:60;328637:20;169248:15;170457:25;170000:10 | 0.9 | beef mince, bread white, cheddar, lettuce, tomato, onion
+Chicken stir-fry with noodles | 1 plate | 400 | 171077:300;169731:200;170427:100;170393:100;170000:100;174277:30;171025:30;169231:10;169230:10 | 1.31 | chicken breast, noodles egg dry, pepper green, carrot, onion, soy sauce, sunflower oil, ginger, garlic
+Egg fried rice | 1 plate | 350 | 168877:200;171287:150;170016:80;170393:60;170000:60;174277:20;171025:30 | 1.35 | rice white, egg, peas, carrot, onion, soy sauce, sunflower oil
+Stuffed cabbage rolls | 2 rolls | 300 | 169975:600;167902:300;171796:200;168877:80;170000:100;170459:50;171025:20 | 1.18 | cabbage, pork mince, beef mince, rice white, onion, tomato paste, sunflower oil
+Stuffed peppers | 2 halves | 300 | 170108:600;171796:300;168877:80;170000:100;170051:300;171413:20 | 0.98 | pepper red, beef mince, rice white, onion, tomato canned, olive oil
+Meatballs in tomato sauce | 1 portion | 300 | 171796:300;167902:200;170000:100;170416:20;174928:40;171287:50;170051:400;171413:20 | 0.85 | beef mince, pork mince, onion, parsley, breadcrumbs, egg, tomato canned, olive oil
+Coleslaw | 1 portion | 120 | 169975:400;170393:100;171009:100;171284:50 | 1.0 | cabbage, carrot, mayo, yogurt
+Sausages and mash | 1 plate | 450 | 172934:300;170026:800;171265:100;173410:40 | 0.85 | pork sausage, potato, milk, butter
+Chicken and rice | 1 plate | 400 | 173627:400;168877:200;170000:100;171413:20;171329:5 | 1.27 | chicken thigh, rice white, onion, olive oil, paprika
+Vegetable curry with chickpeas | 1 bowl | 350 | 173757:400;170026:300;170051:400;170000:150;170173:150;171025:20;170924:15;168462:100 | 0.96 | chickpeas cooked, potato, tomato canned, onion, coconut milk, sunflower oil, curry powder, spinach

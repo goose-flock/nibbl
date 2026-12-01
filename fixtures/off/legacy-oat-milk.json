@@ -1,0 +1,30 @@
+{
+ "count": 1576,
+ "page": 1,
+ "page_size": 2,
+ "products": [
+  {
+   "brands": "Oatly",
+   "code": "7394376616228",
+   "product_name": "Oat Drink Original",
+   "quantity": "1 l",
+   "nutriments": {
+    "carbohydrates_100g": 7.1,
+    "energy-kcal_100g": 61,
+    "energy-kj_100g": 257,
+    "fat_100g": 3,
+    "fiber_100g": 0.8,
+    "proteins_100g": 1,
+    "salt_100g": 0.1,
+    "saturated-fat_100g": 0.3,
+    "sugars_100g": 4
+   }
+  },
+  {
+   "brands": "Some Brand",
+   "code": "4000000000001",
+   "product_name": "",
+   "nutriments": {}
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "hits": [
+  {
+   "code": "2000000151418",
+   "brands": [
+    "Fresh Banana"
+   ],
+   "lang": "en",
+   "quantity": "250mg",
+   "countries_tags": [
+    "en:united-states"
+   ],
+   "nutriscore_grade": "unknown",
+   "product_name": "Fresh Banana",
+   "product_name_en": "Fresh Banana",
+   "generic_name": "Fresh Banana"
+  },
+  {
+   "code": "5010251953760",
+   "brands": [
+    "Morrisons"
+   ],
+   "lang": "en",
+   "quantity": "5",
+   "countries_tags": [
+    "en:united-kingdom"
+   ],
+   "unique_scans_n": 8,
+   "nutriscore_grade": "a",
+   "product_name": "Bananas",
+   "product_name_en": "Bananas",
+   "generic_name": "Bananas"
+  },
+  {
+   "code": "01129441",
+   "brands": [
+    "fairtrade"
+   ],
+   "lang": "en",
+   "quantity": "100g",
+   "countries_tags": [
+    "en:united-kingdom"
+   ],
+   "unique_scans_n": 5,
+   "nutriments": {
+    "carbohydrates_100g": 23,
+    "energy-kcal_100g": 89,
+    "fat_100g": 0.3,
+    "fiber_100g": 2.6,
+    "proteins_100g": 1.1,
+    "salt_100g": 0.001,
+    "saturated-fat_100g": 0.1,
+    "sodium_100g": 0.0004,
+    "sugars_100g": 12
+   },
+   "nutriscore_grade": "a",
+   "product_name": "Banana",
+   "product_name_en": "Banana",
+   "generic_name": "Banana"
+  },
+  {
+   "code": "8857122695117",
+   "brands": [
+    "\u0e1a\u0e32\u0e19\u0e32\u0e19\u0e48\u0e32\u0e42\u0e0b\u0e44\u0e0b\u0e15\u0e35\u0e49",
+    "Banana Society"
+   ],
+   "lang": "en",
+   "quantity": "25 g per pack",
+   "countries_tags": [
+    "en:france",
+    "en:thailand"
+   ],
+   "unique_scans_n": 1,
+   "nutriments": {
+    "carbohydrates_100g": 72,
+    "energy-kcal_100g": 360,
+    "fat_100g": 8,
+    "fiber_100g": 0,
+    "proteins_100g": 3,
+    "salt_100g": 0,
+    "saturated-fat_100g": 6,
+    "sodium_100g": 0,
+    "sugars_100g": 48
+   },
+   "nutriscore_grade": "d",
+   "product_name": "Chocolate dipped solar dried banana",
+   "product_name_en": "Chocolate dipped solar dried banana"
+  },
+  {
+   "code": "0857682003009",
+   "brands": [
+    "Barnana"
+   ],
+   "lang": "en",
+   "quantity": "3.5 oz",
+   "countries_tags": [
+    "en:united-states",
+    "en:world"
+   ],
+   "nutriscore_grade": "c",
+   "product_name": "Organic Original Chewy Banana Bites",
+   "product_name_en": "Organic Original Chewy Banana Bites",
+   "generic_name": "Dried Bananas"
+  },
+  {
+   "code": "00517706",
+   "brands": [
+    "M&S",
+    "Marks & Spencer"
+   ],
+   "lang": "en",
+   "quantity": "5",
+   "countries_tags": [
+    "en:united-kingdom"
+   ],
+   "unique_scans_n": 1,
+   "nutriments": {
+    "carbohydrates_100g": 20.3,
+    "energy-kcal_100g": 81,
+    "energy-kj_100g": 348,
+    "fat_100g": 0.1,
+    "fiber_100g": 1.4,
+    "proteins_100g": 1.2,
+    "salt_100g": 0.1,
+    "saturated-fat_100g": 0.1,
+    "sodium_100g": 0.04,
+    "sugars_100g": 18.1
+   },
+   "nutriscore_grade": "a",
+   "product_name": "Banana",
+   "product_name_en": "Banana",
+   "generic_name": "Bananas"
+  }
+ ],
+ "count": 8609,
+ "page": 1
+}

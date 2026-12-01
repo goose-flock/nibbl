@@ -1,0 +1,5 @@
+{
+  "_note": "Hand-checked corrections applied by build-starter.ts after the OFF medians. Open Food Facts lists whole orange and lemon as juice (ml); these are measured in grams. build-generic.ts then replaces their nutrients with the USDA rows named in starter-usda.tsv and keeps the unit.",
+  "orange": { "unit": "g" },
+  "lemon": { "unit": "g" }
+}

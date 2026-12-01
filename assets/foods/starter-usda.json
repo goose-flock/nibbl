@@ -1,0 +1,4286 @@
+{
+ "version": 3,
+ "generatedAt": "2026-12-01",
+ "name": "Nibbl starter foods (USDA FoodData Central)",
+ "source": "USDA FoodData Central, SR Legacy and Foundation Foods (https://fdc.nal.usda.gov)",
+ "licence": "Public domain (USDA FoodData Central data is a US government work); published as CC0-1.0. No attribution is required. Portion labels and gram weights are hand-curated typical household measures.",
+ "method": "Foods where USDA has the same food take the USDA values (scripts/starter-usda.tsv maps each starter slug to an fdcId; per-food provenance says which row). Units are per 100 g (or per 100 ml for liquids).",
+ "count": 171,
+ "foods": [
+  {
+   "id": "apple",
+   "name": "Apple",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 52,
+    "protein_g": 0.3,
+    "carbs_g": 13.8,
+    "fat_g": 0.2,
+    "fiber_g": 2.4,
+    "sugar_g": 10.4,
+    "sat_fat_g": 0,
+    "sodium_mg": 1
+   },
+   "portion": {
+    "label": "1 medium",
+    "amount": 180
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 171688
+   },
+   "order": 0
+  },
+  {
+   "id": "banana",
+   "name": "Banana",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 89,
+    "protein_g": 1.1,
+    "carbs_g": 22.8,
+    "fat_g": 0.3,
+    "fiber_g": 2.6,
+    "sugar_g": 12.2,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 1
+   },
+   "portion": {
+    "label": "1 medium",
+    "amount": 118
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 173944
+   },
+   "order": 1
+  },
+  {
+   "id": "orange",
+   "name": "Orange",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 47,
+    "protein_g": 0.9,
+    "carbs_g": 11.8,
+    "fat_g": 0.1,
+    "fiber_g": 2.4,
+    "sugar_g": 9.4,
+    "sat_fat_g": 0,
+    "sodium_mg": 0
+   },
+   "portion": {
+    "label": "1 medium",
+    "amount": 130
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169097
+   },
+   "order": 2
+  },
+  {
+   "id": "pear",
+   "name": "Pear",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 57,
+    "protein_g": 0.4,
+    "carbs_g": 15.2,
+    "fat_g": 0.1,
+    "fiber_g": 3.1,
+    "sugar_g": 9.8,
+    "sat_fat_g": 0,
+    "sodium_mg": 1
+   },
+   "portion": {
+    "label": "1 medium",
+    "amount": 180
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169118
+   },
+   "order": 3
+  },
+  {
+   "id": "strawberries",
+   "name": "Strawberries",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 32,
+    "protein_g": 0.7,
+    "carbs_g": 7.7,
+    "fat_g": 0.3,
+    "fiber_g": 2,
+    "sugar_g": 4.9,
+    "sat_fat_g": 0,
+    "sodium_mg": 1
+   },
+   "portion": {
+    "label": "1 cup",
+    "amount": 150
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 167762
+   },
+   "order": 4
+  },
+  {
+   "id": "blueberries",
+   "name": "Blueberries",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 57,
+    "protein_g": 0.7,
+    "carbs_g": 14.5,
+    "fat_g": 0.3,
+    "fiber_g": 2.4,
+    "sugar_g": 10,
+    "sat_fat_g": 0,
+    "sodium_mg": 1
+   },
+   "portion": {
+    "label": "1 handful",
+    "amount": 75
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 171711
+   },
+   "order": 5
+  },
+  {
+   "id": "raspberries",
+   "name": "Raspberries",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 52,
+    "protein_g": 1.2,
+    "carbs_g": 11.9,
+    "fat_g": 0.7,
+    "fiber_g": 6.5,
+    "sugar_g": 4.4,
+    "sat_fat_g": 0,
+    "sodium_mg": 1
+   },
+   "portion": {
+    "label": "1 handful",
+    "amount": 75
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 167755
+   },
+   "order": 6
+  },
+  {
+   "id": "grapes",
+   "name": "Grapes",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 69,
+    "protein_g": 0.7,
+    "carbs_g": 18.1,
+    "fat_g": 0.2,
+    "fiber_g": 0.9,
+    "sugar_g": 15.5,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 2
+   },
+   "portion": {
+    "label": "1 cup",
+    "amount": 150
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 174683
+   },
+   "order": 7
+  },
+  {
+   "id": "watermelon",
+   "name": "Watermelon",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 30,
+    "protein_g": 0.6,
+    "carbs_g": 7.6,
+    "fat_g": 0.2,
+    "fiber_g": 0.4,
+    "sugar_g": 6.2,
+    "sat_fat_g": 0,
+    "sodium_mg": 1
+   },
+   "portion": {
+    "label": "1 slice",
+    "amount": 280
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 167765
+   },
+   "order": 8
+  },
+  {
+   "id": "melon",
+   "name": "Melon",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 34,
+    "protein_g": 0.8,
+    "carbs_g": 8.2,
+    "fat_g": 0.2,
+    "fiber_g": 0.9,
+    "sugar_g": 7.9,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 16
+   },
+   "portion": {
+    "label": "1 slice",
+    "amount": 170
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169092
+   },
+   "order": 9
+  },
+  {
+   "id": "pineapple",
+   "name": "Pineapple",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 50,
+    "protein_g": 0.5,
+    "carbs_g": 13.1,
+    "fat_g": 0.1,
+    "fiber_g": 1.4,
+    "sugar_g": 9.9,
+    "sat_fat_g": 0,
+    "sodium_mg": 1
+   },
+   "portion": {
+    "label": "1 slice",
+    "amount": 85
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169124
+   },
+   "order": 10
+  },
+  {
+   "id": "mango",
+   "name": "Mango",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 60,
+    "protein_g": 0.8,
+    "carbs_g": 15,
+    "fat_g": 0.4,
+    "fiber_g": 1.6,
+    "sugar_g": 13.7,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 1
+   },
+   "portion": {
+    "label": "1 cup",
+    "amount": 165
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169910
+   },
+   "order": 11
+  },
+  {
+   "id": "kiwi",
+   "name": "Kiwi",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 61,
+    "protein_g": 1.1,
+    "carbs_g": 14.7,
+    "fat_g": 0.5,
+    "fiber_g": 3,
+    "sugar_g": 9,
+    "sat_fat_g": 0,
+    "sodium_mg": 3
+   },
+   "portion": {
+    "label": "1 medium",
+    "amount": 75
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 168153
+   },
+   "order": 12
+  },
+  {
+   "id": "peach",
+   "name": "Peach",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 39,
+    "protein_g": 0.9,
+    "carbs_g": 9.5,
+    "fat_g": 0.3,
+    "fiber_g": 1.5,
+    "sugar_g": 8.4,
+    "sat_fat_g": 0,
+    "sodium_mg": 0
+   },
+   "portion": {
+    "label": "1 medium",
+    "amount": 150
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169928
+   },
+   "order": 13
+  },
+  {
+   "id": "plum",
+   "name": "Plum",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 46,
+    "protein_g": 0.7,
+    "carbs_g": 11.4,
+    "fat_g": 0.3,
+    "fiber_g": 1.4,
+    "sugar_g": 9.9,
+    "sat_fat_g": 0,
+    "sodium_mg": 0
+   },
+   "portion": {
+    "label": "1 medium",
+    "amount": 66
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169949
+   },
+   "order": 14
+  },
+  {
+   "id": "cherries",
+   "name": "Cherries",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 63,
+    "protein_g": 1.1,
+    "carbs_g": 16,
+    "fat_g": 0.2,
+    "fiber_g": 2.1,
+    "sugar_g": 12.8,
+    "sat_fat_g": 0,
+    "sodium_mg": 0
+   },
+   "portion": {
+    "label": "1 cup",
+    "amount": 140
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 171719
+   },
+   "order": 15
+  },
+  {
+   "id": "lemon",
+   "name": "Lemon",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 29,
+    "protein_g": 1.1,
+    "carbs_g": 9.3,
+    "fat_g": 0.3,
+    "fiber_g": 2.8,
+    "sugar_g": 2.5,
+    "sat_fat_g": 0,
+    "sodium_mg": 2
+   },
+   "portion": {
+    "label": "1 lemon",
+    "amount": 60
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 167746
+   },
+   "order": 16
+  },
+  {
+   "id": "avocado",
+   "name": "Avocado",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 160,
+    "protein_g": 2,
+    "carbs_g": 8.5,
+    "fat_g": 14.7,
+    "fiber_g": 6.7,
+    "sugar_g": 0.7,
+    "sat_fat_g": 2.1,
+    "sodium_mg": 7
+   },
+   "portion": {
+    "label": "1/2 avocado",
+    "amount": 100
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 171705
+   },
+   "order": 17
+  },
+  {
+   "id": "dates-dried",
+   "name": "Dates, dried",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 282,
+    "protein_g": 2.5,
+    "carbs_g": 75,
+    "fat_g": 0.4,
+    "fiber_g": 8,
+    "sugar_g": 63.4,
+    "sat_fat_g": 0,
+    "sodium_mg": 2
+   },
+   "portion": {
+    "label": "1 date",
+    "amount": 24
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 171726
+   },
+   "order": 18
+  },
+  {
+   "id": "raisins",
+   "name": "Raisins",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 299,
+    "protein_g": 3.3,
+    "carbs_g": 79.3,
+    "fat_g": 0.3,
+    "fiber_g": 4.5,
+    "sugar_g": 65.2,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 26
+   },
+   "portion": {
+    "label": "1 small box",
+    "amount": 43
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 168165
+   },
+   "order": 19
+  },
+  {
+   "id": "dried-apricots",
+   "name": "Dried apricots",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 241,
+    "protein_g": 3.4,
+    "carbs_g": 62.6,
+    "fat_g": 0.5,
+    "fiber_g": 7.3,
+    "sugar_g": 53.4,
+    "sat_fat_g": 0,
+    "sodium_mg": 10
+   },
+   "portion": {
+    "label": "1 handful",
+    "amount": 40
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 173941
+   },
+   "order": 20
+  },
+  {
+   "id": "coconut-desiccated",
+   "name": "Coconut, desiccated",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 660,
+    "protein_g": 6.9,
+    "carbs_g": 23.7,
+    "fat_g": 64.5,
+    "fiber_g": 16.3,
+    "sugar_g": 7.4,
+    "sat_fat_g": 57.2,
+    "sodium_mg": 37
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 8
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170170
+   },
+   "order": 21
+  },
+  {
+   "id": "clementine",
+   "name": "Clementine",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 47,
+    "protein_g": 0.9,
+    "carbs_g": 12,
+    "fat_g": 0.2,
+    "fiber_g": 1.7,
+    "sugar_g": 9.2,
+    "sat_fat_g": null,
+    "sodium_mg": 1
+   },
+   "portion": {
+    "label": "1 clementine",
+    "amount": 75
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 168195
+   },
+   "order": 23
+  },
+  {
+   "id": "fig-dried",
+   "name": "Fig, dried",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 249,
+    "protein_g": 3.3,
+    "carbs_g": 63.9,
+    "fat_g": 0.9,
+    "fiber_g": 9.8,
+    "sugar_g": 47.9,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 10
+   },
+   "portion": {
+    "label": "1 fig",
+    "amount": 19
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 174665
+   },
+   "order": 24
+  },
+  {
+   "id": "tomato",
+   "name": "Tomato",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 18,
+    "protein_g": 0.9,
+    "carbs_g": 3.9,
+    "fat_g": 0.2,
+    "fiber_g": 1.2,
+    "sugar_g": 2.6,
+    "sat_fat_g": 0,
+    "sodium_mg": 5
+   },
+   "portion": {
+    "label": "1 medium",
+    "amount": 123
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170457
+   },
+   "order": 25
+  },
+  {
+   "id": "cucumber",
+   "name": "Cucumber",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 15,
+    "protein_g": 0.7,
+    "carbs_g": 3.6,
+    "fat_g": 0.1,
+    "fiber_g": 0.5,
+    "sugar_g": 1.7,
+    "sat_fat_g": 0,
+    "sodium_mg": 2
+   },
+   "portion": {
+    "label": "1/2 cucumber",
+    "amount": 150
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 168409
+   },
+   "order": 26
+  },
+  {
+   "id": "carrot",
+   "name": "Carrot",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 41,
+    "protein_g": 0.9,
+    "carbs_g": 9.6,
+    "fat_g": 0.2,
+    "fiber_g": 2.8,
+    "sugar_g": 4.7,
+    "sat_fat_g": 0,
+    "sodium_mg": 69
+   },
+   "portion": {
+    "label": "1 medium",
+    "amount": 61
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170393
+   },
+   "order": 27
+  },
+  {
+   "id": "broccoli",
+   "name": "Broccoli",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 34,
+    "protein_g": 2.8,
+    "carbs_g": 6.6,
+    "fat_g": 0.4,
+    "fiber_g": 2.6,
+    "sugar_g": 1.7,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 33
+   },
+   "portion": {
+    "label": "1 cup",
+    "amount": 90
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170379
+   },
+   "order": 28
+  },
+  {
+   "id": "cauliflower",
+   "name": "Cauliflower",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 25,
+    "protein_g": 1.9,
+    "carbs_g": 5,
+    "fat_g": 0.3,
+    "fiber_g": 2,
+    "sugar_g": 1.9,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 30
+   },
+   "portion": {
+    "label": "1 cup",
+    "amount": 100
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169986
+   },
+   "order": 29
+  },
+  {
+   "id": "spinach",
+   "name": "Spinach",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 23,
+    "protein_g": 2.9,
+    "carbs_g": 3.6,
+    "fat_g": 0.4,
+    "fiber_g": 2.2,
+    "sugar_g": 0.4,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 79
+   },
+   "portion": {
+    "label": "1 handful",
+    "amount": 30
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 168462
+   },
+   "order": 30
+  },
+  {
+   "id": "lettuce",
+   "name": "Lettuce",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 14,
+    "protein_g": 0.9,
+    "carbs_g": 3,
+    "fat_g": 0.1,
+    "fiber_g": 1.2,
+    "sugar_g": 2,
+    "sat_fat_g": 0,
+    "sodium_mg": 10
+   },
+   "portion": {
+    "label": "1 cup",
+    "amount": 50
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169248
+   },
+   "order": 31
+  },
+  {
+   "id": "rocket-arugula",
+   "name": "Rocket (arugula)",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 25,
+    "protein_g": 2.6,
+    "carbs_g": 3.7,
+    "fat_g": 0.7,
+    "fiber_g": 1.6,
+    "sugar_g": 2.1,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 27
+   },
+   "portion": {
+    "label": "1 handful",
+    "amount": 20
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169387
+   },
+   "order": 32
+  },
+  {
+   "id": "bell-pepper",
+   "name": "Bell pepper",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 26,
+    "protein_g": 1,
+    "carbs_g": 6,
+    "fat_g": 0.3,
+    "fiber_g": 2.1,
+    "sugar_g": 4.2,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 4
+   },
+   "portion": {
+    "label": "1 medium",
+    "amount": 120
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170108
+   },
+   "order": 33
+  },
+  {
+   "id": "onion",
+   "name": "Onion",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 40,
+    "protein_g": 1.1,
+    "carbs_g": 9.3,
+    "fat_g": 0.1,
+    "fiber_g": 1.7,
+    "sugar_g": 4.2,
+    "sat_fat_g": 0,
+    "sodium_mg": 4
+   },
+   "portion": {
+    "label": "1 medium",
+    "amount": 110
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170000
+   },
+   "order": 34
+  },
+  {
+   "id": "garlic",
+   "name": "Garlic",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 149,
+    "protein_g": 6.4,
+    "carbs_g": 33.1,
+    "fat_g": 0.5,
+    "fiber_g": 2.1,
+    "sugar_g": 1,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 17
+   },
+   "portion": {
+    "label": "1 clove",
+    "amount": 3
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169230
+   },
+   "order": 35
+  },
+  {
+   "id": "sweet-potato",
+   "name": "Sweet potato",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 86,
+    "protein_g": 1.6,
+    "carbs_g": 20.1,
+    "fat_g": 0.1,
+    "fiber_g": 3,
+    "sugar_g": 4.2,
+    "sat_fat_g": 0,
+    "sodium_mg": 55
+   },
+   "portion": {
+    "label": "1 medium",
+    "amount": 130
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 168482
+   },
+   "order": 37
+  },
+  {
+   "id": "zucchini-courgette",
+   "name": "Zucchini (courgette)",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 17,
+    "protein_g": 1.2,
+    "carbs_g": 3.1,
+    "fat_g": 0.3,
+    "fiber_g": 1,
+    "sugar_g": 2.5,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 8
+   },
+   "portion": {
+    "label": "1 medium",
+    "amount": 196
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169291
+   },
+   "order": 38
+  },
+  {
+   "id": "aubergine-eggplant",
+   "name": "Aubergine (eggplant)",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 25,
+    "protein_g": 1,
+    "carbs_g": 5.9,
+    "fat_g": 0.2,
+    "fiber_g": 3,
+    "sugar_g": 3.5,
+    "sat_fat_g": 0,
+    "sodium_mg": 2
+   },
+   "portion": {
+    "label": "1/2 aubergine",
+    "amount": 160
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169228
+   },
+   "order": 39
+  },
+  {
+   "id": "mushrooms",
+   "name": "Mushrooms",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 22,
+    "protein_g": 3.1,
+    "carbs_g": 3.3,
+    "fat_g": 0.3,
+    "fiber_g": 1,
+    "sugar_g": 2,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 5
+   },
+   "portion": {
+    "label": "1 cup",
+    "amount": 70
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169251
+   },
+   "order": 40
+  },
+  {
+   "id": "cabbage",
+   "name": "Cabbage",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 25,
+    "protein_g": 1.3,
+    "carbs_g": 5.8,
+    "fat_g": 0.1,
+    "fiber_g": 2.5,
+    "sugar_g": 3.2,
+    "sat_fat_g": 0,
+    "sodium_mg": 18
+   },
+   "portion": {
+    "label": "1 cup",
+    "amount": 90
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169975
+   },
+   "order": 41
+  },
+  {
+   "id": "kale",
+   "name": "Kale",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 35,
+    "protein_g": 2.9,
+    "carbs_g": 4.4,
+    "fat_g": 1.5,
+    "fiber_g": 4.1,
+    "sugar_g": 1,
+    "sat_fat_g": 0.2,
+    "sodium_mg": 53
+   },
+   "portion": {
+    "label": "1 cup",
+    "amount": 65
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 168421
+   },
+   "order": 42
+  },
+  {
+   "id": "green-beans",
+   "name": "Green beans",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 31,
+    "protein_g": 1.8,
+    "carbs_g": 7,
+    "fat_g": 0.2,
+    "fiber_g": 2.7,
+    "sugar_g": 3.3,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 6
+   },
+   "portion": {
+    "label": "1 cup",
+    "amount": 110
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169961
+   },
+   "order": 43
+  },
+  {
+   "id": "peas-frozen",
+   "name": "Peas, frozen",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 77,
+    "protein_g": 5.2,
+    "carbs_g": 13.6,
+    "fat_g": 0.4,
+    "fiber_g": 4.5,
+    "sugar_g": 5,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 108
+   },
+   "portion": {
+    "label": "1/2 cup",
+    "amount": 80
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170016
+   },
+   "order": 44
+  },
+  {
+   "id": "sweetcorn",
+   "name": "Sweetcorn",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 81,
+    "protein_g": 2.6,
+    "carbs_g": 19.3,
+    "fat_g": 0.7,
+    "fiber_g": 2.4,
+    "sugar_g": 3.1,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 1
+   },
+   "portion": {
+    "label": "1/2 cup",
+    "amount": 80
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 168399
+   },
+   "order": 45
+  },
+  {
+   "id": "beetroot",
+   "name": "Beetroot",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 43,
+    "protein_g": 1.6,
+    "carbs_g": 9.6,
+    "fat_g": 0.2,
+    "fiber_g": 2.8,
+    "sugar_g": 6.8,
+    "sat_fat_g": 0,
+    "sodium_mg": 78
+   },
+   "portion": {
+    "label": "1 medium",
+    "amount": 82
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169145
+   },
+   "order": 46
+  },
+  {
+   "id": "celery",
+   "name": "Celery",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 14,
+    "protein_g": 0.7,
+    "carbs_g": 3,
+    "fat_g": 0.2,
+    "fiber_g": 1.6,
+    "sugar_g": 1.3,
+    "sat_fat_g": 0,
+    "sodium_mg": 80
+   },
+   "portion": {
+    "label": "1 stalk",
+    "amount": 40
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169988
+   },
+   "order": 47
+  },
+  {
+   "id": "leek",
+   "name": "Leek",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 61,
+    "protein_g": 1.5,
+    "carbs_g": 14.2,
+    "fat_g": 0.3,
+    "fiber_g": 1.8,
+    "sugar_g": 3.9,
+    "sat_fat_g": 0,
+    "sodium_mg": 20
+   },
+   "portion": {
+    "label": "1 leek",
+    "amount": 90
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169246
+   },
+   "order": 48
+  },
+  {
+   "id": "asparagus",
+   "name": "Asparagus",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 20,
+    "protein_g": 2.2,
+    "carbs_g": 3.9,
+    "fat_g": 0.1,
+    "fiber_g": 2.1,
+    "sugar_g": 1.9,
+    "sat_fat_g": 0,
+    "sodium_mg": 2
+   },
+   "portion": {
+    "label": "5 spears",
+    "amount": 90
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 168389
+   },
+   "order": 49
+  },
+  {
+   "id": "radish",
+   "name": "Radish",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 16,
+    "protein_g": 0.7,
+    "carbs_g": 3.4,
+    "fat_g": 0.1,
+    "fiber_g": 1.6,
+    "sugar_g": 1.9,
+    "sat_fat_g": 0,
+    "sodium_mg": 39
+   },
+   "portion": {
+    "label": "5 radishes",
+    "amount": 45
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169276
+   },
+   "order": 51
+  },
+  {
+   "id": "olives",
+   "name": "Olives",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 145,
+    "protein_g": 1,
+    "carbs_g": 3.8,
+    "fat_g": 15.3,
+    "fiber_g": 3.3,
+    "sugar_g": 0.5,
+    "sat_fat_g": 2,
+    "sodium_mg": 1556
+   },
+   "portion": {
+    "label": "10 olives",
+    "amount": 40
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169096
+   },
+   "order": 52
+  },
+  {
+   "id": "sauerkraut",
+   "name": "Sauerkraut",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 19,
+    "protein_g": 0.9,
+    "carbs_g": 4.3,
+    "fat_g": 0.1,
+    "fiber_g": 2.9,
+    "sugar_g": 1.8,
+    "sat_fat_g": 0,
+    "sodium_mg": 661
+   },
+   "portion": {
+    "label": "1/2 cup",
+    "amount": 70
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169279
+   },
+   "order": 54
+  },
+  {
+   "id": "brussels-sprouts",
+   "name": "Brussels sprouts",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 43,
+    "protein_g": 3.4,
+    "carbs_g": 9,
+    "fat_g": 0.3,
+    "fiber_g": 3.8,
+    "sugar_g": 2.2,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 25
+   },
+   "portion": {
+    "label": "1 cup",
+    "amount": 88
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170383
+   },
+   "order": 55
+  },
+  {
+   "id": "spring-onion",
+   "name": "Spring onion",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 32,
+    "protein_g": 1.8,
+    "carbs_g": 7.3,
+    "fat_g": 0.2,
+    "fiber_g": 2.6,
+    "sugar_g": 2.3,
+    "sat_fat_g": 0,
+    "sodium_mg": 16
+   },
+   "portion": {
+    "label": "2 onions",
+    "amount": 30
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170005
+   },
+   "order": 56
+  },
+  {
+   "id": "white-rice-cooked",
+   "name": "White rice, cooked",
+   "group": "grain",
+   "unit": "g",
+   "per100": {
+    "kcal": 130,
+    "protein_g": 2.7,
+    "carbs_g": 28.2,
+    "fat_g": 0.3,
+    "fiber_g": 0.4,
+    "sugar_g": 0.1,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 1
+   },
+   "portion": {
+    "label": "1 cup",
+    "amount": 158
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 168878
+   },
+   "order": 57
+  },
+  {
+   "id": "white-rice-dry",
+   "name": "White rice, dry",
+   "group": "grain",
+   "unit": "g",
+   "per100": {
+    "kcal": 365,
+    "protein_g": 7.1,
+    "carbs_g": 80,
+    "fat_g": 0.7,
+    "fiber_g": 1.3,
+    "sugar_g": 0.1,
+    "sat_fat_g": 0.2,
+    "sodium_mg": 5
+   },
+   "portion": {
+    "label": "1/4 cup dry",
+    "amount": 45
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 168877
+   },
+   "order": 58
+  },
+  {
+   "id": "brown-rice-dry",
+   "name": "Brown rice, dry",
+   "group": "grain",
+   "unit": "g",
+   "per100": {
+    "kcal": 367,
+    "protein_g": 7.5,
+    "carbs_g": 76.3,
+    "fat_g": 3.2,
+    "fiber_g": 3.6,
+    "sugar_g": 0.7,
+    "sat_fat_g": 0.6,
+    "sodium_mg": 5
+   },
+   "portion": {
+    "label": "1/4 cup dry",
+    "amount": 45
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169703
+   },
+   "order": 59
+  },
+  {
+   "id": "pasta-dry",
+   "name": "Pasta, dry",
+   "group": "grain",
+   "unit": "g",
+   "per100": {
+    "kcal": 371,
+    "protein_g": 13,
+    "carbs_g": 74.7,
+    "fat_g": 1.5,
+    "fiber_g": 3.2,
+    "sugar_g": 2.7,
+    "sat_fat_g": 0.3,
+    "sodium_mg": 6
+   },
+   "portion": {
+    "label": "1 serving dry",
+    "amount": 80
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169736
+   },
+   "order": 61
+  },
+  {
+   "id": "wholewheat-pasta-dry",
+   "name": "Wholewheat pasta, dry",
+   "group": "grain",
+   "unit": "g",
+   "per100": {
+    "kcal": 352,
+    "protein_g": 13.9,
+    "carbs_g": 73.4,
+    "fat_g": 2.9,
+    "fiber_g": 9.2,
+    "sugar_g": 2.7,
+    "sat_fat_g": 0.4,
+    "sodium_mg": 6
+   },
+   "portion": {
+    "label": "1 serving dry",
+    "amount": 80
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169738
+   },
+   "order": 62
+  },
+  {
+   "id": "couscous-dry",
+   "name": "Couscous, dry",
+   "group": "grain",
+   "unit": "g",
+   "per100": {
+    "kcal": 376,
+    "protein_g": 12.8,
+    "carbs_g": 77.4,
+    "fat_g": 0.6,
+    "fiber_g": 5,
+    "sugar_g": null,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 10
+   },
+   "portion": {
+    "label": "1/4 cup dry",
+    "amount": 45
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169699
+   },
+   "order": 63
+  },
+  {
+   "id": "quinoa-dry",
+   "name": "Quinoa, dry",
+   "group": "grain",
+   "unit": "g",
+   "per100": {
+    "kcal": 368,
+    "protein_g": 14.1,
+    "carbs_g": 64.2,
+    "fat_g": 6.1,
+    "fiber_g": 7,
+    "sugar_g": null,
+    "sat_fat_g": 0.7,
+    "sodium_mg": 5
+   },
+   "portion": {
+    "label": "1/4 cup dry",
+    "amount": 45
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 168874
+   },
+   "order": 64
+  },
+  {
+   "id": "oats-rolled",
+   "name": "Oats, rolled",
+   "group": "grain",
+   "unit": "g",
+   "per100": {
+    "kcal": 379,
+    "protein_g": 13.2,
+    "carbs_g": 67.7,
+    "fat_g": 6.5,
+    "fiber_g": 10.1,
+    "sugar_g": 1,
+    "sat_fat_g": 1.1,
+    "sodium_mg": 6
+   },
+   "portion": {
+    "label": "1/2 cup",
+    "amount": 40
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 173904
+   },
+   "order": 65
+  },
+  {
+   "id": "white-bread",
+   "name": "White bread",
+   "group": "bread",
+   "unit": "g",
+   "per100": {
+    "kcal": 266,
+    "protein_g": 8.9,
+    "carbs_g": 49.4,
+    "fat_g": 3.3,
+    "fiber_g": 2.7,
+    "sugar_g": 5.7,
+    "sat_fat_g": 0.7,
+    "sodium_mg": 490
+   },
+   "portion": {
+    "label": "1 slice",
+    "amount": 30
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 174924
+   },
+   "order": 69
+  },
+  {
+   "id": "wholemeal-bread",
+   "name": "Wholemeal bread",
+   "group": "bread",
+   "unit": "g",
+   "per100": {
+    "kcal": 252,
+    "protein_g": 12.5,
+    "carbs_g": 42.7,
+    "fat_g": 3.5,
+    "fiber_g": 6,
+    "sugar_g": 4.3,
+    "sat_fat_g": 0.7,
+    "sodium_mg": 455
+   },
+   "portion": {
+    "label": "1 slice",
+    "amount": 35
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 172688
+   },
+   "order": 70
+  },
+  {
+   "id": "rye-bread",
+   "name": "Rye bread",
+   "group": "bread",
+   "unit": "g",
+   "per100": {
+    "kcal": 259,
+    "protein_g": 8.5,
+    "carbs_g": 48.3,
+    "fat_g": 3.3,
+    "fiber_g": 5.8,
+    "sugar_g": 3.9,
+    "sat_fat_g": 0.6,
+    "sodium_mg": 603
+   },
+   "portion": {
+    "label": "1 slice",
+    "amount": 35
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 172684
+   },
+   "order": 71
+  },
+  {
+   "id": "baguette",
+   "name": "Baguette",
+   "group": "bread",
+   "unit": "g",
+   "per100": {
+    "kcal": 272,
+    "protein_g": 10.8,
+    "carbs_g": 51.9,
+    "fat_g": 2.4,
+    "fiber_g": 2.2,
+    "sugar_g": 4.6,
+    "sat_fat_g": 0.5,
+    "sodium_mg": 602
+   },
+   "portion": {
+    "label": "1/4 baguette",
+    "amount": 60
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 172675
+   },
+   "order": 73
+  },
+  {
+   "id": "pita-bread",
+   "name": "Pita bread",
+   "group": "bread",
+   "unit": "g",
+   "per100": {
+    "kcal": 275,
+    "protein_g": 9.1,
+    "carbs_g": 55.7,
+    "fat_g": 1.2,
+    "fiber_g": 2.2,
+    "sugar_g": 1.3,
+    "sat_fat_g": 0.2,
+    "sodium_mg": 536
+   },
+   "portion": {
+    "label": "1 pita",
+    "amount": 60
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 174915
+   },
+   "order": 76
+  },
+  {
+   "id": "bagel",
+   "name": "Bagel",
+   "group": "bread",
+   "unit": "g",
+   "per100": {
+    "kcal": 264,
+    "protein_g": 10.6,
+    "carbs_g": 52.4,
+    "fat_g": 1.3,
+    "fiber_g": 1.6,
+    "sugar_g": 8.4,
+    "sat_fat_g": 0.4,
+    "sodium_mg": 422
+   },
+   "portion": {
+    "label": "1 bagel",
+    "amount": 95
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 174899
+   },
+   "order": 77
+  },
+  {
+   "id": "crispbread",
+   "name": "Crispbread",
+   "group": "bread",
+   "unit": "g",
+   "per100": {
+    "kcal": 334,
+    "protein_g": 9.6,
+    "carbs_g": 80.4,
+    "fat_g": 0.9,
+    "fiber_g": 22.9,
+    "sugar_g": 1,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 557
+   },
+   "portion": {
+    "label": "2 slices",
+    "amount": 20
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 172744
+   },
+   "order": 78
+  },
+  {
+   "id": "rice-cakes",
+   "name": "Rice cakes",
+   "group": "bread",
+   "unit": "g",
+   "per100": {
+    "kcal": 387,
+    "protein_g": 8.2,
+    "carbs_g": 81.5,
+    "fat_g": 2.8,
+    "fiber_g": 4.2,
+    "sugar_g": 0.9,
+    "sat_fat_g": 0.6,
+    "sodium_mg": 26
+   },
+   "portion": {
+    "label": "2 cakes",
+    "amount": 18
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170250
+   },
+   "order": 79
+  },
+  {
+   "id": "croissant",
+   "name": "Croissant",
+   "group": "bread",
+   "unit": "g",
+   "per100": {
+    "kcal": 406,
+    "protein_g": 8.2,
+    "carbs_g": 45.8,
+    "fat_g": 21,
+    "fiber_g": 2.6,
+    "sugar_g": 11.3,
+    "sat_fat_g": 11.7,
+    "sodium_mg": 384
+   },
+   "portion": {
+    "label": "1 croissant",
+    "amount": 60
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 174987
+   },
+   "order": 81
+  },
+  {
+   "id": "wheat-flour",
+   "name": "Wheat flour",
+   "group": "grain",
+   "unit": "g",
+   "per100": {
+    "kcal": 364,
+    "protein_g": 10.3,
+    "carbs_g": 76.3,
+    "fat_g": 1,
+    "fiber_g": 2.7,
+    "sugar_g": 0.3,
+    "sat_fat_g": 0.2,
+    "sodium_mg": 2
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 8
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 168936
+   },
+   "order": 83
+  },
+  {
+   "id": "polenta-cornmeal",
+   "name": "Polenta (cornmeal)",
+   "group": "grain",
+   "unit": "g",
+   "per100": {
+    "kcal": 362,
+    "protein_g": 8.1,
+    "carbs_g": 76.9,
+    "fat_g": 3.6,
+    "fiber_g": 7.3,
+    "sugar_g": 0.6,
+    "sat_fat_g": 0.5,
+    "sodium_mg": 35
+   },
+   "portion": {
+    "label": "1/4 cup dry",
+    "amount": 40
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169697
+   },
+   "order": 84
+  },
+  {
+   "id": "noodles-egg-dry",
+   "name": "Noodles, egg, dry",
+   "group": "grain",
+   "unit": "g",
+   "per100": {
+    "kcal": 384,
+    "protein_g": 14.2,
+    "carbs_g": 71.3,
+    "fat_g": 4.4,
+    "fiber_g": 3.3,
+    "sugar_g": 1.9,
+    "sat_fat_g": 1.2,
+    "sodium_mg": 21
+   },
+   "portion": {
+    "label": "1 nest dry",
+    "amount": 60
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169731
+   },
+   "order": 85
+  },
+  {
+   "id": "rice-noodles-dry",
+   "name": "Rice noodles, dry",
+   "group": "grain",
+   "unit": "g",
+   "per100": {
+    "kcal": 364,
+    "protein_g": 6,
+    "carbs_g": 80.2,
+    "fat_g": 0.6,
+    "fiber_g": 1.6,
+    "sugar_g": 0.1,
+    "sat_fat_g": 0.2,
+    "sodium_mg": 182
+   },
+   "portion": {
+    "label": "1 serving dry",
+    "amount": 60
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169742
+   },
+   "order": 86
+  },
+  {
+   "id": "semi-skimmed-milk",
+   "name": "Semi-skimmed milk",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 50,
+    "protein_g": 3.3,
+    "carbs_g": 4.8,
+    "fat_g": 2,
+    "fiber_g": 0,
+    "sugar_g": 5.1,
+    "sat_fat_g": 1.3,
+    "sodium_mg": 47
+   },
+   "portion": {
+    "label": "1 glass",
+    "amount": 250
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 171267
+   },
+   "order": 89
+  },
+  {
+   "id": "plain-yogurt",
+   "name": "Plain yogurt",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 61,
+    "protein_g": 3.5,
+    "carbs_g": 4.7,
+    "fat_g": 3.3,
+    "fiber_g": 0,
+    "sugar_g": 4.7,
+    "sat_fat_g": 2.1,
+    "sodium_mg": 46
+   },
+   "portion": {
+    "label": "1 pot",
+    "amount": 150
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 171284
+   },
+   "order": 94
+  },
+  {
+   "id": "greek-yogurt",
+   "name": "Greek yogurt",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 97,
+    "protein_g": 9,
+    "carbs_g": 4,
+    "fat_g": 5,
+    "fiber_g": 0,
+    "sugar_g": 4,
+    "sat_fat_g": 2.4,
+    "sodium_mg": 35
+   },
+   "portion": {
+    "label": "1 pot",
+    "amount": 170
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 171304
+   },
+   "order": 95
+  },
+  {
+   "id": "cottage-cheese",
+   "name": "Cottage cheese",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 98,
+    "protein_g": 11.1,
+    "carbs_g": 3.4,
+    "fat_g": 4.3,
+    "fiber_g": 0,
+    "sugar_g": 2.7,
+    "sat_fat_g": 1.7,
+    "sodium_mg": 315
+   },
+   "portion": {
+    "label": "1/2 cup",
+    "amount": 110
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 172179
+   },
+   "order": 97
+  },
+  {
+   "id": "cream-cheese",
+   "name": "Cream cheese",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 350,
+    "protein_g": 6.2,
+    "carbs_g": 5.5,
+    "fat_g": 34.4,
+    "fiber_g": 0,
+    "sugar_g": 3.8,
+    "sat_fat_g": 20.2,
+    "sodium_mg": 314
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 15
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 173418
+   },
+   "order": 98
+  },
+  {
+   "id": "cheddar",
+   "name": "Cheddar",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 408,
+    "protein_g": 23.3,
+    "carbs_g": 2.4,
+    "fat_g": 34,
+    "fiber_g": null,
+    "sugar_g": 0.3,
+    "sat_fat_g": 19.2,
+    "sodium_mg": 654
+   },
+   "portion": {
+    "label": "1 slice",
+    "amount": 28
+   },
+   "provenance": {
+    "table": "usda-foundation",
+    "fdcId": 328637
+   },
+   "order": 100
+  },
+  {
+   "id": "gouda",
+   "name": "Gouda",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 356,
+    "protein_g": 24.9,
+    "carbs_g": 2.2,
+    "fat_g": 27.4,
+    "fiber_g": 0,
+    "sugar_g": 2.2,
+    "sat_fat_g": 17.6,
+    "sodium_mg": 819
+   },
+   "portion": {
+    "label": "1 slice",
+    "amount": 28
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 171241
+   },
+   "order": 101
+  },
+  {
+   "id": "parmesan",
+   "name": "Parmesan",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 392,
+    "protein_g": 35.8,
+    "carbs_g": 3.2,
+    "fat_g": 25,
+    "fiber_g": 0,
+    "sugar_g": 0.1,
+    "sat_fat_g": 14.9,
+    "sodium_mg": 1175
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 5
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170848
+   },
+   "order": 102
+  },
+  {
+   "id": "feta",
+   "name": "Feta",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 265,
+    "protein_g": 14.2,
+    "carbs_g": 3.9,
+    "fat_g": 21.5,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 13.3,
+    "sodium_mg": 1139
+   },
+   "portion": {
+    "label": "1 slice",
+    "amount": 30
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 173420
+   },
+   "order": 103
+  },
+  {
+   "id": "ricotta",
+   "name": "Ricotta",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 150,
+    "protein_g": 7.5,
+    "carbs_g": 7.3,
+    "fat_g": 10.2,
+    "fiber_g": 0,
+    "sugar_g": 0.3,
+    "sat_fat_g": 6.4,
+    "sodium_mg": 110
+   },
+   "portion": {
+    "label": "1/4 cup",
+    "amount": 62
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170851
+   },
+   "order": 104
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "group": "fat",
+   "unit": "g",
+   "per100": {
+    "kcal": 717,
+    "protein_g": 0.9,
+    "carbs_g": 0.1,
+    "fat_g": 81.1,
+    "fiber_g": 0,
+    "sugar_g": 0.1,
+    "sat_fat_g": 51.4,
+    "sodium_mg": 643
+   },
+   "portion": {
+    "label": "1 tsp",
+    "amount": 5
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 173410
+   },
+   "order": 105
+  },
+  {
+   "id": "single-cream",
+   "name": "Single cream",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 195,
+    "protein_g": 3,
+    "carbs_g": 3.7,
+    "fat_g": 19.1,
+    "fiber_g": 0,
+    "sugar_g": 3.7,
+    "sat_fat_g": 10.2,
+    "sodium_mg": 72
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 15
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170857
+   },
+   "order": 106
+  },
+  {
+   "id": "sour-cream",
+   "name": "Sour cream",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 198,
+    "protein_g": 2.4,
+    "carbs_g": 4.6,
+    "fat_g": 19.4,
+    "fiber_g": 0,
+    "sugar_g": 3.4,
+    "sat_fat_g": 10.1,
+    "sodium_mg": 31
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 12
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 171257
+   },
+   "order": 108
+  },
+  {
+   "id": "egg-whole",
+   "name": "Egg, whole",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 143,
+    "protein_g": 12.6,
+    "carbs_g": 0.7,
+    "fat_g": 9.5,
+    "fiber_g": 0,
+    "sugar_g": 0.4,
+    "sat_fat_g": 3.1,
+    "sodium_mg": 142
+   },
+   "portion": {
+    "label": "1 large",
+    "amount": 50
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 171287
+   },
+   "order": 110
+  },
+  {
+   "id": "egg-white",
+   "name": "Egg white",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 52,
+    "protein_g": 10.9,
+    "carbs_g": 0.7,
+    "fat_g": 0.2,
+    "fiber_g": 0,
+    "sugar_g": 0.7,
+    "sat_fat_g": 0,
+    "sodium_mg": 166
+   },
+   "portion": {
+    "label": "1 white",
+    "amount": 33
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 172183
+   },
+   "order": 111
+  },
+  {
+   "id": "chicken-breast",
+   "name": "Chicken breast",
+   "group": "meat",
+   "unit": "g",
+   "per100": {
+    "kcal": 120,
+    "protein_g": 22.5,
+    "carbs_g": 0,
+    "fat_g": 2.6,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 0.6,
+    "sodium_mg": 45
+   },
+   "portion": {
+    "label": "1 breast",
+    "amount": 150
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 171077
+   },
+   "order": 112
+  },
+  {
+   "id": "turkey-breast",
+   "name": "Turkey breast",
+   "group": "meat",
+   "unit": "g",
+   "per100": {
+    "kcal": 114,
+    "protein_g": 23.3,
+    "carbs_g": 0,
+    "fat_g": 2.3,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 0.3,
+    "sodium_mg": 74
+   },
+   "portion": {
+    "label": "1 serving",
+    "amount": 120
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 174515
+   },
+   "order": 115
+  },
+  {
+   "id": "beef-mince",
+   "name": "Beef mince",
+   "group": "meat",
+   "unit": "g",
+   "per100": {
+    "kcal": 215,
+    "protein_g": 18.6,
+    "carbs_g": 0,
+    "fat_g": 15,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 5.7,
+    "sodium_mg": 66
+   },
+   "portion": {
+    "label": "1 serving",
+    "amount": 125
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 171796
+   },
+   "order": 116
+  },
+  {
+   "id": "lean-beef-mince",
+   "name": "Lean beef mince",
+   "group": "meat",
+   "unit": "g",
+   "per100": {
+    "kcal": 137,
+    "protein_g": 21.4,
+    "carbs_g": 0,
+    "fat_g": 5,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 2.2,
+    "sodium_mg": 66
+   },
+   "portion": {
+    "label": "1 serving",
+    "amount": 125
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 171790
+   },
+   "order": 117
+  },
+  {
+   "id": "pork-chop",
+   "name": "Pork chop",
+   "group": "meat",
+   "unit": "g",
+   "per100": {
+    "kcal": 170,
+    "protein_g": 20.7,
+    "carbs_g": 0,
+    "fat_g": 9,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 3,
+    "sodium_mg": 55
+   },
+   "portion": {
+    "label": "1 chop",
+    "amount": 150
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 168238
+   },
+   "order": 119
+  },
+  {
+   "id": "salmon",
+   "name": "Salmon",
+   "group": "fish",
+   "unit": "g",
+   "per100": {
+    "kcal": 208,
+    "protein_g": 20.4,
+    "carbs_g": 0,
+    "fat_g": 13.4,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 3.1,
+    "sodium_mg": 59
+   },
+   "portion": {
+    "label": "1 fillet",
+    "amount": 120
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 175167
+   },
+   "order": 128
+  },
+  {
+   "id": "cod",
+   "name": "Cod",
+   "group": "fish",
+   "unit": "g",
+   "per100": {
+    "kcal": 82,
+    "protein_g": 17.8,
+    "carbs_g": 0,
+    "fat_g": 0.7,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 54
+   },
+   "portion": {
+    "label": "1 fillet",
+    "amount": 120
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 171955
+   },
+   "order": 129
+  },
+  {
+   "id": "tuna-canned-in-water",
+   "name": "Tuna, canned in water",
+   "group": "fish",
+   "unit": "g",
+   "per100": {
+    "kcal": 86,
+    "protein_g": 19.4,
+    "carbs_g": 0,
+    "fat_g": 1,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 0.2,
+    "sodium_mg": 247
+   },
+   "portion": {
+    "label": "1 can drained",
+    "amount": 112
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 173709
+   },
+   "order": 130
+  },
+  {
+   "id": "sardines-canned",
+   "name": "Sardines, canned",
+   "group": "fish",
+   "unit": "g",
+   "per100": {
+    "kcal": 208,
+    "protein_g": 24.6,
+    "carbs_g": 0,
+    "fat_g": 11.5,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 1.5,
+    "sodium_mg": 307
+   },
+   "portion": {
+    "label": "1 can drained",
+    "amount": 90
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 175139
+   },
+   "order": 132
+  },
+  {
+   "id": "prawns",
+   "name": "Prawns",
+   "group": "fish",
+   "unit": "g",
+   "per100": {
+    "kcal": 71,
+    "protein_g": 13.6,
+    "carbs_g": 0.9,
+    "fat_g": 1,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 0.3,
+    "sodium_mg": 566
+   },
+   "portion": {
+    "label": "1 serving",
+    "amount": 100
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 174210
+   },
+   "order": 134
+  },
+  {
+   "id": "surimi-crab-sticks",
+   "name": "Surimi (crab sticks)",
+   "group": "fish",
+   "unit": "g",
+   "per100": {
+    "kcal": 99,
+    "protein_g": 15.2,
+    "carbs_g": 6.9,
+    "fat_g": 0.9,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 0.2,
+    "sodium_mg": 143
+   },
+   "portion": {
+    "label": "3 sticks",
+    "amount": 50
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 173702
+   },
+   "order": 137
+  },
+  {
+   "id": "tofu",
+   "name": "Tofu",
+   "group": "protein",
+   "unit": "g",
+   "per100": {
+    "kcal": 144,
+    "protein_g": 17.3,
+    "carbs_g": 2.8,
+    "fat_g": 8.7,
+    "fiber_g": 2.3,
+    "sugar_g": null,
+    "sat_fat_g": 1.3,
+    "sodium_mg": 14
+   },
+   "portion": {
+    "label": "1/2 block",
+    "amount": 125
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 172475
+   },
+   "order": 138
+  },
+  {
+   "id": "tempeh",
+   "name": "Tempeh",
+   "group": "protein",
+   "unit": "g",
+   "per100": {
+    "kcal": 192,
+    "protein_g": 20.3,
+    "carbs_g": 7.6,
+    "fat_g": 10.8,
+    "fiber_g": null,
+    "sugar_g": null,
+    "sat_fat_g": 2.5,
+    "sodium_mg": 9
+   },
+   "portion": {
+    "label": "1 serving",
+    "amount": 100
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 174272
+   },
+   "order": 139
+  },
+  {
+   "id": "kidney-beans-canned",
+   "name": "Kidney beans, canned",
+   "group": "legume",
+   "unit": "g",
+   "per100": {
+    "kcal": 84,
+    "protein_g": 5.2,
+    "carbs_g": 14.5,
+    "fat_g": 0.6,
+    "fiber_g": 4.3,
+    "sugar_g": 1.9,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 296
+   },
+   "portion": {
+    "label": "1/2 can",
+    "amount": 120
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 173741
+   },
+   "order": 142
+  },
+  {
+   "id": "black-beans-canned",
+   "name": "Black beans, canned",
+   "group": "legume",
+   "unit": "g",
+   "per100": {
+    "kcal": 91,
+    "protein_g": 6,
+    "carbs_g": 16.6,
+    "fat_g": 0.3,
+    "fiber_g": 6.9,
+    "sugar_g": 0.2,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 138
+   },
+   "portion": {
+    "label": "1/2 can",
+    "amount": 120
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 175238
+   },
+   "order": 143
+  },
+  {
+   "id": "baked-beans",
+   "name": "Baked beans",
+   "group": "legume",
+   "unit": "g",
+   "per100": {
+    "kcal": 94,
+    "protein_g": 4.8,
+    "carbs_g": 21.1,
+    "fat_g": 0.4,
+    "fiber_g": 4.1,
+    "sugar_g": 8,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 343
+   },
+   "portion": {
+    "label": "1/2 can",
+    "amount": 200
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 175182
+   },
+   "order": 145
+  },
+  {
+   "id": "lentils-dry",
+   "name": "Lentils, dry",
+   "group": "legume",
+   "unit": "g",
+   "per100": {
+    "kcal": 352,
+    "protein_g": 24.6,
+    "carbs_g": 63.4,
+    "fat_g": 1.1,
+    "fiber_g": 10.7,
+    "sugar_g": 2,
+    "sat_fat_g": 0.2,
+    "sodium_mg": 6
+   },
+   "portion": {
+    "label": "1/4 cup dry",
+    "amount": 50
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 172420
+   },
+   "order": 146
+  },
+  {
+   "id": "red-lentils-dry",
+   "name": "Red lentils, dry",
+   "group": "legume",
+   "unit": "g",
+   "per100": {
+    "kcal": 358,
+    "protein_g": 23.9,
+    "carbs_g": 63.1,
+    "fat_g": 2.2,
+    "fiber_g": 10.8,
+    "sugar_g": null,
+    "sat_fat_g": 0.4,
+    "sodium_mg": 7
+   },
+   "portion": {
+    "label": "1/4 cup dry",
+    "amount": 50
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 174284
+   },
+   "order": 147
+  },
+  {
+   "id": "hummus",
+   "name": "Hummus",
+   "group": "legume",
+   "unit": "g",
+   "per100": {
+    "kcal": 237,
+    "protein_g": 7.8,
+    "carbs_g": 15,
+    "fat_g": 17.8,
+    "fiber_g": 5.5,
+    "sugar_g": 0.6,
+    "sat_fat_g": 2.6,
+    "sodium_mg": 426
+   },
+   "portion": {
+    "label": "2 tbsp",
+    "amount": 30
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 174289
+   },
+   "order": 148
+  },
+  {
+   "id": "peanuts",
+   "name": "Peanuts",
+   "group": "nut",
+   "unit": "g",
+   "per100": {
+    "kcal": 567,
+    "protein_g": 25.8,
+    "carbs_g": 16.1,
+    "fat_g": 49.2,
+    "fiber_g": 8.5,
+    "sugar_g": 4.7,
+    "sat_fat_g": 6.3,
+    "sodium_mg": 18
+   },
+   "portion": {
+    "label": "1 handful",
+    "amount": 30
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 172430
+   },
+   "order": 149
+  },
+  {
+   "id": "almonds",
+   "name": "Almonds",
+   "group": "nut",
+   "unit": "g",
+   "per100": {
+    "kcal": 579,
+    "protein_g": 21.2,
+    "carbs_g": 21.6,
+    "fat_g": 49.9,
+    "fiber_g": 12.5,
+    "sugar_g": 4.4,
+    "sat_fat_g": 3.8,
+    "sodium_mg": 1
+   },
+   "portion": {
+    "label": "1 handful",
+    "amount": 28
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170567
+   },
+   "order": 150
+  },
+  {
+   "id": "walnuts",
+   "name": "Walnuts",
+   "group": "nut",
+   "unit": "g",
+   "per100": {
+    "kcal": 654,
+    "protein_g": 15.2,
+    "carbs_g": 13.7,
+    "fat_g": 65.2,
+    "fiber_g": 6.7,
+    "sugar_g": 2.6,
+    "sat_fat_g": 6.1,
+    "sodium_mg": 2
+   },
+   "portion": {
+    "label": "1 handful",
+    "amount": 28
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170187
+   },
+   "order": 151
+  },
+  {
+   "id": "cashews",
+   "name": "Cashews",
+   "group": "nut",
+   "unit": "g",
+   "per100": {
+    "kcal": 553,
+    "protein_g": 18.2,
+    "carbs_g": 30.2,
+    "fat_g": 43.9,
+    "fiber_g": 3.3,
+    "sugar_g": 5.9,
+    "sat_fat_g": 7.8,
+    "sodium_mg": 12
+   },
+   "portion": {
+    "label": "1 handful",
+    "amount": 28
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170162
+   },
+   "order": 152
+  },
+  {
+   "id": "hazelnuts",
+   "name": "Hazelnuts",
+   "group": "nut",
+   "unit": "g",
+   "per100": {
+    "kcal": 628,
+    "protein_g": 15,
+    "carbs_g": 16.7,
+    "fat_g": 60.8,
+    "fiber_g": 9.7,
+    "sugar_g": 4.3,
+    "sat_fat_g": 4.5,
+    "sodium_mg": 0
+   },
+   "portion": {
+    "label": "1 handful",
+    "amount": 28
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170581
+   },
+   "order": 153
+  },
+  {
+   "id": "pistachios",
+   "name": "Pistachios",
+   "group": "nut",
+   "unit": "g",
+   "per100": {
+    "kcal": 560,
+    "protein_g": 20.2,
+    "carbs_g": 27.2,
+    "fat_g": 45.3,
+    "fiber_g": 10.6,
+    "sugar_g": 7.7,
+    "sat_fat_g": 5.9,
+    "sodium_mg": 1
+   },
+   "portion": {
+    "label": "1 handful",
+    "amount": 28
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170184
+   },
+   "order": 154
+  },
+  {
+   "id": "pumpkin-seeds",
+   "name": "Pumpkin seeds",
+   "group": "nut",
+   "unit": "g",
+   "per100": {
+    "kcal": 559,
+    "protein_g": 30.2,
+    "carbs_g": 10.7,
+    "fat_g": 49.1,
+    "fiber_g": 6,
+    "sugar_g": 1.4,
+    "sat_fat_g": 8.7,
+    "sodium_mg": 7
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 10
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170556
+   },
+   "order": 155
+  },
+  {
+   "id": "sunflower-seeds",
+   "name": "Sunflower seeds",
+   "group": "nut",
+   "unit": "g",
+   "per100": {
+    "kcal": 584,
+    "protein_g": 20.8,
+    "carbs_g": 20,
+    "fat_g": 51.5,
+    "fiber_g": 8.6,
+    "sugar_g": 2.6,
+    "sat_fat_g": 4.5,
+    "sodium_mg": 9
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 10
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170562
+   },
+   "order": 156
+  },
+  {
+   "id": "chia-seeds",
+   "name": "Chia seeds",
+   "group": "nut",
+   "unit": "g",
+   "per100": {
+    "kcal": 486,
+    "protein_g": 16.5,
+    "carbs_g": 42.1,
+    "fat_g": 30.7,
+    "fiber_g": 34.4,
+    "sugar_g": null,
+    "sat_fat_g": 3.3,
+    "sodium_mg": 16
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 12
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170554
+   },
+   "order": 157
+  },
+  {
+   "id": "flax-seeds",
+   "name": "Flax seeds",
+   "group": "nut",
+   "unit": "g",
+   "per100": {
+    "kcal": 534,
+    "protein_g": 18.3,
+    "carbs_g": 28.9,
+    "fat_g": 42.2,
+    "fiber_g": 27.3,
+    "sugar_g": 1.6,
+    "sat_fat_g": 3.7,
+    "sodium_mg": 30
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 10
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169414
+   },
+   "order": 158
+  },
+  {
+   "id": "sesame-seeds",
+   "name": "Sesame seeds",
+   "group": "nut",
+   "unit": "g",
+   "per100": {
+    "kcal": 573,
+    "protein_g": 17.7,
+    "carbs_g": 23.5,
+    "fat_g": 49.7,
+    "fiber_g": 11.8,
+    "sugar_g": 0.3,
+    "sat_fat_g": 7,
+    "sodium_mg": 11
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 9
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170150
+   },
+   "order": 159
+  },
+  {
+   "id": "peanut-butter",
+   "name": "Peanut butter",
+   "group": "nut",
+   "unit": "g",
+   "per100": {
+    "kcal": 598,
+    "protein_g": 22.2,
+    "carbs_g": 22.3,
+    "fat_g": 51.4,
+    "fiber_g": 5,
+    "sugar_g": 10.5,
+    "sat_fat_g": 10.3,
+    "sodium_mg": 426
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 16
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 174266
+   },
+   "order": 160
+  },
+  {
+   "id": "almond-butter",
+   "name": "Almond butter",
+   "group": "nut",
+   "unit": "g",
+   "per100": {
+    "kcal": 614,
+    "protein_g": 21,
+    "carbs_g": 18.8,
+    "fat_g": 55.5,
+    "fiber_g": 10.3,
+    "sugar_g": 6.3,
+    "sat_fat_g": 6.6,
+    "sodium_mg": 227
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 16
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 168603
+   },
+   "order": 161
+  },
+  {
+   "id": "tahini",
+   "name": "Tahini",
+   "group": "nut",
+   "unit": "g",
+   "per100": {
+    "kcal": 595,
+    "protein_g": 17,
+    "carbs_g": 21.2,
+    "fat_g": 53.8,
+    "fiber_g": 9.3,
+    "sugar_g": 0.5,
+    "sat_fat_g": 7.5,
+    "sodium_mg": 115
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 15
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170189
+   },
+   "order": 162
+  },
+  {
+   "id": "sunflower-oil",
+   "name": "Sunflower oil",
+   "group": "fat",
+   "unit": "g",
+   "per100": {
+    "kcal": 884,
+    "protein_g": 0,
+    "carbs_g": 0,
+    "fat_g": 100,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 10.3,
+    "sodium_mg": 0
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 14
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 171025
+   },
+   "order": 165
+  },
+  {
+   "id": "margarine",
+   "name": "Margarine",
+   "group": "fat",
+   "unit": "g",
+   "per100": {
+    "kcal": 717,
+    "protein_g": 0.2,
+    "carbs_g": 0.7,
+    "fat_g": 80.7,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 15.2,
+    "sodium_mg": 751
+   },
+   "portion": {
+    "label": "1 tsp",
+    "amount": 5
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 171435
+   },
+   "order": 168
+  },
+  {
+   "id": "mayonnaise",
+   "name": "Mayonnaise",
+   "group": "fat",
+   "unit": "g",
+   "per100": {
+    "kcal": 680,
+    "protein_g": 1,
+    "carbs_g": 0.6,
+    "fat_g": 74.9,
+    "fiber_g": 0,
+    "sugar_g": 0.6,
+    "sat_fat_g": 11.7,
+    "sodium_mg": 635
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 14
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 171009
+   },
+   "order": 169
+  },
+  {
+   "id": "honey",
+   "name": "Honey",
+   "group": "sweet",
+   "unit": "g",
+   "per100": {
+    "kcal": 304,
+    "protein_g": 0.3,
+    "carbs_g": 82.4,
+    "fat_g": 0,
+    "fiber_g": 0.2,
+    "sugar_g": 82.1,
+    "sat_fat_g": 0,
+    "sodium_mg": 4
+   },
+   "portion": {
+    "label": "1 tsp",
+    "amount": 7
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169640
+   },
+   "order": 170
+  },
+  {
+   "id": "sugar",
+   "name": "Sugar",
+   "group": "sweet",
+   "unit": "g",
+   "per100": {
+    "kcal": 387,
+    "protein_g": 0,
+    "carbs_g": 100,
+    "fat_g": 0,
+    "fiber_g": 0,
+    "sugar_g": 99.8,
+    "sat_fat_g": 0,
+    "sodium_mg": 1
+   },
+   "portion": {
+    "label": "1 tsp",
+    "amount": 4
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169655
+   },
+   "order": 171
+  },
+  {
+   "id": "brown-sugar",
+   "name": "Brown sugar",
+   "group": "sweet",
+   "unit": "g",
+   "per100": {
+    "kcal": 380,
+    "protein_g": 0.1,
+    "carbs_g": 98.1,
+    "fat_g": 0,
+    "fiber_g": 0,
+    "sugar_g": 97,
+    "sat_fat_g": 0,
+    "sodium_mg": 28
+   },
+   "portion": {
+    "label": "1 tsp",
+    "amount": 4
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 168833
+   },
+   "order": 172
+  },
+  {
+   "id": "dark-chocolate",
+   "name": "Dark chocolate",
+   "group": "sweet",
+   "unit": "g",
+   "per100": {
+    "kcal": 598,
+    "protein_g": 7.8,
+    "carbs_g": 45.9,
+    "fat_g": 42.6,
+    "fiber_g": 10.9,
+    "sugar_g": 24,
+    "sat_fat_g": 24.5,
+    "sodium_mg": 20
+   },
+   "portion": {
+    "label": "2 squares",
+    "amount": 20
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170273
+   },
+   "order": 176
+  },
+  {
+   "id": "milk-chocolate",
+   "name": "Milk chocolate",
+   "group": "sweet",
+   "unit": "g",
+   "per100": {
+    "kcal": 535,
+    "protein_g": 7.7,
+    "carbs_g": 59.4,
+    "fat_g": 29.7,
+    "fiber_g": 3.4,
+    "sugar_g": 51.5,
+    "sat_fat_g": 18.5,
+    "sodium_mg": 79
+   },
+   "portion": {
+    "label": "2 squares",
+    "amount": 20
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 167587
+   },
+   "order": 177
+  },
+  {
+   "id": "ice-cream",
+   "name": "Ice cream",
+   "group": "sweet",
+   "unit": "g",
+   "per100": {
+    "kcal": 207,
+    "protein_g": 3.5,
+    "carbs_g": 23.6,
+    "fat_g": 11,
+    "fiber_g": 0.7,
+    "sugar_g": 21.2,
+    "sat_fat_g": 6.8,
+    "sodium_mg": 80
+   },
+   "portion": {
+    "label": "1 scoop",
+    "amount": 65
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 167575
+   },
+   "order": 183
+  },
+  {
+   "id": "crisps-potato-chips",
+   "name": "Crisps (potato chips)",
+   "group": "snack",
+   "unit": "g",
+   "per100": {
+    "kcal": 532,
+    "protein_g": 6.4,
+    "carbs_g": 53.8,
+    "fat_g": 34,
+    "fiber_g": 3.1,
+    "sugar_g": 0.3,
+    "sat_fat_g": 3.4,
+    "sodium_mg": 527
+   },
+   "portion": {
+    "label": "1 small bag",
+    "amount": 25
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169677
+   },
+   "order": 188
+  },
+  {
+   "id": "tortilla-chips",
+   "name": "Tortilla chips",
+   "group": "snack",
+   "unit": "g",
+   "per100": {
+    "kcal": 472,
+    "protein_g": 7.1,
+    "carbs_g": 67.8,
+    "fat_g": 20.7,
+    "fiber_g": 5.4,
+    "sugar_g": 0.8,
+    "sat_fat_g": 2.8,
+    "sodium_mg": 328
+   },
+   "portion": {
+    "label": "1 handful",
+    "amount": 30
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 167558
+   },
+   "order": 189
+  },
+  {
+   "id": "pretzels",
+   "name": "Pretzels",
+   "group": "snack",
+   "unit": "g",
+   "per100": {
+    "kcal": 384,
+    "protein_g": 10,
+    "carbs_g": 80.4,
+    "fat_g": 2.9,
+    "fiber_g": 3.4,
+    "sugar_g": 2.2,
+    "sat_fat_g": 0.4,
+    "sodium_mg": 1240
+   },
+   "portion": {
+    "label": "1 handful",
+    "amount": 30
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 167555
+   },
+   "order": 191
+  },
+  {
+   "id": "salted-peanuts",
+   "name": "Salted peanuts",
+   "group": "snack",
+   "unit": "g",
+   "per100": {
+    "kcal": 587,
+    "protein_g": 24.4,
+    "carbs_g": 21.3,
+    "fat_g": 49.7,
+    "fiber_g": 8.4,
+    "sugar_g": 4.9,
+    "sat_fat_g": 7.7,
+    "sodium_mg": 410
+   },
+   "portion": {
+    "label": "1 handful",
+    "amount": 30
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 174262
+   },
+   "order": 192
+  },
+  {
+   "id": "tomato-ketchup",
+   "name": "Tomato ketchup",
+   "group": "sauce",
+   "unit": "g",
+   "per100": {
+    "kcal": 101,
+    "protein_g": 1,
+    "carbs_g": 27.4,
+    "fat_g": 0.1,
+    "fiber_g": 0.3,
+    "sugar_g": 21.3,
+    "sat_fat_g": 0,
+    "sodium_mg": 907
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 17
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 168556
+   },
+   "order": 211
+  },
+  {
+   "id": "soy-sauce",
+   "name": "Soy sauce",
+   "group": "sauce",
+   "unit": "g",
+   "per100": {
+    "kcal": 57,
+    "protein_g": 9.1,
+    "carbs_g": 5.6,
+    "fat_g": 0.3,
+    "fiber_g": 0.7,
+    "sugar_g": 0.5,
+    "sat_fat_g": 0,
+    "sodium_mg": 3598
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 16
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 172473
+   },
+   "order": 213
+  },
+  {
+   "id": "tomato-paste",
+   "name": "Tomato paste",
+   "group": "sauce",
+   "unit": "g",
+   "per100": {
+    "kcal": 82,
+    "protein_g": 4.3,
+    "carbs_g": 18.9,
+    "fat_g": 0.5,
+    "fiber_g": 4.1,
+    "sugar_g": 12.2,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 59
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 16
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170459
+   },
+   "order": 219
+  },
+  {
+   "id": "beer",
+   "name": "Beer",
+   "group": "drink",
+   "unit": "ml",
+   "per100": {
+    "kcal": 43,
+    "protein_g": 0.5,
+    "carbs_g": 3.6,
+    "fat_g": 0,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 0,
+    "sodium_mg": 4
+   },
+   "portion": {
+    "label": "1 bottle",
+    "amount": 330
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 168746
+   },
+   "order": 231
+  },
+  {
+   "id": "white-wine",
+   "name": "White wine",
+   "group": "drink",
+   "unit": "ml",
+   "per100": {
+    "kcal": 84,
+    "protein_g": 0.1,
+    "carbs_g": 2.2,
+    "fat_g": 0,
+    "fiber_g": 0,
+    "sugar_g": 1,
+    "sat_fat_g": null,
+    "sodium_mg": 5
+   },
+   "portion": {
+    "label": "1 glass",
+    "amount": 150
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 174110
+   },
+   "order": 233
+  },
+  {
+   "id": "skimmed-milk-powder",
+   "name": "Skimmed milk powder",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 362,
+    "protein_g": 36.2,
+    "carbs_g": 52,
+    "fat_g": 0.8,
+    "fiber_g": 0,
+    "sugar_g": 52,
+    "sat_fat_g": 0.5,
+    "sodium_mg": 535
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 10
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170877
+   },
+   "order": 245
+  },
+  {
+   "id": "condensed-milk",
+   "name": "Condensed milk",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 321,
+    "protein_g": 7.9,
+    "carbs_g": 54.4,
+    "fat_g": 8.7,
+    "fiber_g": 0,
+    "sugar_g": 54.4,
+    "sat_fat_g": 5.5,
+    "sodium_mg": 127
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 20
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 171275
+   },
+   "order": 246
+  },
+  {
+   "id": "brie",
+   "name": "Brie",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 334,
+    "protein_g": 20.8,
+    "carbs_g": 0.5,
+    "fat_g": 27.7,
+    "fiber_g": 0,
+    "sugar_g": 0.5,
+    "sat_fat_g": 17.4,
+    "sodium_mg": 629
+   },
+   "portion": {
+    "label": "1 slice",
+    "amount": 30
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 172177
+   },
+   "order": 251
+  },
+  {
+   "id": "camembert",
+   "name": "Camembert",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 300,
+    "protein_g": 19.8,
+    "carbs_g": 0.5,
+    "fat_g": 24.3,
+    "fiber_g": 0,
+    "sugar_g": 0.5,
+    "sat_fat_g": 15.3,
+    "sodium_mg": 842
+   },
+   "portion": {
+    "label": "1 wedge",
+    "amount": 40
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 172178
+   },
+   "order": 252
+  },
+  {
+   "id": "omelette",
+   "name": "Omelette",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 154,
+    "protein_g": 10.6,
+    "carbs_g": 0.6,
+    "fat_g": 11.7,
+    "fiber_g": 0,
+    "sugar_g": 0.3,
+    "sat_fat_g": 3.3,
+    "sodium_mg": 155
+   },
+   "portion": {
+    "label": "1 omelette",
+    "amount": 120
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 172185
+   },
+   "order": 255
+  },
+  {
+   "id": "scrambled-eggs",
+   "name": "Scrambled eggs",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 149,
+    "protein_g": 10,
+    "carbs_g": 1.6,
+    "fat_g": 11,
+    "fiber_g": 0,
+    "sugar_g": 1.4,
+    "sat_fat_g": 3.3,
+    "sodium_mg": 145
+   },
+   "portion": {
+    "label": "2 eggs",
+    "amount": 120
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 172187
+   },
+   "order": 256
+  },
+  {
+   "id": "baked-potato",
+   "name": "Baked potato",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 93,
+    "protein_g": 2.5,
+    "carbs_g": 21.2,
+    "fat_g": 0.1,
+    "fiber_g": 2.2,
+    "sugar_g": 1.2,
+    "sat_fat_g": 0,
+    "sodium_mg": 10
+   },
+   "portion": {
+    "label": "1 medium",
+    "amount": 173
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170093
+   },
+   "order": 266
+  },
+  {
+   "id": "capers",
+   "name": "Capers",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 23,
+    "protein_g": 2.4,
+    "carbs_g": 4.9,
+    "fat_g": 0.9,
+    "fiber_g": 3.2,
+    "sugar_g": 0.4,
+    "sat_fat_g": 0.2,
+    "sodium_mg": 2348
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 9
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 172238
+   },
+   "order": 272
+  },
+  {
+   "id": "corn-on-the-cob",
+   "name": "Corn on the cob",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 96,
+    "protein_g": 3.4,
+    "carbs_g": 21,
+    "fat_g": 1.5,
+    "fiber_g": 2.4,
+    "sugar_g": 4.5,
+    "sat_fat_g": 0.2,
+    "sodium_mg": 1
+   },
+   "portion": {
+    "label": "1 cob",
+    "amount": 150
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169999
+   },
+   "order": 274
+  },
+  {
+   "id": "edamame",
+   "name": "Edamame",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 121,
+    "protein_g": 11.9,
+    "carbs_g": 8.9,
+    "fat_g": 5.2,
+    "fiber_g": 5.2,
+    "sugar_g": 2.2,
+    "sat_fat_g": 0.6,
+    "sodium_mg": 6
+   },
+   "portion": {
+    "label": "1/2 cup",
+    "amount": 80
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 168411
+   },
+   "order": 275
+  },
+  {
+   "id": "pak-choi",
+   "name": "Pak choi",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 13,
+    "protein_g": 1.5,
+    "carbs_g": 2.2,
+    "fat_g": 0.2,
+    "fiber_g": 1,
+    "sugar_g": 1.2,
+    "sat_fat_g": 0,
+    "sodium_mg": 65
+   },
+   "portion": {
+    "label": "1 head",
+    "amount": 120
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170390
+   },
+   "order": 276
+  },
+  {
+   "id": "parsnip",
+   "name": "Parsnip",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 75,
+    "protein_g": 1.2,
+    "carbs_g": 18,
+    "fat_g": 0.3,
+    "fiber_g": 4.9,
+    "sugar_g": 4.8,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 10
+   },
+   "portion": {
+    "label": "1 medium",
+    "amount": 100
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170417
+   },
+   "order": 279
+  },
+  {
+   "id": "rhubarb",
+   "name": "Rhubarb",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 21,
+    "protein_g": 0.9,
+    "carbs_g": 4.5,
+    "fat_g": 0.2,
+    "fiber_g": 1.8,
+    "sugar_g": 1.1,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 4
+   },
+   "portion": {
+    "label": "1 stalk",
+    "amount": 50
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 167758
+   },
+   "order": 280
+  },
+  {
+   "id": "grapefruit",
+   "name": "Grapefruit",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 32,
+    "protein_g": 0.6,
+    "carbs_g": 8.1,
+    "fat_g": 0.1,
+    "fiber_g": 1.1,
+    "sugar_g": 7,
+    "sat_fat_g": 0,
+    "sodium_mg": 0
+   },
+   "portion": {
+    "label": "1/2 grapefruit",
+    "amount": 125
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 173033
+   },
+   "order": 281
+  },
+  {
+   "id": "apricot",
+   "name": "Apricot",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 48,
+    "protein_g": 1.4,
+    "carbs_g": 11.1,
+    "fat_g": 0.4,
+    "fiber_g": 2,
+    "sugar_g": 9.2,
+    "sat_fat_g": 0,
+    "sodium_mg": 1
+   },
+   "portion": {
+    "label": "1 apricot",
+    "amount": 35
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 171697
+   },
+   "order": 282
+  },
+  {
+   "id": "nectarine",
+   "name": "Nectarine",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 44,
+    "protein_g": 1.1,
+    "carbs_g": 10.6,
+    "fat_g": 0.3,
+    "fiber_g": 1.7,
+    "sugar_g": 7.9,
+    "sat_fat_g": 0,
+    "sodium_mg": 0
+   },
+   "portion": {
+    "label": "1 medium",
+    "amount": 140
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169914
+   },
+   "order": 283
+  },
+  {
+   "id": "blackberries",
+   "name": "Blackberries",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 43,
+    "protein_g": 1.4,
+    "carbs_g": 9.6,
+    "fat_g": 0.5,
+    "fiber_g": 5.3,
+    "sugar_g": 4.9,
+    "sat_fat_g": 0,
+    "sodium_mg": 1
+   },
+   "portion": {
+    "label": "1 handful",
+    "amount": 75
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 173946
+   },
+   "order": 284
+  },
+  {
+   "id": "cranberries-dried",
+   "name": "Cranberries, dried",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 308,
+    "protein_g": 0.2,
+    "carbs_g": 82.8,
+    "fat_g": 1.1,
+    "fiber_g": 5.3,
+    "sugar_g": 72.6,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 5
+   },
+   "portion": {
+    "label": "1 handful",
+    "amount": 30
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 171723
+   },
+   "order": 285
+  },
+  {
+   "id": "prunes",
+   "name": "Prunes",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 240,
+    "protein_g": 2.2,
+    "carbs_g": 63.9,
+    "fat_g": 0.4,
+    "fiber_g": 7.1,
+    "sugar_g": 38.1,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 2
+   },
+   "portion": {
+    "label": "3 prunes",
+    "amount": 30
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 168162
+   },
+   "order": 286
+  },
+  {
+   "id": "papaya",
+   "name": "Papaya",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 43,
+    "protein_g": 0.5,
+    "carbs_g": 10.8,
+    "fat_g": 0.3,
+    "fiber_g": 1.7,
+    "sugar_g": 7.8,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 8
+   },
+   "portion": {
+    "label": "1 cup",
+    "amount": 140
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169926
+   },
+   "order": 287
+  },
+  {
+   "id": "applesauce",
+   "name": "Applesauce",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 42,
+    "protein_g": 0.2,
+    "carbs_g": 11.3,
+    "fat_g": 0.1,
+    "fiber_g": 1.1,
+    "sugar_g": 9.4,
+    "sat_fat_g": 0,
+    "sodium_mg": 2
+   },
+   "portion": {
+    "label": "1/2 cup",
+    "amount": 120
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 171695
+   },
+   "order": 289
+  },
+  {
+   "id": "canned-sweetcorn",
+   "name": "Canned sweetcorn",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 67,
+    "protein_g": 2.3,
+    "carbs_g": 14.3,
+    "fat_g": 1.2,
+    "fiber_g": 2,
+    "sugar_g": 4.4,
+    "sat_fat_g": 0.2,
+    "sodium_mg": 205
+   },
+   "portion": {
+    "label": "1/2 can",
+    "amount": 120
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 169214
+   },
+   "order": 292
+  },
+  {
+   "id": "canned-tomatoes",
+   "name": "Canned tomatoes",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 16,
+    "protein_g": 0.8,
+    "carbs_g": 3.5,
+    "fat_g": 0.3,
+    "fiber_g": 1.9,
+    "sugar_g": 2.6,
+    "sat_fat_g": 0,
+    "sodium_mg": 115
+   },
+   "portion": {
+    "label": "1/2 can",
+    "amount": 200
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170051
+   },
+   "order": 293
+  },
+  {
+   "id": "pecans",
+   "name": "Pecans",
+   "group": "nut",
+   "unit": "g",
+   "per100": {
+    "kcal": 691,
+    "protein_g": 9.2,
+    "carbs_g": 13.9,
+    "fat_g": 72,
+    "fiber_g": 9.6,
+    "sugar_g": 4,
+    "sat_fat_g": 6.2,
+    "sodium_mg": 0
+   },
+   "portion": {
+    "label": "1 handful",
+    "amount": 28
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170182
+   },
+   "order": 295
+  },
+  {
+   "id": "macadamia-nuts",
+   "name": "Macadamia nuts",
+   "group": "nut",
+   "unit": "g",
+   "per100": {
+    "kcal": 718,
+    "protein_g": 7.9,
+    "carbs_g": 13.8,
+    "fat_g": 75.8,
+    "fiber_g": 8.6,
+    "sugar_g": 4.6,
+    "sat_fat_g": 12.1,
+    "sodium_mg": 5
+   },
+   "portion": {
+    "label": "1 handful",
+    "amount": 28
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170178
+   },
+   "order": 296
+  },
+  {
+   "id": "brazil-nuts",
+   "name": "Brazil nuts",
+   "group": "nut",
+   "unit": "g",
+   "per100": {
+    "kcal": 659,
+    "protein_g": 14.3,
+    "carbs_g": 11.7,
+    "fat_g": 67.1,
+    "fiber_g": 7.5,
+    "sugar_g": 2.3,
+    "sat_fat_g": 16.1,
+    "sodium_mg": 3
+   },
+   "portion": {
+    "label": "3 nuts",
+    "amount": 15
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 170569
+   },
+   "order": 297
+  },
+  {
+   "id": "trout",
+   "name": "Trout",
+   "group": "fish",
+   "unit": "g",
+   "per100": {
+    "kcal": 141,
+    "protein_g": 19.9,
+    "carbs_g": 0,
+    "fat_g": 6.2,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 1.4,
+    "sodium_mg": 51
+   },
+   "portion": {
+    "label": "1 fillet",
+    "amount": 120
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 173717
+   },
+   "order": 312
+  },
+  {
+   "id": "sea-bass",
+   "name": "Sea bass",
+   "group": "fish",
+   "unit": "g",
+   "per100": {
+    "kcal": 97,
+    "protein_g": 17.7,
+    "carbs_g": 0,
+    "fat_g": 2.3,
+    "fiber_g": 0,
+    "sugar_g": null,
+    "sat_fat_g": 0.5,
+    "sodium_mg": 69
+   },
+   "portion": {
+    "label": "1 fillet",
+    "amount": 120
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 171948
+   },
+   "order": 313
+  },
+  {
+   "id": "haddock",
+   "name": "Haddock",
+   "group": "fish",
+   "unit": "g",
+   "per100": {
+    "kcal": 74,
+    "protein_g": 16.3,
+    "carbs_g": 0,
+    "fat_g": 0.5,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 213
+   },
+   "portion": {
+    "label": "1 fillet",
+    "amount": 120
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 171964
+   },
+   "order": 314
+  },
+  {
+   "id": "calamari",
+   "name": "Calamari",
+   "group": "fish",
+   "unit": "g",
+   "per100": {
+    "kcal": 92,
+    "protein_g": 15.6,
+    "carbs_g": 3.1,
+    "fat_g": 1.4,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 0.4,
+    "sodium_mg": 44
+   },
+   "portion": {
+    "label": "1 serving",
+    "amount": 100
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 174223
+   },
+   "order": 317
+  },
+  {
+   "id": "mussels",
+   "name": "Mussels",
+   "group": "fish",
+   "unit": "g",
+   "per100": {
+    "kcal": 86,
+    "protein_g": 11.9,
+    "carbs_g": 3.7,
+    "fat_g": 2.2,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 0.4,
+    "sodium_mg": 286
+   },
+   "portion": {
+    "label": "1 serving",
+    "amount": 100
+   },
+   "provenance": {
+    "table": "usda-sr-legacy",
+    "fdcId": 174216
+   },
+   "order": 318
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Additional permission: see ADDITIONAL-PERMISSION.md
+
+import { useEffect, useState } from 'react'
+import { BackHandler, View } from 'react-native'
+import { useLocalSearchParams } from 'expo-router'
+import { Body, Label, Screen, Segmented, Sheet, Slab } from '@goose/ui-native'
+import { space } from '@goose/tokens'
+import { useRepos } from '../../app/_db'
+import { readGoal } from '../../events/goal'
+import { dayOf } from '../../domain/date'
+import { isUsableProfile, type Profile } from '../../domain/estimate'
+import type { WaterUnit } from '../../domain/units'
+import { FigureInput } from '../common/FigureInput'
+import { KeyboardAware, KeyboardPad } from '../common/KeyboardAware'
+import { Field, LabelButton, NavRow, ScreenTitle, TopBar, goBack } from '../chrome'
+import type { TargetsParams } from '../routes'
+import {
+  ACTIVITY_OPTIONS, ESTIMATE_WEIGHT_NOTE, GOAL_OPTIONS, SEX_OPTIONS, choiceOf, draftFromBase, emptyEstimate, estimateFormOf, estimatePreview,
+  macroNote, profileOf, slabOf, toTarget, waterFromInput, waterText, waterToInput, waterUnitLabel, withCarbsFat, withEstimate, withGoal, withKcal,
+  withProtein, type EstimateForm, type GoalChoice, type TargetDraft,
+} from './model'
+
+type SheetKind = 'macros' | 'water' | 'estimate' | null
+
+/** `/targets?estimate`: goal and two figures; the estimate is an optional sheet. */
+export default function TargetsScreen() {
+  const repos = useRepos()
+  const params = useLocalSearchParams() as TargetsParams
+  const [today] = useState(() => dayOf(Date.now()))
+  const [draft, setDraft] = useState<TargetDraft | null>(null)
+  const [profile, setProfile] = useState<Profile | null>(null)
+  const [unit, setUnit] = useState<WaterUnit>('ml')
+  const [sheet, setSheet] = useState<SheetKind>(params.estimate === '1' ? 'estimate' : null)
+  const [est, setEst] = useState<EstimateForm>(emptyEstimate)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  /** A calories or protein figure was typed and not saved yet: Back keeps it instead of dropping it. */
+  const [typed, setTyped] = useState(false)
+
+  useEffect(() => {
+    let live = true
+    void (async () => {
+      const [base, goal, p, u] = await Promise.all([repos.targets.baseFor(today), readGoal(repos), repos.settings.get('profile'), repos.settings.get('waterUnit')])
+      if (!live) return
+      setDraft(draftFromBase(base, goal))
+      const usable = p && isUsableProfile(p) ? p : null
+      setProfile(usable)
+      setEst(estimateFormOf(usable))
+      setUnit(u ?? 'ml')
+    })()
+    return () => {
+      live = false
+    }
+  }, [repos, today])
+
+  if (!draft) {
+    return (
+      <Screen>
+        <TopBar onBack={goBack} />
+      </Screen>
+    )
+  }
+
+  const weight = profile?.weightKg ?? null
+  const slab = slabOf(draft)
+  const note = macroNote(draft)
+  const set = (d: TargetDraft) => {
+    setDraft(d)
+    setError(null)
+  }
+
+  const typedSet = (d: TargetDraft) => {
+    set(d)
+    setTyped(true)
+  }
+
+  const save = async () => {
+    const t = toTarget(draft, weight)
+    if (!t || saving) return
+    setSaving(true)
+    try {
+      await repos.targets.setBase(t, today, draft.estimated ? 'estimate' : 'manual')
+      await repos.settings.set('goal', draft.goal)
+      if (profile) await repos.settings.set('profile', { ...profile, goal: draft.goal })
+      goBack()
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Could not save the target.')
+      setSaving(false)
+    }
+  }
+
+  // Back with a typed, usable figure saves it ("Save target from today" would have); otherwise it just leaves.
+  const back = () => {
+    if (typed && toTarget(draft, weight)) void save()
+    else goBack()
+  }
+
+  const preview = estimatePreview(est, draft.goal)
+  const applyEstimate = async () => {
+    const p = profileOf(est)
+    if (!p || !preview) return
+    setProfile(p)
+    // The typed weight is kept in `profile` for the weight trend of the next version.
+    await repos.settings.set('profile', { ...p, goal: draft.goal })
+    set(withEstimate(draft, preview.target))
+    setSheet(null)
+  }
+
+  return (
+    <KeyboardAware>
+    <Screen scroll footer={<Slab label={slab.label} figure={{ value: slab.figure }} variant={slab.enabled ? 'primary' : 'ghost'} onPress={slab.enabled ? () => void save() : undefined} />}>
+      <BackSaves active={typed && toTarget(draft, weight) != null && !saving} onBack={() => void save()} />
+      <TopBar onBack={back} />
+      <View style={{ paddingTop: space[16], gap: space[8] }}>
+        <Label>Target</Label>
+        <ScreenTitle>Your day</ScreenTitle>
+      </View>
+      <View style={{ marginTop: space[24] }}>
+        <Segmented<GoalChoice> options={GOAL_OPTIONS} value={choiceOf(draft.goal)} onChange={(c) => set(withGoal(draft, c, weight))} accessibilityLabel="Goal" />
+      </View>
+      <View style={{ marginTop: space[24] }}>
+        <Label tone="ink3">Calories a day</Label>
+        <FigureInput value={draft.kcal} onChange={(v) => typedSet(withKcal(draft, v, weight))} live placeholder="—" unit="KCAL" size="current" steps={[104, 88, 72]} accessibilityLabel="Calories a day" />
+      </View>
+      <View style={{ marginTop: space[16] }}>
+        <Label tone="ink3">Protein</Label>
+        <FigureInput value={draft.protein_g} onChange={(v) => typedSet(withProtein(draft, v))} live placeholder="—" unit="G" size="row" accessibilityLabel="Protein in grams" />
+      </View>
+      <View style={{ marginTop: space[16] }}>
+        <NavRow
+          label={draft.carbs_g != null && draft.fat_g != null ? `Carbs ${Math.round(draft.carbs_g)} g · Fat ${Math.round(draft.fat_g)} g` : 'Carbs and fat'}
+          onPress={() => setSheet('macros')}
+          accessibilityLabel="Edit carbs and fat"
+        />
+        <NavRow label={`Water ${waterText(draft.water_ml, unit)}`} onPress={() => setSheet('water')} accessibilityLabel="Edit water" />
+        <NavRow label="Estimate for me" onPress={() => setSheet('estimate')} />
+      </View>
+      {note ? <Body size="secondary" tone="ink3" style={{ marginTop: space[12] }}>{note}</Body> : null}
+      {error ? <Body size="secondary" tone="warn" style={{ marginTop: space[12] }}>{error}</Body> : null}
+
+      <Sheet visible={sheet === 'macros'} onClose={() => setSheet(null)} scroll={false}>
+        <View style={{ padding: space[24], gap: space[16] }}>
+          <Label>Carbs and fat</Label>
+          <View>
+            <Label tone="ink3">Carbs</Label>
+            <FigureInput value={draft.carbs_g} onChange={(v) => set(withCarbsFat(draft, v, draft.fat_g))} unit="G" size="row" accessibilityLabel="Carbs in grams" />
+          </View>
+          <View>
+            <Label tone="ink3">Fat</Label>
+            <FigureInput value={draft.fat_g} onChange={(v) => set(withCarbsFat(draft, draft.carbs_g, v))} unit="G" size="row" accessibilityLabel="Fat in grams" />
+          </View>
+          {note ? <Body size="secondary" tone="ink3">{note}</Body> : null}
+          <LabelButton label="Done" onPress={() => setSheet(null)} />
+        </View>
+        <KeyboardPad />
+      </Sheet>
+
+      <Sheet visible={sheet === 'water'} onClose={() => setSheet(null)} scroll={false}>
+        <View style={{ padding: space[24], gap: space[16] }}>
+          <Label>Water a day</Label>
+          <FigureInput
+            value={waterToInput(draft.water_ml, unit)}
+            onChange={(v) => v != null && v > 0 && set({ ...draft, water_ml: waterFromInput(v, unit) })}
+            unit={waterUnitLabel(unit)}
+            size="row"
+            decimal
+            accessibilityLabel="Water a day"
+          />
+          <LabelButton label="Done" onPress={() => setSheet(null)} />
+        </View>
+        <KeyboardPad />
+      </Sheet>
+
+      <Sheet visible={sheet === 'estimate'} onClose={() => setSheet(null)}>
+        <View style={{ padding: space[24], gap: space[16] }}>
+          <Label>Estimate for me</Label>
+          <Segmented options={SEX_OPTIONS} value={est.sex} onChange={(sex) => setEst({ ...est, sex })} accessibilityLabel="Sex" />
+          <View style={{ flexDirection: 'row', gap: space[16] }}>
+            <Field flex={1} label="Age" value={est.age} onChangeText={(age) => setEst({ ...est, age })} numeric unit="YEARS" />
+            <Field flex={1} label="Height" value={est.heightCm} onChangeText={(heightCm) => setEst({ ...est, heightCm })} numeric unit="CM" />
+            <Field flex={1} label="Weight" value={est.weightKg} onChangeText={(weightKg) => setEst({ ...est, weightKg })} numeric unit="KG" />
+          </View>
+          <View style={{ gap: space[8] }}>
+            <Label tone="ink3">Activity</Label>
+            <Segmented options={ACTIVITY_OPTIONS} value={est.activity} onChange={(activity) => setEst({ ...est, activity })} accessibilityLabel="Activity" />
+          </View>
+          <Body tone={preview ? 'ink' : 'ink3'} accessibilityLiveRegion="polite">{preview ? preview.text : 'Fill in the five fields.'}</Body>
+          <Body size="secondary" tone="ink3">{ESTIMATE_WEIGHT_NOTE}</Body>
+        </View>
+        <Slab
+          label="ESTIMATE"
+          figure={{ value: preview ? `Use ${preview.text.replace(/^About | a day$/g, '')}` : 'Use the estimate' }}
+          variant={preview ? 'primary' : 'ghost'}
+          onPress={preview ? () => void applyEstimate() : undefined}
+        />
+        <KeyboardPad />
+      </Sheet>
+    </Screen>
+    </KeyboardAware>
+  )
+}
+
+/** The phone's own Back with a typed figure saves it too (one press: save, then leave). */
+function BackSaves({ active, onBack }: { active: boolean; onBack: () => void }) {
+  useEffect(() => {
+    if (!active) return
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      onBack()
+      return true
+    })
+    return () => sub.remove()
+  }, [active, onBack])
+  return null
+}

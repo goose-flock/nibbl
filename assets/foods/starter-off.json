@@ -1,0 +1,5580 @@
+{
+ "version": 3,
+ "generatedAt": "2026-12-01",
+ "name": "Nibbl starter foods (Open Food Facts)",
+ "source": "Open Food Facts (https://world.openfoodfacts.org), search-a-licious API",
+ "licence": "Open Database Licence (ODbL) 1.0 (https://opendatacommons.org/licenses/odbl/1-0/) for the database; individual contents under the Database Contents Licence (DbCL) 1.0 (https://opendatacommons.org/licenses/dbcl/1-0/). Attribution: \"Contains information from Open Food Facts, made available under the ODbL (https://opendatacommons.org/licenses/odbl/1-0/).\" Values are medians over several products, so this file is a derived database: keep this notice and share-alike applies to this file.",
+ "userAgent": "Nibbl/2 (gooseapps.eu)",
+ "method": "Per food, the OFF search was queried once; products with complete energy and macros, name containing every query word, internally consistent values and kcal within +-35 % of a guard value were kept (up to the 15 most scanned) and the median of each nutrient stored. Portion labels and gram weights are hand-curated typical household measures and are NOT from OFF. Units are per 100 g (or per 100 ml for liquids).",
+ "count": 137,
+ "foods": [
+  {
+   "id": "pickled-gherkins",
+   "name": "Pickled gherkins",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 16,
+    "protein_g": 0.8,
+    "carbs_g": 2.7,
+    "fat_g": 0,
+    "fiber_g": 0.5,
+    "sugar_g": 0.6,
+    "sat_fat_g": 0,
+    "sodium_mg": 520
+   },
+   "portion": {
+    "label": "2 gherkins",
+    "amount": 60
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 13,
+    "barcodes": [
+     "4088600094663",
+     "4088600372716",
+     "5053526005757",
+     "5901713001399",
+     "0041735056863",
+     "5907556422964",
+     "8606011032461",
+     "01872774",
+     "9415472138396",
+     "5901641004400",
+     "8436530678105",
+     "0078742232997",
+     "0635561010177"
+    ]
+   },
+   "order": 53
+  },
+  {
+   "id": "basmati-rice-dry",
+   "name": "Basmati rice, dry",
+   "group": "grain",
+   "unit": "g",
+   "per100": {
+    "kcal": 356,
+    "protein_g": 8,
+    "carbs_g": 78,
+    "fat_g": 0.5,
+    "fiber_g": 1.2,
+    "sugar_g": 0.1,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 1
+   },
+   "portion": {
+    "label": "1/4 cup dry",
+    "amount": 45
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5011157630229",
+     "5011157630113",
+     "5020580400101",
+     "5020580410483",
+     "7627535696732",
+     "20302245",
+     "4770351102505",
+     "5020580400156",
+     "5020580009533",
+     "0056725260052",
+     "8901537007116",
+     "0041331028349",
+     "0888969000046",
+     "0690225101103",
+     "0745042364122"
+    ]
+   },
+   "order": 60
+  },
+  {
+   "id": "muesli",
+   "name": "Muesli",
+   "group": "grain",
+   "unit": "g",
+   "per100": {
+    "kcal": 370,
+    "protein_g": 10.6,
+    "carbs_g": 64,
+    "fat_g": 5.8,
+    "fiber_g": 8.8,
+    "sugar_g": 14,
+    "sat_fat_g": 2,
+    "sodium_mg": 20
+   },
+   "portion": {
+    "label": "1 bowl",
+    "amount": 50
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "3580281080108",
+     "20290542",
+     "3580281080122",
+     "4088600169927",
+     "3270190111108",
+     "00271493",
+     "5051413365236",
+     "29306497",
+     "5900617030795",
+     "5099856000017",
+     "9319133335523",
+     "9311898198733",
+     "3560071000417",
+     "5000129339796",
+     "9311898198726"
+    ]
+   },
+   "order": 66
+  },
+  {
+   "id": "cornflakes",
+   "name": "Cornflakes",
+   "group": "grain",
+   "unit": "g",
+   "per100": {
+    "kcal": 378,
+    "protein_g": 7.6,
+    "carbs_g": 83,
+    "fat_g": 1,
+    "fiber_g": 3.8,
+    "sugar_g": 5.9,
+    "sat_fat_g": 0.2,
+    "sodium_mg": 440
+   },
+   "portion": {
+    "label": "1 bowl",
+    "amount": 30
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "00358149",
+     "5059319014784",
+     "7613269234210",
+     "3560071267575",
+     "9100000847009",
+     "00298186",
+     "9310055537224",
+     "7610800322368",
+     "9100000777290",
+     "7613034709219",
+     "4008713700343",
+     "5054781459170",
+     "4306188358961",
+     "20269067",
+     "5059319010267"
+    ]
+   },
+   "order": 67
+  },
+  {
+   "id": "granola",
+   "name": "Granola",
+   "group": "grain",
+   "unit": "g",
+   "per100": {
+    "kcal": 450,
+    "protein_g": 8.3,
+    "carbs_g": 66.7,
+    "fat_g": 18.1,
+    "fiber_g": 7.1,
+    "sugar_g": 23.4,
+    "sat_fat_g": 4.6,
+    "sodium_mg": 113
+   },
+   "portion": {
+    "label": "1/2 cup",
+    "amount": 45
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "4088600325224",
+     "7622210701336",
+     "0687456213057",
+     "0024300031076",
+     "0856416000017",
+     "0687456223551",
+     "0655852000267",
+     "28404392",
+     "0030000311752",
+     "0851100003176",
+     "4820192180016",
+     "0793573682765",
+     "0793573682710",
+     "9337825002270",
+     "9300605116412"
+    ]
+   },
+   "order": 68
+  },
+  {
+   "id": "sourdough-bread",
+   "name": "Sourdough bread",
+   "group": "bread",
+   "unit": "g",
+   "per100": {
+    "kcal": 245,
+    "protein_g": 8.8,
+    "carbs_g": 47.9,
+    "fat_g": 1.7,
+    "fiber_g": 2.3,
+    "sugar_g": 1.5,
+    "sat_fat_g": 0,
+    "sodium_mg": 386
+   },
+   "portion": {
+    "label": "1 slice",
+    "amount": 45
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "0078742135472",
+     "0793617000104",
+     "0071314045445",
+     "5060505601329",
+     "4056489057734",
+     "0021130183432",
+     "0011110884657",
+     "0289816001702",
+     "9339687087860",
+     "0230494804994",
+     "0657082026109",
+     "5025125000143",
+     "0635381036067",
+     "0057483001178",
+     "0072250029742"
+    ]
+   },
+   "order": 72
+  },
+  {
+   "id": "bread-roll",
+   "name": "Bread roll",
+   "group": "bread",
+   "unit": "g",
+   "per100": {
+    "kcal": 253,
+    "protein_g": 8.9,
+    "carbs_g": 48.2,
+    "fat_g": 2.1,
+    "fiber_g": 2.5,
+    "sugar_g": 2.5,
+    "sat_fat_g": 0.5,
+    "sodium_mg": 544
+   },
+   "portion": {
+    "label": "1 roll",
+    "amount": 50
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 9,
+    "barcodes": [
+     "9300601291243",
+     "9300633022587",
+     "9312743010163",
+     "0205094802794",
+     "0201145602993",
+     "0041735237705",
+     "56023619",
+     "03202534",
+     "0201461003290"
+    ]
+   },
+   "order": 74
+  },
+  {
+   "id": "tortilla-wrap",
+   "name": "Tortilla wrap",
+   "group": "bread",
+   "unit": "g",
+   "per100": {
+    "kcal": 290,
+    "protein_g": 8.9,
+    "carbs_g": 49.7,
+    "fat_g": 5,
+    "fiber_g": 4.5,
+    "sugar_g": 2.6,
+    "sat_fat_g": 1.8,
+    "sodium_mg": 390
+   },
+   "portion": {
+    "label": "1 wrap",
+    "amount": 60
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "4056489018636",
+     "4056489328766",
+     "20501396",
+     "4088600111209",
+     "5057967342044",
+     "4056489239642",
+     "01810295",
+     "5057967342082",
+     "4056489476672",
+     "4056489239666",
+     "5057753924553",
+     "01808414",
+     "4056489476665",
+     "4337185855627",
+     "5012121004497"
+    ]
+   },
+   "order": 75
+  },
+  {
+   "id": "crackers",
+   "name": "Crackers",
+   "group": "bread",
+   "unit": "g",
+   "per100": {
+    "kcal": 455,
+    "protein_g": 8.1,
+    "carbs_g": 67.7,
+    "fat_g": 16.6,
+    "fiber_g": 3.3,
+    "sugar_g": 3.7,
+    "sat_fat_g": 2.3,
+    "sodium_mg": 520
+   },
+   "portion": {
+    "label": "5 crackers",
+    "amount": 20
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "7622201685003",
+     "8008698003503",
+     "5000396038057",
+     "0072417194719",
+     "20472313",
+     "8000605801677",
+     "20891299",
+     "0044000000578",
+     "0897580000106",
+     "0606541940012",
+     "8434165446434",
+     "20472283",
+     "0750515018402",
+     "5034083004834",
+     "5000197154239"
+    ]
+   },
+   "order": 80
+  },
+  {
+   "id": "pancake-mix",
+   "name": "Pancake mix",
+   "group": "grain",
+   "unit": "g",
+   "per100": {
+    "kcal": 359,
+    "protein_g": 7.9,
+    "carbs_g": 68.8,
+    "fat_g": 3.7,
+    "fiber_g": 2.4,
+    "sugar_g": 6.1,
+    "sat_fat_g": 0.3,
+    "sodium_mg": 868
+   },
+   "portion": {
+    "label": "1 serving",
+    "amount": 50
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5011766010849",
+     "0016000420601",
+     "5000254021061",
+     "0728028110661",
+     "5055950600249",
+     "00618977",
+     "9353799002528",
+     "0720516010712",
+     "0041190074594",
+     "0074026600810",
+     "4255582807844",
+     "0041460203129",
+     "0041460203136",
+     "0074703101227",
+     "0079800121307"
+    ]
+   },
+   "order": 82
+  },
+  {
+   "id": "gnocchi",
+   "name": "Gnocchi",
+   "group": "grain",
+   "unit": "g",
+   "per100": {
+    "kcal": 155,
+    "protein_g": 3.8,
+    "carbs_g": 33,
+    "fat_g": 0.5,
+    "fiber_g": 2.2,
+    "sugar_g": 0.7,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 421
+   },
+   "portion": {
+    "label": "1 serving",
+    "amount": 150
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "8008343201179",
+     "8001250009999",
+     "00636186",
+     "20305093",
+     "5052909678823",
+     "20031664",
+     "20031657",
+     "3153575542011",
+     "4058172848742",
+     "8006013016689",
+     "5010251594178",
+     "21454318",
+     "5054781531081",
+     "7610827510892",
+     "3416310001113"
+    ]
+   },
+   "order": 87
+  },
+  {
+   "id": "whole-milk",
+   "name": "Whole milk",
+   "group": "dairy",
+   "unit": "ml",
+   "per100": {
+    "kcal": 64,
+    "protein_g": 3.4,
+    "carbs_g": 4.7,
+    "fat_g": 3.5,
+    "fiber_g": 0,
+    "sugar_g": 4.7,
+    "sat_fat_g": 2.3,
+    "sodium_mg": 44
+   },
+   "portion": {
+    "label": "1 glass",
+    "amount": 250
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5000436338840",
+     "20017743",
+     "20332167",
+     "00181402",
+     "5000119115881",
+     "01137613",
+     "5031021057976",
+     "0093966009989",
+     "0011110429087",
+     "0041900076412",
+     "5099874079798",
+     "0072804002016",
+     "0688267036118",
+     "0041220189298",
+     "5000119092588"
+    ]
+   },
+   "order": 88
+  },
+  {
+   "id": "skimmed-milk",
+   "name": "Skimmed milk",
+   "group": "dairy",
+   "unit": "ml",
+   "per100": {
+    "kcal": 37,
+    "protein_g": 3.6,
+    "carbs_g": 5,
+    "fat_g": 0.5,
+    "fiber_g": 0,
+    "sugar_g": 4.9,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 46
+   },
+   "portion": {
+    "label": "1 glass",
+    "amount": 250
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "20511289",
+     "5055540004334",
+     "5000119115928",
+     "01137729",
+     "00357500",
+     "20335663",
+     "4088600003788",
+     "5000316030055",
+     "5011357000051",
+     "5057008003583",
+     "1137729",
+     "6408430000432",
+     "3760128640669",
+     "6271002110712",
+     "5000169930083"
+    ]
+   },
+   "order": 90
+  },
+  {
+   "id": "oat-milk",
+   "name": "Oat milk",
+   "group": "dairy",
+   "unit": "ml",
+   "per100": {
+    "kcal": 48,
+    "protein_g": 1.1,
+    "carbs_g": 7.1,
+    "fat_g": 1.5,
+    "fiber_g": 0.8,
+    "sugar_g": 3.4,
+    "sat_fat_g": 0.2,
+    "sodium_mg": 40
+   },
+   "portion": {
+    "label": "1 glass",
+    "amount": 250
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "7394376665035",
+     "7394376123337",
+     "5711953121234",
+     "5060362071709",
+     "7394376620713",
+     "5060362071051",
+     "7394376620867",
+     "5711953121258",
+     "7394376617980",
+     "5411788041157",
+     "7394376614545",
+     "5060266970023",
+     "5057753892142",
+     "5060120285683",
+     "7394376615825"
+    ]
+   },
+   "order": 91
+  },
+  {
+   "id": "soy-milk",
+   "name": "Soy milk",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 43,
+    "protein_g": 3,
+    "carbs_g": 3.5,
+    "fat_g": 1.7,
+    "fiber_g": 0,
+    "sugar_g": 3,
+    "sat_fat_g": 0.4,
+    "sodium_mg": 37
+   },
+   "portion": {
+    "label": "1 glass",
+    "amount": 250
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 13,
+    "barcodes": [
+     "4337185832918",
+     "9008684026010",
+     "8424818261866",
+     "4891028720553",
+     "4779046470240",
+     "6281039121117",
+     "0011645004315",
+     "0841541000018",
+     "7290102398782",
+     "4891028708575",
+     "0061954000058",
+     "8627540649418",
+     "4891028711544"
+    ]
+   },
+   "order": 92
+  },
+  {
+   "id": "almond-milk",
+   "name": "Almond milk",
+   "group": "dairy",
+   "unit": "ml",
+   "per100": {
+    "kcal": 20,
+    "protein_g": 0.5,
+    "carbs_g": 0.5,
+    "fat_g": 1.3,
+    "fiber_g": 0.3,
+    "sugar_g": 0.4,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 55
+   },
+   "portion": {
+    "label": "1 glass",
+    "amount": 250
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "4056489041313",
+     "5411188110859",
+     "5054402818102",
+     "4056489695325",
+     "8590421062692",
+     "00381659",
+     "5010251931515",
+     "4337185667954",
+     "5701977001438",
+     "8423352400267",
+     "25026290",
+     "0084253268325",
+     "5900617035301",
+     "5400606967854",
+     "7610900238873"
+    ]
+   },
+   "order": 93
+  },
+  {
+   "id": "skyr",
+   "name": "Skyr",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 65,
+    "protein_g": 10,
+    "carbs_g": 4.1,
+    "fat_g": 0.2,
+    "fiber_g": 0,
+    "sugar_g": 4,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 40
+   },
+   "portion": {
+    "label": "1 pot",
+    "amount": 150
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "3033491704642",
+     "20692285",
+     "4061458229838",
+     "5690845000621",
+     "4016241040503",
+     "5400141550368",
+     "5690516915902",
+     "3033491923043",
+     "7613269878919",
+     "5900531004544",
+     "5690527911801",
+     "5690845001987",
+     "5025840004044",
+     "49098006",
+     "3033490006266"
+    ]
+   },
+   "order": 96
+  },
+  {
+   "id": "mozzarella",
+   "name": "Mozzarella",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 252,
+    "protein_g": 19,
+    "carbs_g": 2,
+    "fat_g": 19,
+    "fiber_g": 0,
+    "sugar_g": 1,
+    "sat_fat_g": 12.9,
+    "sodium_mg": 280
+   },
+   "portion": {
+    "label": "1/2 ball",
+    "amount": 62
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "8000430138719",
+     "8000430133035",
+     "3560070060252",
+     "20047221",
+     "5000462979826",
+     "4056489126867",
+     "20799649",
+     "01099096",
+     "8000430137019",
+     "3701002404823",
+     "5059697270918",
+     "8002670004205",
+     "4088600450490",
+     "4088600457420",
+     "5054070275641"
+    ]
+   },
+   "order": 99
+  },
+  {
+   "id": "double-cream",
+   "name": "Double cream",
+   "group": "dairy",
+   "unit": "ml",
+   "per100": {
+    "kcal": 467,
+    "protein_g": 1.5,
+    "carbs_g": 1.6,
+    "fat_g": 50.5,
+    "fiber_g": 0,
+    "sugar_g": 1.6,
+    "sat_fat_g": 31.4,
+    "sodium_mg": 40
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 15
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5051399457208",
+     "5060426812484",
+     "5057967216055",
+     "01510294",
+     "5010251341352",
+     "5000128795258",
+     "5000169116302",
+     "5000169529799",
+     "5010251341369",
+     "0060383126858",
+     "5060439550144",
+     "5057753939335",
+     "8719200086050",
+     "5010251724315",
+     "00212526"
+    ]
+   },
+   "order": 107
+  },
+  {
+   "id": "kefir",
+   "name": "Kefir",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 57,
+    "protein_g": 3.4,
+    "carbs_g": 4.8,
+    "fat_g": 1.5,
+    "fiber_g": 0.1,
+    "sugar_g": 4.6,
+    "sat_fat_g": 1.1,
+    "sodium_mg": 40
+   },
+   "portion": {
+    "label": "1 glass",
+    "amount": 250
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5060337220415",
+     "5060337221085",
+     "5902057001748",
+     "5900820001353",
+     "5036589254874",
+     "3023290012079",
+     "5900120005013",
+     "8601500134411",
+     "8606106964080",
+     "4056489383000",
+     "4017194469892",
+     "8002670013030",
+     "5057172695805",
+     "3850108037531",
+     "0017077103084"
+    ]
+   },
+   "order": 109
+  },
+  {
+   "id": "chicken-thigh",
+   "name": "Chicken thigh",
+   "group": "meat",
+   "unit": "g",
+   "per100": {
+    "kcal": 193,
+    "protein_g": 17.6,
+    "carbs_g": 0,
+    "fat_g": 12.5,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 3.6,
+    "sodium_mg": 94
+   },
+   "portion": {
+    "label": "1 thigh",
+    "amount": 90
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "4088600147017",
+     "4056489107064",
+     "4088600348865",
+     "5052319468595",
+     "20033491",
+     "5054268934725",
+     "5053526306410",
+     "0240645205457",
+     "29013876",
+     "5057753917999",
+     "0210646006162",
+     "0072562343451",
+     "0295662004538",
+     "2000000124631",
+     "2012056005258"
+    ]
+   },
+   "order": 113
+  },
+  {
+   "id": "chicken-roast",
+   "name": "Chicken, roast",
+   "group": "meat",
+   "unit": "g",
+   "per100": {
+    "kcal": 155,
+    "protein_g": 23,
+    "carbs_g": 1.3,
+    "fat_g": 5.8,
+    "fiber_g": 0.8,
+    "sugar_g": 0.6,
+    "sat_fat_g": 1.3,
+    "sodium_mg": 300
+   },
+   "portion": {
+    "label": "1 serving",
+    "amount": 120
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 9,
+    "barcodes": [
+     "00254427",
+     "5060053601086",
+     "9300601915538",
+     "8710522708149",
+     "5022977009225",
+     "5059697694509",
+     "00423540",
+     "5063089329320",
+     "9312353004590"
+    ]
+   },
+   "order": 114
+  },
+  {
+   "id": "beef-steak",
+   "name": "Beef steak",
+   "group": "meat",
+   "unit": "g",
+   "per100": {
+    "kcal": 159,
+    "protein_g": 20.4,
+    "carbs_g": 0.4,
+    "fat_g": 4.9,
+    "fiber_g": 0,
+    "sugar_g": 0.5,
+    "sat_fat_g": 2.4,
+    "sodium_mg": 72
+   },
+   "portion": {
+    "label": "1 steak",
+    "amount": 200
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "4056489241751",
+     "4088600061344",
+     "4056489112129",
+     "5391515810419",
+     "4088600033808",
+     "4088600418926",
+     "4061459624663",
+     "20248352",
+     "5099874324195",
+     "0085239132685",
+     "0017082873637",
+     "4335619124318",
+     "88649000076",
+     "0088649000076",
+     "0075156123125"
+    ]
+   },
+   "order": 118
+  },
+  {
+   "id": "pork-mince",
+   "name": "Pork mince",
+   "group": "meat",
+   "unit": "g",
+   "per100": {
+    "kcal": 206,
+    "protein_g": 18.5,
+    "carbs_g": 0.5,
+    "fat_g": 15,
+    "fiber_g": 0,
+    "sugar_g": 0.2,
+    "sat_fat_g": 4.9,
+    "sodium_mg": 80
+   },
+   "portion": {
+    "label": "1 serving",
+    "amount": 125
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "4056489384168",
+     "01787405",
+     "4056489128830",
+     "4056489112990",
+     "20717452",
+     "4088600476810",
+     "4056489561545",
+     "5099839584114",
+     "402922790",
+     "4056489148302",
+     "0000402922790",
+     "4056489113218",
+     "4056489744764",
+     "9310645270432",
+     "5099874302568"
+    ]
+   },
+   "order": 120
+  },
+  {
+   "id": "ham",
+   "name": "Ham",
+   "group": "meat",
+   "unit": "g",
+   "per100": {
+    "kcal": 111,
+    "protein_g": 21.1,
+    "carbs_g": 0.7,
+    "fat_g": 2.5,
+    "fiber_g": 0.6,
+    "sugar_g": 0.6,
+    "sat_fat_g": 0.8,
+    "sodium_mg": 643
+   },
+   "portion": {
+    "label": "2 slices",
+    "amount": 40
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5019503034165",
+     "5057373267146",
+     "5057373267108",
+     "5052910596635",
+     "01834581",
+     "5052910596987",
+     "01681321",
+     "5057545864449",
+     "3292590886530",
+     "4088600315812",
+     "5057545864500",
+     "4056489111931",
+     "00463775",
+     "5057967620784",
+     "5053526544447"
+    ]
+   },
+   "order": 122
+  },
+  {
+   "id": "sausage",
+   "name": "Sausage",
+   "group": "meat",
+   "unit": "g",
+   "per100": {
+    "kcal": 297,
+    "protein_g": 14.4,
+    "carbs_g": 2.9,
+    "fat_g": 24.6,
+    "fiber_g": 1,
+    "sugar_g": 1.1,
+    "sat_fat_g": 8.9,
+    "sodium_mg": 517
+   },
+   "portion": {
+    "label": "1 sausage",
+    "amount": 60
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5053947859342",
+     "5053947859328",
+     "4088600449821",
+     "29022533",
+     "5000128752640",
+     "5000169170762",
+     "5057753933593",
+     "5000128664288",
+     "5054070135921",
+     "00343411",
+     "5000169328613",
+     "20198893",
+     "5057624277900",
+     "5000187106101",
+     "5010482866037"
+    ]
+   },
+   "order": 123
+  },
+  {
+   "id": "salami",
+   "name": "Salami",
+   "group": "meat",
+   "unit": "g",
+   "per100": {
+    "kcal": 388,
+    "protein_g": 23,
+    "carbs_g": 1,
+    "fat_g": 30.2,
+    "fiber_g": 0.5,
+    "sugar_g": 0.5,
+    "sat_fat_g": 12,
+    "sodium_mg": 1520
+   },
+   "portion": {
+    "label": "3 slices",
+    "amount": 30
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "01610215",
+     "27067086",
+     "3449860428390",
+     "29196944",
+     "4040328040612",
+     "4088600562506",
+     "7037203631086",
+     "5400112283578",
+     "01737554",
+     "4056489136880",
+     "4334011190310",
+     "4056489426875",
+     "4056489619567",
+     "0736436111118",
+     "4000246733102"
+    ]
+   },
+   "order": 124
+  },
+  {
+   "id": "chorizo",
+   "name": "Chorizo",
+   "group": "meat",
+   "unit": "g",
+   "per100": {
+    "kcal": 452,
+    "protein_g": 22.5,
+    "carbs_g": 3,
+    "fat_g": 37,
+    "fiber_g": 0.8,
+    "sugar_g": 1.5,
+    "sat_fat_g": 14,
+    "sodium_mg": 1534
+   },
+   "portion": {
+    "label": "3 slices",
+    "amount": 30
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5057373620309",
+     "8410320035620",
+     "8411814206885",
+     "5052910139979",
+     "8422229110100",
+     "20797232",
+     "20879723",
+     "3498301003399",
+     "01737721",
+     "5057172987856",
+     "8424863006252",
+     "4099200406015",
+     "5400141370812",
+     "8421395334389",
+     "8410320086097"
+    ]
+   },
+   "order": 125
+  },
+  {
+   "id": "lamb",
+   "name": "Lamb",
+   "group": "meat",
+   "unit": "g",
+   "per100": {
+    "kcal": 242,
+    "protein_g": 19.1,
+    "carbs_g": 0,
+    "fat_g": 17,
+    "fiber_g": 0.4,
+    "sugar_g": 0.1,
+    "sat_fat_g": 7.9,
+    "sodium_mg": 80
+   },
+   "portion": {
+    "label": "1 serving",
+    "amount": 125
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5051277990131",
+     "20069452",
+     "5052449014686",
+     "5391520494697",
+     "5059697703348",
+     "9300601603138",
+     "5053947101144",
+     "0227376004108",
+     "0282227001217",
+     "5057753911546",
+     "4099100216844",
+     "5000116108916",
+     "5000169651766",
+     "5010482751081",
+     "4088600064048"
+    ]
+   },
+   "order": 126
+  },
+  {
+   "id": "duck-breast",
+   "name": "Duck breast",
+   "group": "meat",
+   "unit": "g",
+   "per100": {
+    "kcal": 173,
+    "protein_g": 17.1,
+    "carbs_g": 0.9,
+    "fat_g": 10.3,
+    "fiber_g": 0.5,
+    "sugar_g": 0.5,
+    "sat_fat_g": 3.2,
+    "sodium_mg": 79
+   },
+   "portion": {
+    "label": "1 breast",
+    "amount": 150
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 12,
+    "barcodes": [
+     "5016157074646",
+     "5016157077890",
+     "5016157077586",
+     "5016157074714",
+     "5016157078347",
+     "00042161",
+     "00053297",
+     "2314000007203",
+     "9330471024276",
+     "0265133810807",
+     "5704449023198",
+     "5016157079436"
+    ]
+   },
+   "order": 127
+  },
+  {
+   "id": "tuna-canned-in-oil",
+   "name": "Tuna, canned in oil",
+   "group": "fish",
+   "unit": "g",
+   "per100": {
+    "kcal": 163,
+    "protein_g": 25,
+    "carbs_g": 0.2,
+    "fat_g": 7.1,
+    "fiber_g": 0,
+    "sugar_g": 0.2,
+    "sat_fat_g": 1.2,
+    "sodium_mg": 402
+   },
+   "portion": {
+    "label": "1 can drained",
+    "amount": 112
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 13,
+    "barcodes": [
+     "9350177000152",
+     "9300633584542",
+     "9300462344485",
+     "9350177000145",
+     "9310768115689",
+     "9415022030187",
+     "0760488742624",
+     "0748703012264",
+     "4088700189238",
+     "0025153124267",
+     "7861167301835",
+     "4061459999037",
+     "8606016394212"
+    ]
+   },
+   "order": 131
+  },
+  {
+   "id": "mackerel",
+   "name": "Mackerel",
+   "group": "fish",
+   "unit": "g",
+   "per100": {
+    "kcal": 246,
+    "protein_g": 19,
+    "carbs_g": 2.3,
+    "fat_g": 18,
+    "fiber_g": 0.5,
+    "sugar_g": 1.2,
+    "sat_fat_g": 3.9,
+    "sodium_mg": 280
+   },
+   "portion": {
+    "label": "1 fillet",
+    "amount": 100
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "4088600107004",
+     "4056489350804",
+     "20375942",
+     "4088600107011",
+     "5018374363459",
+     "00328678",
+     "5000232213013",
+     "5000169229651",
+     "01123654",
+     "4088600058870",
+     "5000128247375",
+     "20046439",
+     "5059697716584",
+     "4056489650959",
+     "5000128247320"
+    ]
+   },
+   "order": 133
+  },
+  {
+   "id": "smoked-salmon",
+   "name": "Smoked salmon",
+   "group": "fish",
+   "unit": "g",
+   "per100": {
+    "kcal": 185,
+    "protein_g": 22.3,
+    "carbs_g": 0.5,
+    "fat_g": 9.9,
+    "fiber_g": 0.5,
+    "sugar_g": 0.3,
+    "sat_fat_g": 1.7,
+    "sodium_mg": 1200
+   },
+   "portion": {
+    "label": "2 slices",
+    "amount": 50
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5059697687150",
+     "5059697718359",
+     "5010714802895",
+     "00257329",
+     "20689285",
+     "9313107160265",
+     "5055946000114",
+     "4088600559056",
+     "5711865703696",
+     "5054070876107",
+     "4088600061276",
+     "27336137",
+     "5000205043777",
+     "0420099389396",
+     "0628444001126"
+    ]
+   },
+   "order": 135
+  },
+  {
+   "id": "fish-fingers",
+   "name": "Fish fingers",
+   "group": "fish",
+   "unit": "g",
+   "per100": {
+    "kcal": 211,
+    "protein_g": 12,
+    "carbs_g": 19,
+    "fat_g": 9,
+    "fiber_g": 0.9,
+    "sugar_g": 0.9,
+    "sat_fat_g": 0.7,
+    "sodium_mg": 324
+   },
+   "portion": {
+    "label": "3 fish fingers",
+    "amount": 90
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5000116124572",
+     "5000116111978",
+     "5000116124657",
+     "5000116111947",
+     "4088600253961",
+     "4056489431039",
+     "5000116124596",
+     "5000116124640",
+     "5000116111954",
+     "5000116124114",
+     "4088600556161",
+     "5057753918712",
+     "5000116125838",
+     "5000116109661",
+     "5010251713616"
+    ]
+   },
+   "order": 136
+  },
+  {
+   "id": "seitan",
+   "name": "Seitan",
+   "group": "protein",
+   "unit": "g",
+   "per100": {
+    "kcal": 146,
+    "protein_g": 24.5,
+    "carbs_g": 7.8,
+    "fat_g": 1.5,
+    "fiber_g": 1.4,
+    "sugar_g": 0.4,
+    "sat_fat_g": 0.4,
+    "sodium_mg": 354
+   },
+   "portion": {
+    "label": "1 serving",
+    "amount": 100
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "3229820796642",
+     "5411788043328",
+     "5032722312876",
+     "4021851174692",
+     "5425007801170",
+     "0705105357713",
+     "0689076762779",
+     "8025046006344",
+     "3859890343615",
+     "0689076762878",
+     "0016741311336",
+     "5600341931244",
+     "7290004339630",
+     "3859890343455",
+     "0052603094610"
+    ]
+   },
+   "order": 140
+  },
+  {
+   "id": "chickpeas-canned",
+   "name": "Chickpeas, canned",
+   "group": "legume",
+   "unit": "g",
+   "per100": {
+    "kcal": 122,
+    "protein_g": 6.7,
+    "carbs_g": 15.4,
+    "fat_g": 2.3,
+    "fiber_g": 7.1,
+    "sugar_g": 0.6,
+    "sat_fat_g": 0.3,
+    "sodium_mg": 12
+   },
+   "portion": {
+    "label": "1/2 can",
+    "amount": 120
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "20468583",
+     "5000232844217",
+     "4061462190681",
+     "5057753910822",
+     "5010251958178",
+     "5057172516032",
+     "4088600366227",
+     "5032722301313",
+     "5054070637128",
+     "5060178070255",
+     "5055540022321",
+     "01876628",
+     "5099874234753",
+     "4779039730344",
+     "0085239095560"
+    ]
+   },
+   "order": 141
+  },
+  {
+   "id": "white-beans-canned",
+   "name": "White beans, canned",
+   "group": "legume",
+   "unit": "g",
+   "per100": {
+    "kcal": 85,
+    "protein_g": 5.7,
+    "carbs_g": 12.9,
+    "fat_g": 0.5,
+    "fiber_g": 5.9,
+    "sugar_g": 0.7,
+    "sat_fat_g": 0,
+    "sodium_mg": 320
+   },
+   "portion": {
+    "label": "1/2 can",
+    "amount": 120
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 11,
+    "barcodes": [
+     "5601151060759",
+     "5060050991555",
+     "5060940940168",
+     "5060119531494",
+     "0021130341214",
+     "5018666000239",
+     "0039400017967",
+     "0884395210127",
+     "0080602024048",
+     "5060940940090",
+     "0041318020472"
+    ]
+   },
+   "order": 144
+  },
+  {
+   "id": "trail-mix",
+   "name": "Trail mix",
+   "group": "nut",
+   "unit": "g",
+   "per100": {
+    "kcal": 505,
+    "protein_g": 14.3,
+    "carbs_g": 42.9,
+    "fat_g": 32.1,
+    "fiber_g": 6.7,
+    "sugar_g": 30.4,
+    "sat_fat_g": 6,
+    "sodium_mg": 207
+   },
+   "portion": {
+    "label": "1 handful",
+    "amount": 40
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "9339687059829",
+     "0667888191536",
+     "4099100116090",
+     "0077034018011",
+     "0891164002364",
+     "8908011478684",
+     "0748252518903",
+     "0748252518804",
+     "0966192067255",
+     "36800491601",
+     "96619363148",
+     "0034952572872",
+     "0601202050840",
+     "0015538771643",
+     "0035826102379"
+    ]
+   },
+   "order": 163
+  },
+  {
+   "id": "olive-oil",
+   "name": "Olive oil",
+   "group": "fat",
+   "unit": "ml",
+   "per100": {
+    "kcal": 824,
+    "protein_g": 0,
+    "carbs_g": 0,
+    "fat_g": 91.5,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 14.3,
+    "sodium_mg": 0
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 14
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5031021679253",
+     "00415668",
+     "8410179100036",
+     "9333404000231",
+     "8410660049790",
+     "25185003",
+     "0060383985486",
+     "20108144",
+     "8410179101118",
+     "9310175700102",
+     "2000000060556",
+     "00387309",
+     "0096619710034",
+     "8410086209112",
+     "5018190004093"
+    ]
+   },
+   "order": 164
+  },
+  {
+   "id": "rapeseed-oil",
+   "name": "Rapeseed oil",
+   "group": "fat",
+   "unit": "ml",
+   "per100": {
+    "kcal": 825,
+    "protein_g": 0,
+    "carbs_g": 0,
+    "fat_g": 91.7,
+    "fiber_g": 0.5,
+    "sugar_g": 0,
+    "sat_fat_g": 6.6,
+    "sodium_mg": 0
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 14
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "4056489334538",
+     "4088600054537",
+     "4088600054544",
+     "5060127360116",
+     "5060106170002",
+     "5000232828750",
+     "5000232852908",
+     "5060265830274",
+     "5060079551020",
+     "5052909743354",
+     "5000232828774",
+     "5000436281139",
+     "4056489334521",
+     "5000169206621",
+     "01819700"
+    ]
+   },
+   "order": 166
+  },
+  {
+   "id": "coconut-oil",
+   "name": "Coconut oil",
+   "group": "fat",
+   "unit": "ml",
+   "per100": {
+    "kcal": 897,
+    "protein_g": 0,
+    "carbs_g": 0,
+    "fat_g": 100,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 90.7,
+    "sodium_mg": 0
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 14
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "4056489091936",
+     "4088600183480",
+     "0096619104574",
+     "5010251758860",
+     "4088600175843",
+     "00960700",
+     "8904132918351",
+     "0078742154701",
+     "0078742263540",
+     "00959070",
+     "0692752103520",
+     "5391524931181",
+     "96619104574",
+     "5056078807848",
+     "4802222046295"
+    ]
+   },
+   "order": 167
+  },
+  {
+   "id": "jam",
+   "name": "Jam",
+   "group": "sweet",
+   "unit": "g",
+   "per100": {
+    "kcal": 243,
+    "protein_g": 0.2,
+    "carbs_g": 59,
+    "fat_g": 0,
+    "fiber_g": 0.9,
+    "sugar_g": 50.3,
+    "sat_fat_g": 0,
+    "sodium_mg": 0
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 20
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "3045320094008",
+     "3045320094145",
+     "5060524590260",
+     "0284870001101",
+     "0041800501519",
+     "5060440781384",
+     "0051500000946",
+     "5000128430210",
+     "7614200124010",
+     "6210241141170",
+     "5010358245355",
+     "0711381000083",
+     "0711381326329",
+     "3800030260217",
+     "3800030270926"
+    ]
+   },
+   "order": 174
+  },
+  {
+   "id": "chocolate-spread",
+   "name": "Chocolate spread",
+   "group": "sweet",
+   "unit": "g",
+   "per100": {
+    "kcal": 541,
+    "protein_g": 5.3,
+    "carbs_g": 59.4,
+    "fat_g": 35,
+    "fiber_g": 2.7,
+    "sugar_g": 55,
+    "sat_fat_g": 8.5,
+    "sodium_mg": 54
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 15
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5050854598258",
+     "4002309026435",
+     "0856118002227",
+     "0805926100021",
+     "0055742547306",
+     "0850022368103",
+     "5099839693304",
+     "5099839693281",
+     "0029211803644",
+     "60383065942",
+     "0868030000236",
+     "0850032565035",
+     "0708938013269",
+     "0070322005427",
+     "0811371101278"
+    ]
+   },
+   "order": 175
+  },
+  {
+   "id": "chocolate-bar",
+   "name": "Chocolate bar",
+   "group": "sweet",
+   "unit": "g",
+   "per100": {
+    "kcal": 523,
+    "protein_g": 5.4,
+    "carbs_g": 59.8,
+    "fat_g": 29,
+    "fiber_g": 1.8,
+    "sugar_g": 51.5,
+    "sat_fat_g": 17,
+    "sodium_mg": 92
+   },
+   "portion": {
+    "label": "1 bar",
+    "amount": 45
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "7614500035788",
+     "4000539140365",
+     "7622210255396",
+     "5000159022521",
+     "5034660522782",
+     "7310511803001",
+     "7613287104458",
+     "3560071154004",
+     "0037466019581",
+     "7622210212573",
+     "5391530111256",
+     "5010525048871",
+     "4751036540355",
+     "04690818",
+     "4000539130007"
+    ]
+   },
+   "order": 178
+  },
+  {
+   "id": "biscuits-digestive",
+   "name": "Biscuits (digestive)",
+   "group": "sweet",
+   "unit": "g",
+   "per100": {
+    "kcal": 487,
+    "protein_g": 7.2,
+    "carbs_g": 64.6,
+    "fat_g": 22,
+    "fiber_g": 2.9,
+    "sugar_g": 19.1,
+    "sat_fat_g": 11,
+    "sodium_mg": 344
+   },
+   "portion": {
+    "label": "2 biscuits",
+    "amount": 30
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5011766999991",
+     "5052004078436",
+     "5054070648742",
+     "10547755",
+     "5057545734636",
+     "01149630",
+     "29221394",
+     "8410156200056",
+     "8690504121787",
+     "5000128657471",
+     "6009189506246",
+     "5099874077664",
+     "5054781659181",
+     "5000169640227",
+     "0059290312522"
+    ]
+   },
+   "order": 179
+  },
+  {
+   "id": "cookies",
+   "name": "Cookies",
+   "group": "sweet",
+   "unit": "g",
+   "per100": {
+    "kcal": 440,
+    "protein_g": 4,
+    "carbs_g": 65.8,
+    "fat_g": 14,
+    "fiber_g": 0,
+    "sugar_g": 38.2,
+    "sat_fat_g": 7,
+    "sodium_mg": 315
+   },
+   "portion": {
+    "label": "1 cookie",
+    "amount": 25
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "0840515100129",
+     "0852965001215",
+     "0037695160900",
+     "0037695160870",
+     "0037695408286",
+     "0037695161631",
+     "0037695162119",
+     "0073321306946",
+     "0764827000048",
+     "0816059017117",
+     "0736211395917",
+     "0747366162484",
+     "0708971924560",
+     "0794504902419",
+     "0064827000179"
+    ]
+   },
+   "order": 180
+  },
+  {
+   "id": "cake",
+   "name": "Cake",
+   "group": "sweet",
+   "unit": "g",
+   "per100": {
+    "kcal": 393,
+    "protein_g": 3.9,
+    "carbs_g": 52.2,
+    "fat_g": 19.9,
+    "fiber_g": 2,
+    "sugar_g": 33.3,
+    "sat_fat_g": 6.1,
+    "sodium_mg": 210
+   },
+   "portion": {
+    "label": "1 slice",
+    "amount": 80
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "4088600564395",
+     "0855144001235",
+     "5000169061343",
+     "01079517",
+     "9310135026655",
+     "5060139661553",
+     "5057545889817",
+     "0888109110062",
+     "4099100153033",
+     "9300601462889",
+     "5060227120825",
+     "7315120014770",
+     "00427432",
+     "0049800075498",
+     "7312930006124"
+    ]
+   },
+   "order": 181
+  },
+  {
+   "id": "muffin",
+   "name": "Muffin",
+   "group": "sweet",
+   "unit": "g",
+   "per100": {
+    "kcal": 389,
+    "protein_g": 4.7,
+    "carbs_g": 49.2,
+    "fat_g": 20.2,
+    "fiber_g": 1.6,
+    "sugar_g": 26.9,
+    "sat_fat_g": 2.8,
+    "sodium_mg": 156
+   },
+   "portion": {
+    "label": "1 muffin",
+    "amount": 90
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "4088600084442",
+     "4022993045284",
+     "4056489422716",
+     "4064018707685",
+     "27656884",
+     "5054781272601",
+     "8411037892452",
+     "0280318000804",
+     "17520010",
+     "9310645107219",
+     "01693980",
+     "01142273",
+     "2000000150527",
+     "8906043901620",
+     "5052320607655"
+    ]
+   },
+   "order": 182
+  },
+  {
+   "id": "gummy-sweets",
+   "name": "Gummy sweets",
+   "group": "sweet",
+   "unit": "g",
+   "per100": {
+    "kcal": 331,
+    "protein_g": 3.5,
+    "carbs_g": 79.3,
+    "fat_g": 0,
+    "fiber_g": 0.1,
+    "sugar_g": 55.5,
+    "sat_fat_g": 0,
+    "sodium_mg": 48
+   },
+   "portion": {
+    "label": "1 handful",
+    "amount": 30
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 4,
+    "barcodes": [
+     "4061464842144",
+     "5060412301534",
+     "5060861290052",
+     "0618645298777"
+    ]
+   },
+   "order": 184
+  },
+  {
+   "id": "muesli-bar",
+   "name": "Muesli bar",
+   "group": "sweet",
+   "unit": "g",
+   "per100": {
+    "kcal": 420,
+    "protein_g": 7.1,
+    "carbs_g": 59.7,
+    "fat_g": 14.2,
+    "fiber_g": 6.4,
+    "sugar_g": 16.6,
+    "sat_fat_g": 4,
+    "sodium_mg": 25
+   },
+   "portion": {
+    "label": "1 bar",
+    "amount": 30
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "20080686",
+     "20080662",
+     "9319133332003",
+     "9319133333574",
+     "5998400308985",
+     "9319133336582",
+     "4337185508660",
+     "9300605146754",
+     "4088700090916",
+     "4088700123256",
+     "9310060406973",
+     "9310060407260",
+     "9310060406935",
+     "26326344",
+     "4099200059235"
+    ]
+   },
+   "order": 185
+  },
+  {
+   "id": "protein-bar",
+   "name": "Protein bar",
+   "group": "sweet",
+   "unit": "g",
+   "per100": {
+    "kcal": 379,
+    "protein_g": 36,
+    "carbs_g": 30.9,
+    "fat_g": 16.9,
+    "fiber_g": 7.8,
+    "sugar_g": 3.6,
+    "sat_fat_g": 7,
+    "sodium_mg": 272
+   },
+   "portion": {
+    "label": "1 bar",
+    "amount": 60
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "20035594",
+     "3800224890763",
+     "20035563",
+     "5391532123417",
+     "5390691017964",
+     "5707577900324",
+     "4056489822479",
+     "5707577300162",
+     "5390691017858",
+     "5941768002255",
+     "3800232984966",
+     "0852735001049",
+     "5713307500047",
+     "5713307500061",
+     "5391532122519"
+    ]
+   },
+   "order": 186
+  },
+  {
+   "id": "cereal-bar",
+   "name": "Cereal bar",
+   "group": "sweet",
+   "unit": "g",
+   "per100": {
+    "kcal": 387,
+    "protein_g": 5.8,
+    "carbs_g": 67.6,
+    "fat_g": 9.5,
+    "fiber_g": 5.1,
+    "sugar_g": 25,
+    "sat_fat_g": 3.4,
+    "sodium_mg": 140
+   },
+   "portion": {
+    "label": "1 bar",
+    "amount": 25
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5900020025050",
+     "3583787903384",
+     "5050083542787",
+     "3583787341360",
+     "0038000359217",
+     "3583788054214",
+     "0602652429880",
+     "5900020027948",
+     "9319133334885",
+     "9300605021648",
+     "0602652430084",
+     "0688267011054",
+     "0036800074309",
+     "0077204002987",
+     "5057545916414"
+    ]
+   },
+   "order": 187
+  },
+  {
+   "id": "popcorn",
+   "name": "Popcorn",
+   "group": "snack",
+   "unit": "g",
+   "per100": {
+    "kcal": 463,
+    "protein_g": 7.9,
+    "carbs_g": 58,
+    "fat_g": 19,
+    "fiber_g": 9.1,
+    "sugar_g": 20,
+    "sat_fat_g": 2,
+    "sodium_mg": 540
+   },
+   "portion": {
+    "label": "1 bag",
+    "amount": 25
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5060283761994",
+     "5060283760812",
+     "4088600398174",
+     "4001242005194",
+     "5000237126820",
+     "4001242004197",
+     "00415712",
+     "7340005405237",
+     "4031446877112",
+     "0622341709468",
+     "9334714000119",
+     "5011096004174",
+     "7977760124426",
+     "7610095113009",
+     "5060404420021"
+    ]
+   },
+   "order": 190
+  },
+  {
+   "id": "pizza-frozen",
+   "name": "Pizza, frozen",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 231,
+    "protein_g": 11,
+    "carbs_g": 27.3,
+    "fat_g": 9.9,
+    "fiber_g": 1.5,
+    "sugar_g": 3.6,
+    "sat_fat_g": 4.6,
+    "sodium_mg": 536
+   },
+   "portion": {
+    "label": "1/2 pizza",
+    "amount": 175
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 10,
+    "barcodes": [
+     "0071921003388",
+     "0013800047199",
+     "0072180634290",
+     "0071921962395",
+     "0677636000003",
+     "5202336064700",
+     "0078742039237",
+     "0036800047884",
+     "0036800048065",
+     "0660005319608"
+    ]
+   },
+   "order": 193
+  },
+  {
+   "id": "pizza-margherita",
+   "name": "Pizza margherita",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 226,
+    "protein_g": 9.1,
+    "carbs_g": 31,
+    "fat_g": 6.7,
+    "fiber_g": 2.4,
+    "sugar_g": 2.7,
+    "sat_fat_g": 2.8,
+    "sodium_mg": 412
+   },
+   "portion": {
+    "label": "1/2 pizza",
+    "amount": 175
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "8008698026090",
+     "4260414150449",
+     "4104420112308",
+     "5051873003211",
+     "8008698017807",
+     "20359249",
+     "4056489139331",
+     "4388860249491",
+     "4056489538530",
+     "5060198642968",
+     "7613404379004",
+     "5900477018063",
+     "8014294303022",
+     "4056489443018",
+     "0058336816000"
+    ]
+   },
+   "order": 194
+  },
+  {
+   "id": "lasagne-ready-meal",
+   "name": "Lasagne, ready meal",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 136,
+    "protein_g": 5.8,
+    "carbs_g": 12.4,
+    "fat_g": 5.9,
+    "fiber_g": 1.5,
+    "sugar_g": 2.9,
+    "sat_fat_g": 2.5,
+    "sodium_mg": 276
+   },
+   "portion": {
+    "label": "1 serving",
+    "amount": 350
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5413848004195",
+     "5051873004898",
+     "5010251563174",
+     "4311501668269",
+     "7613034700810",
+     "5000169059098",
+     "5000169608180",
+     "5909000920620",
+     "8008698006757",
+     "9310761713370",
+     "5712849008738",
+     "5057753197261",
+     "5052910079947",
+     "5000169606490",
+     "9310761714582"
+    ]
+   },
+   "order": 195
+  },
+  {
+   "id": "spaghetti-bolognese-ready-meal",
+   "name": "Spaghetti bolognese, ready meal",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 125,
+    "protein_g": 6.8,
+    "carbs_g": 14,
+    "fat_g": 3.6,
+    "fiber_g": 1.6,
+    "sugar_g": 2.1,
+    "sat_fat_g": 1.4,
+    "sodium_mg": 214
+   },
+   "portion": {
+    "label": "1 serving",
+    "amount": 400
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5000157025050",
+     "5059512734236",
+     "5000157007391",
+     "5000169059135",
+     "5051277947432",
+     "5033665211189",
+     "4063367224966",
+     "5010251733423",
+     "5010525044217",
+     "5015093180053",
+     "5000128909792",
+     "00123082",
+     "0055742507423",
+     "4088600420844",
+     "20373344"
+    ]
+   },
+   "order": 196
+  },
+  {
+   "id": "chicken-curry-with-rice",
+   "name": "Chicken curry with rice",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 128,
+    "protein_g": 7.5,
+    "carbs_g": 15.2,
+    "fat_g": 4.4,
+    "fiber_g": 0.9,
+    "sugar_g": 2.2,
+    "sat_fat_g": 1.6,
+    "sodium_mg": 234
+   },
+   "portion": {
+    "label": "1 serving",
+    "amount": 400
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5033665212520",
+     "5090383110033",
+     "5033665216368",
+     "5057753905750",
+     "7613269876540",
+     "29137596",
+     "20315801",
+     "5010482508135",
+     "5010525020389",
+     "5000129339208",
+     "2000000073942",
+     "00942720",
+     "7610848318767",
+     "5060263142508",
+     "4056489045786"
+    ]
+   },
+   "order": 197
+  },
+  {
+   "id": "burger",
+   "name": "Burger",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 254,
+    "protein_g": 18.3,
+    "carbs_g": 2.6,
+    "fat_g": 17.1,
+    "fiber_g": 0.4,
+    "sugar_g": 0.5,
+    "sat_fat_g": 7.6,
+    "sodium_mg": 383
+   },
+   "portion": {
+    "label": "1 burger",
+    "amount": 110
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "29089574",
+     "5000169062838",
+     "5060388310783",
+     "0078742074924",
+     "9310645175492",
+     "9310645321998",
+     "5057172134540",
+     "9310645115337",
+     "0060383126094",
+     "5010525320397",
+     "0096423827775",
+     "3800216650924",
+     "7610339081576",
+     "0044375170487",
+     "5060248208939"
+    ]
+   },
+   "order": 198
+  },
+  {
+   "id": "hot-dog-sausage",
+   "name": "Hot dog sausage",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 266,
+    "protein_g": 12.5,
+    "carbs_g": 2,
+    "fat_g": 22,
+    "fiber_g": 0.5,
+    "sugar_g": 1,
+    "sat_fat_g": 8.8,
+    "sodium_mg": 734
+   },
+   "portion": {
+    "label": "1 sausage",
+    "amount": 50
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "3154230045984",
+     "4056489416791",
+     "5011546491332",
+     "5908230511141",
+     "5010292932854",
+     "3154230037491",
+     "3154230049036",
+     "4088600040073",
+     "5900567015866",
+     "5901473061022",
+     "4000404135557",
+     "5000128592765",
+     "4010198022773",
+     "9100000449784",
+     "9100200100966"
+    ]
+   },
+   "order": 199
+  },
+  {
+   "id": "french-fries",
+   "name": "French fries",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 228,
+    "protein_g": 3.4,
+    "carbs_g": 36,
+    "fat_g": 7.7,
+    "fiber_g": 3.6,
+    "sugar_g": 0.5,
+    "sat_fat_g": 0.9,
+    "sodium_mg": 176
+   },
+   "portion": {
+    "label": "1 serving",
+    "amount": 120
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5057545715963",
+     "5000169621288",
+     "5010228001388",
+     "4088600101217",
+     "5057172033331",
+     "5010251716600",
+     "2000000129217",
+     "19969022",
+     "25284324",
+     "01802016",
+     "5054070003725",
+     "5010228078014",
+     "5010482662165",
+     "0628456810020",
+     "4061464514027"
+    ]
+   },
+   "order": 200
+  },
+  {
+   "id": "chicken-nuggets",
+   "name": "Chicken nuggets",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 235,
+    "protein_g": 14,
+    "carbs_g": 17,
+    "fat_g": 10.3,
+    "fiber_g": 1.2,
+    "sugar_g": 0.6,
+    "sat_fat_g": 1.5,
+    "sodium_mg": 480
+   },
+   "portion": {
+    "label": "5 nuggets",
+    "amount": 100
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5000116126309",
+     "0099447230071",
+     "5060021007193",
+     "8719497606719",
+     "7613331265173",
+     "5000116123537",
+     "4337256245951",
+     "4311501601020",
+     "4047247389938",
+     "0064563686835",
+     "3280316023413",
+     "0810882010079",
+     "7891515923952",
+     "5600961130522",
+     "0031000670900"
+    ]
+   },
+   "order": 201
+  },
+  {
+   "id": "sandwich",
+   "name": "Sandwich",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 196,
+    "protein_g": 8.1,
+    "carbs_g": 24.1,
+    "fat_g": 6.5,
+    "fiber_g": 2.6,
+    "sugar_g": 2.3,
+    "sat_fat_g": 1.3,
+    "sodium_mg": 900
+   },
+   "portion": {
+    "label": "1 sandwich",
+    "amount": 180
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "3323790311864",
+     "8437000199113",
+     "4088600438016",
+     "03038550",
+     "8437000199373",
+     "8437000199175",
+     "8437000199403",
+     "8851351800847",
+     "11639019",
+     "8437000199281",
+     "8437000199922",
+     "8437000199311",
+     "8437000199052",
+     "8437000199618",
+     "8437000199380"
+    ]
+   },
+   "order": 202
+  },
+  {
+   "id": "soup-tomato",
+   "name": "Soup, tomato",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 44,
+    "protein_g": 0.8,
+    "carbs_g": 5.6,
+    "fat_g": 1.2,
+    "fiber_g": 0.4,
+    "sugar_g": 3.9,
+    "sat_fat_g": 0.2,
+    "sodium_mg": 186
+   },
+   "portion": {
+    "label": "1 bowl",
+    "amount": 300
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5000157062758",
+     "5000157079589",
+     "5000157062475",
+     "5056053307684",
+     "5000169107300",
+     "5036589255451",
+     "8901030900105",
+     "7613312337486",
+     "5059977005704",
+     "9300644234511",
+     "9300657014575",
+     "8719558201129",
+     "0859792002446",
+     "9400547011872",
+     "25291483"
+    ]
+   },
+   "order": 203
+  },
+  {
+   "id": "soup-chicken-noodle",
+   "name": "Soup, chicken noodle",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 40,
+    "protein_g": 2.1,
+    "carbs_g": 5.2,
+    "fat_g": 1,
+    "fiber_g": 0.4,
+    "sugar_g": 0.8,
+    "sat_fat_g": 0,
+    "sodium_mg": 282
+   },
+   "portion": {
+    "label": "1 bowl",
+    "amount": 300
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "0051000228956",
+     "0071846643102",
+     "0035742222359",
+     "01851779",
+     "0052603054720",
+     "0061202024294",
+     "0071846643133",
+     "0028800130598",
+     "0011225122446",
+     "0035826070142",
+     "0042272905034",
+     "0070795035617",
+     "0072036708946",
+     "0680816130728",
+     "0880632001626"
+    ]
+   },
+   "order": 204
+  },
+  {
+   "id": "instant-noodles",
+   "name": "Instant noodles",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 446,
+    "protein_g": 9.4,
+    "carbs_g": 61.7,
+    "fat_g": 19,
+    "fiber_g": 2,
+    "sugar_g": 2.4,
+    "sat_fat_g": 8.3,
+    "sodium_mg": 1840
+   },
+   "portion": {
+    "label": "1 pack",
+    "amount": 85
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "8850987101083",
+     "8850987101014",
+     "4897878000029",
+     "8606108584125",
+     "4897878000012",
+     "8934684026754",
+     "6223006710184",
+     "8850987101076",
+     "8856848001318",
+     "4770107242455",
+     "9556001128836",
+     "8901058904000",
+     "0735375604255",
+     "6920077480250",
+     "6923744358173"
+    ]
+   },
+   "order": 205
+  },
+  {
+   "id": "sushi-rolls",
+   "name": "Sushi rolls",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 152,
+    "protein_g": 5.4,
+    "carbs_g": 23.5,
+    "fat_g": 4.1,
+    "fiber_g": 1.1,
+    "sugar_g": 3.6,
+    "sat_fat_g": 0.5,
+    "sodium_mg": 496
+   },
+   "portion": {
+    "label": "6 pieces",
+    "amount": 150
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5035272934185",
+     "6425929000605",
+     "3760299915719",
+     "5905279712300",
+     "5060188170792",
+     "0655778358237",
+     "3701292606624",
+     "5905279712140",
+     "5702008240079",
+     "9120068791557",
+     "5425033992736",
+     "0639123888969",
+     "0023012201845",
+     "3701292632005",
+     "4056489338642"
+    ]
+   },
+   "order": 206
+  },
+  {
+   "id": "falafel",
+   "name": "Falafel",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 253,
+    "protein_g": 7.6,
+    "carbs_g": 25,
+    "fat_g": 12.8,
+    "fiber_g": 7.2,
+    "sugar_g": 3.4,
+    "sat_fat_g": 1,
+    "sodium_mg": 480
+   },
+   "portion": {
+    "label": "3 pieces",
+    "amount": 60
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5013683305589",
+     "5036829750173",
+     "5000169568545",
+     "9317444001694",
+     "5057172222384",
+     "5057373398406",
+     "5036829756601",
+     "00656337",
+     "5000128855211",
+     "0085239116081",
+     "5036829750197",
+     "5036829750739",
+     "5037794750922",
+     "5013683305602",
+     "00097726"
+    ]
+   },
+   "order": 207
+  },
+  {
+   "id": "pesto",
+   "name": "Pesto",
+   "group": "sauce",
+   "unit": "g",
+   "per100": {
+    "kcal": 395,
+    "protein_g": 4.5,
+    "carbs_g": 7.9,
+    "fat_g": 40,
+    "fiber_g": 2.3,
+    "sugar_g": 2.5,
+    "sat_fat_g": 5.3,
+    "sodium_mg": 960
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 15
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "8076809513753",
+     "8076809523547",
+     "8076809513746",
+     "8001060000261",
+     "8001060024649",
+     "8076809541091",
+     "5000169055472",
+     "4056489441298",
+     "5010251460503",
+     "29273812",
+     "8032680410178",
+     "4088700073209",
+     "5060170800096",
+     "23026520",
+     "5060170800058"
+    ]
+   },
+   "order": 208
+  },
+  {
+   "id": "tomato-sauce-passata",
+   "name": "Tomato sauce (passata)",
+   "group": "sauce",
+   "unit": "g",
+   "per100": {
+    "kcal": 29,
+    "protein_g": 1.5,
+    "carbs_g": 4.9,
+    "fat_g": 0.2,
+    "fiber_g": 1.4,
+    "sugar_g": 4,
+    "sat_fat_g": 0,
+    "sodium_mg": 44
+   },
+   "portion": {
+    "label": "1/2 cup",
+    "amount": 120
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "20884260",
+     "20522605",
+     "4088600550848",
+     "5000169202784",
+     "8005110630569",
+     "01215397",
+     "5000154011650",
+     "3850104073656",
+     "5400101260450",
+     "4006040293033",
+     "8004913001378",
+     "5060178070378",
+     "5060178070040",
+     "5391517271515",
+     "5000169342527"
+    ]
+   },
+   "order": 209
+  },
+  {
+   "id": "pasta-sauce",
+   "name": "Pasta sauce",
+   "group": "sauce",
+   "unit": "g",
+   "per100": {
+    "kcal": 48,
+    "protein_g": 1.6,
+    "carbs_g": 9,
+    "fat_g": 0.8,
+    "fiber_g": 1.6,
+    "sugar_g": 5.5,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 368
+   },
+   "portion": {
+    "label": "1/2 cup",
+    "amount": 120
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "4056489656371",
+     "0753469010027",
+     "9310645358116",
+     "9310012039587",
+     "9310012039617",
+     "0072940172383",
+     "0041129077627",
+     "9310012055433",
+     "0011153052464",
+     "5705830005168",
+     "8718265751071",
+     "0041270026956",
+     "0041303000977",
+     "9300633003265",
+     "0020662000200"
+    ]
+   },
+   "order": 210
+  },
+  {
+   "id": "vinegar",
+   "name": "Vinegar",
+   "group": "sauce",
+   "unit": "ml",
+   "per100": {
+    "kcal": 22,
+    "protein_g": 0.3,
+    "carbs_g": 1,
+    "fat_g": 0.2,
+    "fiber_g": 0.5,
+    "sugar_g": 0.5,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 40
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 15
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 6,
+    "barcodes": [
+     "5012845203725",
+     "5012845205637",
+     "5051140338947",
+     "5051399639987",
+     "5000169266410",
+     "0070641000110"
+    ]
+   },
+   "order": 214
+  },
+  {
+   "id": "salad-dressing",
+   "name": "Salad dressing",
+   "group": "sauce",
+   "unit": "g",
+   "per100": {
+    "kcal": 333,
+    "protein_g": 0,
+    "carbs_g": 20,
+    "fat_g": 30,
+    "fiber_g": 0,
+    "sugar_g": 13.3,
+    "sat_fat_g": 3.3,
+    "sodium_mg": 784
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 15
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "0027271121364",
+     "0021000028276",
+     "4099100141580",
+     "0036800354760",
+     "4088700052037",
+     "0021140035455",
+     "0020662001245",
+     "0639246040725",
+     "8718452097159",
+     "0879147002778",
+     "0098487201928",
+     "0036800419414",
+     "0074317009148",
+     "0011225109874",
+     "39845580"
+    ]
+   },
+   "order": 215
+  },
+  {
+   "id": "barbecue-sauce",
+   "name": "Barbecue sauce",
+   "group": "sauce",
+   "unit": "g",
+   "per100": {
+    "kcal": 167,
+    "protein_g": 0,
+    "carbs_g": 38.9,
+    "fat_g": 0,
+    "fiber_g": 0,
+    "sugar_g": 33.3,
+    "sat_fat_g": 0,
+    "sodium_mg": 806
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 17
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "4056489296324",
+     "0850006883004",
+     "0850006883059",
+     "0021000052387",
+     "0780778107407",
+     "0013409515518",
+     "0021000052325",
+     "4260577650022",
+     "0727839348911",
+     "0054100977755",
+     "0074609093039",
+     "4104420146891",
+     "0013409128459",
+     "0074609072867",
+     "0019582000292"
+    ]
+   },
+   "order": 216
+  },
+  {
+   "id": "sweet-chilli-sauce",
+   "name": "Sweet chilli sauce",
+   "group": "sauce",
+   "unit": "g",
+   "per100": {
+    "kcal": 214,
+    "protein_g": 0.5,
+    "carbs_g": 52,
+    "fat_g": 0.6,
+    "fiber_g": 0.4,
+    "sugar_g": 47,
+    "sat_fat_g": 0.2,
+    "sodium_mg": 1370
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 17
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "20170196",
+     "4088600311357",
+     "8853662003115",
+     "6001030003577",
+     "4337185527012",
+     "9310182300937",
+     "8850367991556",
+     "9310182330033",
+     "4002239604703",
+     "8852646483004",
+     "25385861",
+     "8850343010059",
+     "5055159502795",
+     "9310560023922",
+     "5907501001251"
+    ]
+   },
+   "order": 217
+  },
+  {
+   "id": "coconut-milk",
+   "name": "Coconut milk",
+   "group": "sauce",
+   "unit": "ml",
+   "per100": {
+    "kcal": 173,
+    "protein_g": 1.2,
+    "carbs_g": 3,
+    "fat_g": 17,
+    "fiber_g": 0,
+    "sugar_g": 1.7,
+    "sat_fat_g": 15.4,
+    "sodium_mg": 24
+   },
+   "portion": {
+    "label": "1/2 cup",
+    "amount": 120
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5018922117718",
+     "8851613101385",
+     "9311627010183",
+     "0737628011506",
+     "5391512791216",
+     "8850344200145",
+     "4337185565090",
+     "8850813101119",
+     "0083737250122",
+     "8938507849452",
+     "26201142",
+     "5391500916874",
+     "0041331021654",
+     "9310432006381",
+     "0776703120917"
+    ]
+   },
+   "order": 218
+  },
+  {
+   "id": "stock-cube-bouillon",
+   "name": "Stock cube (bouillon)",
+   "group": "sauce",
+   "unit": "g",
+   "per100": {
+    "kcal": 283,
+    "protein_g": 8.3,
+    "carbs_g": 21.6,
+    "fat_g": 16,
+    "fiber_g": 3,
+    "sugar_g": 8.6,
+    "sat_fat_g": 8,
+    "sodium_mg": 12172
+   },
+   "portion": {
+    "label": "1 cube",
+    "amount": 10
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5000184161165",
+     "20995195",
+     "5000175411217",
+     "5000354403323",
+     "5000354404368",
+     "4088600243610",
+     "5000354918704",
+     "5000354402067",
+     "5051898663643",
+     "9334514000111",
+     "01787573",
+     "0667888173457",
+     "5000354912337",
+     "8888086776550",
+     "5029788177914"
+    ]
+   },
+   "order": 220
+  },
+  {
+   "id": "water",
+   "name": "Water",
+   "group": "drink",
+   "unit": "ml",
+   "per100": {
+    "kcal": 0,
+    "protein_g": 0,
+    "carbs_g": 0,
+    "fat_g": 0,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 0,
+    "sodium_mg": 0
+   },
+   "portion": {
+    "label": "1 glass",
+    "amount": 250
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "20367596",
+     "5060489730206",
+     "5060489730503",
+     "7610097133074",
+     "0012000161155",
+     "5201890000117",
+     "9501071050204",
+     "0046121260657",
+     "0787099226954",
+     "0628693368001",
+     "0853057007252",
+     "0627987183849",
+     "5064616003034",
+     "5690351231106",
+     "0046121262101"
+    ]
+   },
+   "order": 221
+  },
+  {
+   "id": "coffee-black",
+   "name": "Coffee, black",
+   "group": "drink",
+   "unit": "g",
+   "per100": {
+    "kcal": 1,
+    "protein_g": 0,
+    "carbs_g": 0.2,
+    "fat_g": 0,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 0,
+    "sodium_mg": 0
+   },
+   "portion": {
+    "label": "1 cup",
+    "amount": 240
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 6,
+    "barcodes": [
+     "4099100075687",
+     "9300633677749",
+     "4589795680674",
+     "4056489215783",
+     "0810688010389",
+     "0850002532005"
+    ]
+   },
+   "order": 222
+  },
+  {
+   "id": "tea",
+   "name": "Tea",
+   "group": "drink",
+   "unit": "g",
+   "per100": {
+    "kcal": 1,
+    "protein_g": 0,
+    "carbs_g": 0.3,
+    "fat_g": 0,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 0,
+    "sodium_mg": 2
+   },
+   "portion": {
+    "label": "1 cup",
+    "amount": 240
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 13,
+    "barcodes": [
+     "5000208014316",
+     "8712100712029",
+     "9310122704412",
+     "5000208015184",
+     "8717163807491",
+     "8710604774178",
+     "0070177248512",
+     "0615357124318",
+     "5000112510690",
+     "4710421563850",
+     "0791006011502",
+     "3168930160717",
+     "0020601407893"
+    ]
+   },
+   "order": 223
+  },
+  {
+   "id": "orange-juice",
+   "name": "Orange juice",
+   "group": "drink",
+   "unit": "ml",
+   "per100": {
+    "kcal": 41,
+    "protein_g": 0.6,
+    "carbs_g": 9.1,
+    "fat_g": 0.1,
+    "fiber_g": 0.3,
+    "sugar_g": 8.9,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 3
+   },
+   "portion": {
+    "label": "1 glass",
+    "amount": 250
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "4088600160023",
+     "01305333",
+     "02502409",
+     "5000128943710",
+     "5000232018700",
+     "5000169226254",
+     "4056489644835",
+     "6111179006947",
+     "0067311020110",
+     "0059600070029",
+     "5051413288375",
+     "5038862100304",
+     "5026109007363",
+     "5010893701101",
+     "0048500301029"
+    ]
+   },
+   "order": 224
+  },
+  {
+   "id": "apple-juice",
+   "name": "Apple juice",
+   "group": "drink",
+   "unit": "ml",
+   "per100": {
+    "kcal": 45,
+    "protein_g": 0.1,
+    "carbs_g": 11,
+    "fat_g": 0,
+    "fiber_g": 0.4,
+    "sugar_g": 10.4,
+    "sat_fat_g": 0,
+    "sodium_mg": 1
+   },
+   "portion": {
+    "label": "1 glass",
+    "amount": 250
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "20569105",
+     "5052910758996",
+     "6001048000902",
+     "5038862104708",
+     "5000119010674",
+     "5022313000343",
+     "5012876336096",
+     "00283960",
+     "54490796",
+     "0041755001065",
+     "05965833",
+     "4088600124049",
+     "7310867561013",
+     "27563557",
+     "0014800004359"
+    ]
+   },
+   "order": 225
+  },
+  {
+   "id": "cola",
+   "name": "Cola",
+   "group": "drink",
+   "unit": "ml",
+   "per100": {
+    "kcal": 43,
+    "protein_g": 0,
+    "carbs_g": 10.6,
+    "fat_g": 0,
+    "fiber_g": 0,
+    "sugar_g": 10.6,
+    "sat_fat_g": 0,
+    "sodium_mg": 1
+   },
+   "portion": {
+    "label": "1 can",
+    "amount": 330
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5449000000996",
+     "5449000017888",
+     "42105220",
+     "7801610323236",
+     "5000112588385",
+     "3948764012273",
+     "4060800001771",
+     "8851959132012",
+     "87156836",
+     "9300675009829",
+     "8901764012914",
+     "5000112637908",
+     "0049000004632",
+     "7290000284316",
+     "7894900011159"
+    ]
+   },
+   "order": 226
+  },
+  {
+   "id": "cola-zero",
+   "name": "Cola zero",
+   "group": "drink",
+   "unit": "ml",
+   "per100": {
+    "kcal": 0,
+    "protein_g": 0,
+    "carbs_g": 0,
+    "fat_g": 0,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 0,
+    "sodium_mg": 8
+   },
+   "portion": {
+    "label": "1 can",
+    "amount": 330
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "0049000042566",
+     "5000112519945",
+     "90357985",
+     "5449000241320",
+     "5000112594218",
+     "90375149",
+     "4002846034207",
+     "0049000061048",
+     "20383664",
+     "7640115251619",
+     "5449000241238",
+     "4063367316234",
+     "8410881001324",
+     "5000112640328",
+     "4936790442934"
+    ]
+   },
+   "order": 227
+  },
+  {
+   "id": "lemonade",
+   "name": "Lemonade",
+   "group": "drink",
+   "unit": "g",
+   "per100": {
+    "kcal": 44,
+    "protein_g": 0,
+    "carbs_g": 11.1,
+    "fat_g": 0,
+    "fiber_g": 0,
+    "sugar_g": 11,
+    "sat_fat_g": 0,
+    "sodium_mg": 3
+   },
+   "portion": {
+    "label": "1 glass",
+    "amount": 250
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "0048500017920",
+     "0012000064494",
+     "0681131177061",
+     "0060383126193",
+     "6009705211036",
+     "5060054130585",
+     "5290101001340",
+     "0041497097029",
+     "0078742089805",
+     "0811102020991",
+     "0831134002024",
+     "0041415047204",
+     "0059600070913",
+     "0043000069950",
+     "0030034092870"
+    ]
+   },
+   "order": 228
+  },
+  {
+   "id": "energy-drink",
+   "name": "Energy drink",
+   "group": "drink",
+   "unit": "ml",
+   "per100": {
+    "kcal": 46,
+    "protein_g": 0,
+    "carbs_g": 11,
+    "fat_g": 0,
+    "fiber_g": 0,
+    "sugar_g": 11,
+    "sat_fat_g": 0,
+    "sodium_mg": 51
+   },
+   "portion": {
+    "label": "1 can",
+    "amount": 250
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "9002490205973",
+     "5999885746019",
+     "7613269166009",
+     "9002490212094",
+     "8480000282637",
+     "7610848346678",
+     "0070847811787",
+     "3560070093496",
+     "0061500128267",
+     "0061500017820",
+     "7350021422040",
+     "6415600511070",
+     "9345905001075",
+     "8606107711812",
+     "0815154020251"
+    ]
+   },
+   "order": 229
+  },
+  {
+   "id": "sports-drink",
+   "name": "Sports drink",
+   "group": "drink",
+   "unit": "g",
+   "per100": {
+    "kcal": 22,
+    "protein_g": 0,
+    "carbs_g": 5.8,
+    "fat_g": 0,
+    "fiber_g": 0,
+    "sugar_g": 5.8,
+    "sat_fat_g": 0,
+    "sodium_mg": 46
+   },
+   "portion": {
+    "label": "1 bottle",
+    "amount": 500
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "0052000129373",
+     "90492488",
+     "0055577420249",
+     "0853884003335",
+     "0853884003465",
+     "0675941003467",
+     "0041512120831",
+     "0078742087733",
+     "0898999006109",
+     "0041220623549",
+     "0041220623648",
+     "0077890415757",
+     "0847644007671",
+     "8859108200087",
+     "0898999006062"
+    ]
+   },
+   "order": 230
+  },
+  {
+   "id": "cider",
+   "name": "Cider",
+   "group": "drink",
+   "unit": "g",
+   "per100": {
+    "kcal": 42,
+    "protein_g": 0.2,
+    "carbs_g": 5.9,
+    "fat_g": 0,
+    "fiber_g": 0,
+    "sugar_g": 5.6,
+    "sat_fat_g": 0,
+    "sodium_mg": null
+   },
+   "portion": {
+    "label": "1 bottle",
+    "amount": 330
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 2,
+    "barcodes": [
+     "0022198008552",
+     "5304000027551"
+    ]
+   },
+   "order": 234
+  },
+  {
+   "id": "whisky",
+   "name": "Whisky",
+   "group": "drink",
+   "unit": "ml",
+   "per100": {
+    "kcal": 231,
+    "protein_g": 0,
+    "carbs_g": 0.1,
+    "fat_g": 0,
+    "fiber_g": null,
+    "sugar_g": 0.1,
+    "sat_fat_g": 0,
+    "sodium_mg": 0
+   },
+   "portion": {
+    "label": "1 shot",
+    "amount": 30
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 6,
+    "barcodes": [
+     "5010103800259",
+     "5000387905504",
+     "5000281005430",
+     "5000281032733",
+     "5000281005447",
+     "5000281005416"
+    ]
+   },
+   "order": 235
+  },
+  {
+   "id": "vodka",
+   "name": "Vodka",
+   "group": "drink",
+   "unit": "ml",
+   "per100": {
+    "kcal": 221,
+    "protein_g": 0,
+    "carbs_g": 0,
+    "fat_g": 0,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 0,
+    "sodium_mg": 0
+   },
+   "portion": {
+    "label": "1 shot",
+    "amount": 30
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 3,
+    "barcodes": [
+     "7312040017683",
+     "7312040017034",
+     "0659436260146"
+    ]
+   },
+   "order": 236
+  },
+  {
+   "id": "smoothie",
+   "name": "Smoothie",
+   "group": "drink",
+   "unit": "g",
+   "per100": {
+    "kcal": 58,
+    "protein_g": 0.6,
+    "carbs_g": 13,
+    "fat_g": 0.1,
+    "fiber_g": 0.6,
+    "sugar_g": 12.3,
+    "sat_fat_g": 0,
+    "sodium_mg": 12
+   },
+   "portion": {
+    "label": "1 bottle",
+    "amount": 250
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 9,
+    "barcodes": [
+     "29356225",
+     "00395779",
+     "5051413680032",
+     "0072180533470",
+     "0072180533487",
+     "0850021228026",
+     "27639825",
+     "0014054031361",
+     "5060268001541"
+    ]
+   },
+   "order": 237
+  },
+  {
+   "id": "latte",
+   "name": "Latte",
+   "group": "drink",
+   "unit": "g",
+   "per100": {
+    "kcal": 46,
+    "protein_g": 3.2,
+    "carbs_g": 4.9,
+    "fat_g": 1.2,
+    "fiber_g": 0.1,
+    "sugar_g": 4.9,
+    "sat_fat_g": 0.9,
+    "sodium_mg": 52
+   },
+   "portion": {
+    "label": "1 cup",
+    "amount": 300
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 14,
+    "barcodes": [
+     "8002580010945",
+     "7610900020089",
+     "8009672009108",
+     "8009672008255",
+     "7038010055621",
+     "8000005010068",
+     "5449000005250",
+     "0070470469096",
+     "8009672009573",
+     "7610900255542",
+     "8005023004334",
+     "8445291097414",
+     "8005023004402",
+     "8012367002360"
+    ]
+   },
+   "order": 239
+  },
+  {
+   "id": "iced-tea",
+   "name": "Iced tea",
+   "group": "drink",
+   "unit": "g",
+   "per100": {
+    "kcal": 21,
+    "protein_g": 0,
+    "carbs_g": 5.1,
+    "fat_g": 0,
+    "fiber_g": 0,
+    "sugar_g": 5,
+    "sat_fat_g": 0,
+    "sodium_mg": 23
+   },
+   "portion": {
+    "label": "1 bottle",
+    "amount": 330
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "0613008730697",
+     "01275900",
+     "4388860224498",
+     "0083900005979",
+     "0012000112454",
+     "0012000023118",
+     "0012000161292",
+     "0012000162220",
+     "0041497097159",
+     "0080793808496",
+     "0012000033988",
+     "0088130444338",
+     "0088130444215",
+     "0080793811496",
+     "0088130813554"
+    ]
+   },
+   "order": 240
+  },
+  {
+   "id": "coconut-water",
+   "name": "Coconut water",
+   "group": "drink",
+   "unit": "ml",
+   "per100": {
+    "kcal": 19,
+    "protein_g": 0,
+    "carbs_g": 4.7,
+    "fat_g": 0,
+    "fiber_g": 0,
+    "sugar_g": 4,
+    "sat_fat_g": 0,
+    "sodium_mg": 23
+   },
+   "portion": {
+    "label": "1 carton",
+    "amount": 330
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "0898999000503",
+     "0898999000022",
+     "0898999010007",
+     "5038862136174",
+     "8850025000026",
+     "4088600205557",
+     "0898999010144",
+     "00763615",
+     "8904272600291",
+     "7896828000239",
+     "7503008669147",
+     "8850367991723",
+     "0041331027885",
+     "0852366004006",
+     "4088700154878"
+    ]
+   },
+   "order": 241
+  },
+  {
+   "id": "protein-powder-whey",
+   "name": "Protein powder, whey",
+   "group": "supplement",
+   "unit": "g",
+   "per100": {
+    "kcal": 379,
+    "protein_g": 79,
+    "carbs_g": 5,
+    "fat_g": 5.7,
+    "fiber_g": 0.3,
+    "sugar_g": 4,
+    "sat_fat_g": 3.2,
+    "sodium_mg": 228
+   },
+   "portion": {
+    "label": "1 scoop",
+    "amount": 30
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "4099100116656",
+     "5059604460357",
+     "4250519613178",
+     "5055534340004",
+     "5055534302927",
+     "8714411009690",
+     "5060727120967",
+     "5391534951230",
+     "4250519653211",
+     "2200263018608",
+     "5059604460371",
+     "0631656716726",
+     "0631656716719",
+     "4260426832104",
+     "0804642001438"
+    ]
+   },
+   "order": 242
+  },
+  {
+   "id": "protein-shake-ready-to-drink",
+   "name": "Protein shake, ready to drink",
+   "group": "supplement",
+   "unit": "ml",
+   "per100": {
+    "kcal": 49,
+    "protein_g": 8.4,
+    "carbs_g": 2.1,
+    "fat_g": 0.6,
+    "fiber_g": 0.9,
+    "sugar_g": 0.3,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 71
+   },
+   "portion": {
+    "label": "1 bottle",
+    "amount": 330
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "0643843715344",
+     "0057271163262",
+     "0876063002806",
+     "5710326020617",
+     "0643843717157",
+     "8720589887886",
+     "0888849008100",
+     "0643843716983",
+     "5711815052362",
+     "4250350544648",
+     "0074312006487",
+     "0057271163231",
+     "5707577124010",
+     "0749826002019",
+     "5060074632731"
+    ]
+   },
+   "order": 243
+  },
+  {
+   "id": "creatine-monohydrate",
+   "name": "Creatine monohydrate",
+   "group": "supplement",
+   "unit": "g",
+   "per100": {
+    "kcal": 0,
+    "protein_g": 0,
+    "carbs_g": 0,
+    "fat_g": 0,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 0,
+    "sodium_mg": 0
+   },
+   "portion": {
+    "label": "1 scoop",
+    "amount": 5
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 7,
+    "barcodes": [
+     "4260289444865",
+     "4250665316947",
+     "0693749006350",
+     "4044782317112",
+     "5060705152676",
+     "0810014674483",
+     "8719214561710"
+    ]
+   },
+   "order": 244
+  },
+  {
+   "id": "rice-pudding",
+   "name": "Rice pudding",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 91,
+    "protein_g": 3.1,
+    "carbs_g": 15.9,
+    "fat_g": 1.3,
+    "fiber_g": 0.5,
+    "sugar_g": 7.7,
+    "sat_fat_g": 0.8,
+    "sodium_mg": 40
+   },
+   "portion": {
+    "label": "1 pot",
+    "amount": 200
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5000354800948",
+     "5000354800795",
+     "96169544",
+     "5057753210953",
+     "4056489492290",
+     "00387484",
+     "4088600262048",
+     "00544214",
+     "4056489857365",
+     "5059697716409",
+     "5052449204667",
+     "5052449204681",
+     "18115220",
+     "0667888156771",
+     "5000354906015"
+    ]
+   },
+   "order": 247
+  },
+  {
+   "id": "fruit-yogurt",
+   "name": "Fruit yogurt",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 95,
+    "protein_g": 3.8,
+    "carbs_g": 14,
+    "fat_g": 2.4,
+    "fiber_g": 0.4,
+    "sugar_g": 13.3,
+    "sat_fat_g": 1.6,
+    "sodium_mg": 40
+   },
+   "portion": {
+    "label": "1 pot",
+    "amount": 125
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "4025500277680",
+     "4337185526602",
+     "3800748060574",
+     "3800748060949",
+     "5350066500088",
+     "9333838001101",
+     "4388860579536",
+     "9501041715119",
+     "4388860579512",
+     "4025500244712",
+     "6009708461902",
+     "4056489894797",
+     "5056138202569",
+     "7610900270026",
+     "26141992"
+    ]
+   },
+   "order": 248
+  },
+  {
+   "id": "drinking-yogurt",
+   "name": "Drinking yogurt",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 75,
+    "protein_g": 2.9,
+    "carbs_g": 12,
+    "fat_g": 1.5,
+    "fiber_g": 0.3,
+    "sugar_g": 10.5,
+    "sat_fat_g": 0.5,
+    "sodium_mg": 45
+   },
+   "portion": {
+    "label": "1 bottle",
+    "amount": 200
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 11,
+    "barcodes": [
+     "8851717040016",
+     "8850329807130",
+     "6281018143949",
+     "9504000172268",
+     "6934665092657",
+     "3329770054783",
+     "4850003102890",
+     "0017241008481",
+     "4891118040370",
+     "6009226676871",
+     "6009616049773"
+    ]
+   },
+   "order": 249
+  },
+  {
+   "id": "halloumi",
+   "name": "Halloumi",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 316,
+    "protein_g": 22,
+    "carbs_g": 2,
+    "fat_g": 24,
+    "fiber_g": 0.5,
+    "sugar_g": 2,
+    "sat_fat_g": 16,
+    "sodium_mg": 1051
+   },
+   "portion": {
+    "label": "2 slices",
+    "amount": 50
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "20775995",
+     "5057373126719",
+     "01729313",
+     "5201168915013",
+     "4061458112536",
+     "4088600155814",
+     "5038961002066",
+     "5057172111459",
+     "5202877000762",
+     "4056489517504",
+     "4056489383550",
+     "5060034489337",
+     "5201168915020",
+     "5291803002215",
+     "5000169462584"
+    ]
+   },
+   "order": 250
+  },
+  {
+   "id": "cheese-slices",
+   "name": "Cheese slices",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 235,
+    "protein_g": 15,
+    "carbs_g": 6.7,
+    "fat_g": 15.6,
+    "fiber_g": 1.5,
+    "sugar_g": 4.4,
+    "sat_fat_g": 10,
+    "sodium_mg": 672
+   },
+   "portion": {
+    "label": "1 slice",
+    "amount": 20
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "7622201712228",
+     "7622201711351",
+     "5057008655577",
+     "5000224009853",
+     "8901262020015",
+     "6281007184489",
+     "7622210237569",
+     "6408430340538",
+     "4088600259604",
+     "5010251395683",
+     "9352042001707",
+     "5000224009952",
+     "0736547591106",
+     "9310052751203",
+     "2000000136641"
+    ]
+   },
+   "order": 253
+  },
+  {
+   "id": "grated-mozzarella",
+   "name": "Grated mozzarella",
+   "group": "dairy",
+   "unit": "g",
+   "per100": {
+    "kcal": 300,
+    "protein_g": 23,
+    "carbs_g": 2.9,
+    "fat_g": 22.1,
+    "fiber_g": 0.5,
+    "sugar_g": 1,
+    "sat_fat_g": 14,
+    "sodium_mg": 568
+   },
+   "portion": {
+    "label": "1/4 cup",
+    "amount": 30
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "20047214",
+     "01099096",
+     "4088600141824",
+     "5000129316186",
+     "4088600450490",
+     "4088500723212",
+     "5000169054680",
+     "5054070275641",
+     "5054781763475",
+     "5017838822945",
+     "4056489036432",
+     "00369541",
+     "5010482537265",
+     "4056489335832",
+     "5000128959964"
+    ]
+   },
+   "order": 254
+  },
+  {
+   "id": "porridge-made-with-milk",
+   "name": "Porridge, made with milk",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 109,
+    "protein_g": 2.8,
+    "carbs_g": 18.4,
+    "fat_g": 2.2,
+    "fiber_g": 2.1,
+    "sugar_g": 5.7,
+    "sat_fat_g": 0.3,
+    "sodium_mg": 62
+   },
+   "portion": {
+    "label": "1 bowl",
+    "amount": 250
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 12,
+    "barcodes": [
+     "4056489562979",
+     "4063367145773",
+     "5010251581048",
+     "4000521023263",
+     "29054589",
+     "9001495091291",
+     "5057008169678",
+     "9008200016402",
+     "4337185764264",
+     "4037300037111",
+     "6412000034840",
+     "5099874296386"
+    ]
+   },
+   "order": 257
+  },
+  {
+   "id": "pancakes",
+   "name": "Pancakes",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 251,
+    "protein_g": 6.2,
+    "carbs_g": 41.7,
+    "fat_g": 6,
+    "fiber_g": 1.6,
+    "sugar_g": 15.5,
+    "sat_fat_g": 1.3,
+    "sodium_mg": 430
+   },
+   "portion": {
+    "label": "2 pancakes",
+    "amount": 100
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "20149918",
+     "5010044002293",
+     "01872347",
+     "5031021673343",
+     "4056489147862",
+     "5060139991179",
+     "0010793367402",
+     "4088600239385",
+     "4002809018657",
+     "0896899000371",
+     "5099874082101",
+     "0679844104634",
+     "0016000156371",
+     "0628250924060",
+     "09000497"
+    ]
+   },
+   "order": 258
+  },
+  {
+   "id": "waffles",
+   "name": "Waffles",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 275,
+    "protein_g": 5.7,
+    "carbs_g": 40,
+    "fat_g": 10,
+    "fiber_g": 1.4,
+    "sugar_g": 8.6,
+    "sat_fat_g": 2.1,
+    "sodium_mg": 500
+   },
+   "portion": {
+    "label": "1 waffle",
+    "amount": 75
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "0038000405006",
+     "0038000403200",
+     "5060632490049",
+     "0085239157947",
+     "0038000249105",
+     "0060383987718",
+     "0842535172728",
+     "0842535172735",
+     "0853363000176",
+     "0627987163926",
+     "4099100258745",
+     "0070552306158",
+     "0011161016267",
+     "0041303053034",
+     "0041497026999"
+    ]
+   },
+   "order": 259
+  },
+  {
+   "id": "salad-mixed-leaves",
+   "name": "Salad, mixed leaves",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 18,
+    "protein_g": 1.2,
+    "carbs_g": 2,
+    "fat_g": 0.5,
+    "fiber_g": 1.5,
+    "sugar_g": 1.4,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 60
+   },
+   "portion": {
+    "label": "1 bowl",
+    "amount": 80
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 7,
+    "barcodes": [
+     "4056489728146",
+     "5000169055724",
+     "5054070977958",
+     "5060837840076",
+     "0778847007826",
+     "5000129341089",
+     "4088600010830"
+    ]
+   },
+   "order": 260
+  },
+  {
+   "id": "coleslaw",
+   "name": "Coleslaw",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 157,
+    "protein_g": 1,
+    "carbs_g": 6.5,
+    "fat_g": 14.3,
+    "fiber_g": 1.7,
+    "sugar_g": 5.4,
+    "sat_fat_g": 1.3,
+    "sodium_mg": 208
+   },
+   "portion": {
+    "label": "1/2 cup",
+    "amount": 100
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "4056489384755",
+     "4088600291383",
+     "5052449854237",
+     "5050854584183",
+     "5000129334593",
+     "5054781441564",
+     "5390631000605",
+     "4088600482187",
+     "9300633225674",
+     "03310380",
+     "00272605",
+     "8594001049639",
+     "5057172319541",
+     "5000128655361",
+     "0041220821211"
+    ]
+   },
+   "order": 261
+  },
+  {
+   "id": "potato-salad",
+   "name": "Potato salad",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 151,
+    "protein_g": 1.7,
+    "carbs_g": 13.3,
+    "fat_g": 9.5,
+    "fiber_g": 1.7,
+    "sugar_g": 3.1,
+    "sat_fat_g": 1.1,
+    "sodium_mg": 288
+   },
+   "portion": {
+    "label": "1/2 cup",
+    "amount": 120
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "01173499",
+     "0078742132334",
+     "5010251435044",
+     "0071117190502",
+     "4051009003116",
+     "20651756",
+     "20651763",
+     "10056158",
+     "0011596343105",
+     "9300633731182",
+     "10098486",
+     "4056489250968",
+     "4088600225289",
+     "9310645214924",
+     "0193968051358"
+    ]
+   },
+   "order": 262
+  },
+  {
+   "id": "mashed-potato",
+   "name": "Mashed potato",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 88,
+    "protein_g": 1.9,
+    "carbs_g": 14,
+    "fat_g": 1.9,
+    "fiber_g": 1.3,
+    "sugar_g": 1.2,
+    "sat_fat_g": 1.2,
+    "sodium_mg": 160
+   },
+   "portion": {
+    "label": "1 serving",
+    "amount": 200
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5057545878859",
+     "5000227510844",
+     "0029700001414",
+     "5057008004511",
+     "5000128691581",
+     "4056489046363",
+     "5052910938930",
+     "21163517",
+     "9310081128779",
+     "0029700001476",
+     "5010251733744",
+     "10005804",
+     "5057753223557",
+     "5057172551743",
+     "00391573"
+    ]
+   },
+   "order": 263
+  },
+  {
+   "id": "roast-potatoes",
+   "name": "Roast potatoes",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 135,
+    "protein_g": 2.1,
+    "carbs_g": 21,
+    "fat_g": 3.5,
+    "fiber_g": 2.3,
+    "sugar_g": 0.5,
+    "sat_fat_g": 0.5,
+    "sodium_mg": 112
+   },
+   "portion": {
+    "label": "1 serving",
+    "amount": 150
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5000227510813",
+     "5000128959063",
+     "00136365",
+     "5010251462873",
+     "5057172169016",
+     "5054402150851",
+     "5057172014576",
+     "5059944009131",
+     "9310081105961",
+     "00285384",
+     "5010228006093",
+     "4088600318646",
+     "4061462374708",
+     "8710556805906",
+     "9310246057739"
+    ]
+   },
+   "order": 264
+  },
+  {
+   "id": "potato-wedges",
+   "name": "Potato wedges",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 138,
+    "protein_g": 2.6,
+    "carbs_g": 22.4,
+    "fat_g": 4.1,
+    "fiber_g": 2.4,
+    "sugar_g": 0.5,
+    "sat_fat_g": 0.5,
+    "sodium_mg": 211
+   },
+   "portion": {
+    "label": "1 serving",
+    "amount": 150
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5051898913274",
+     "4056489300793",
+     "20249236",
+     "5057172080861",
+     "4061464514201",
+     "29033744",
+     "4061463981547",
+     "5010251462767",
+     "4337185526206",
+     "9782253151340",
+     "0257370502690",
+     "0661815021774",
+     "03334119",
+     "4088700159279",
+     "5036356739337"
+    ]
+   },
+   "order": 265
+  },
+  {
+   "id": "stir-fry-vegetables-frozen",
+   "name": "Stir fry vegetables, frozen",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 38,
+    "protein_g": 2.1,
+    "carbs_g": 7.1,
+    "fat_g": 0,
+    "fiber_g": 2.4,
+    "sugar_g": 3.2,
+    "sat_fat_g": 0,
+    "sodium_mg": 28
+   },
+   "portion": {
+    "label": "1 serving",
+    "amount": 150
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5057373818195",
+     "0014500022684",
+     "011110024234",
+     "0011110024234",
+     "0096619051502",
+     "0826766711550",
+     "4088700103418",
+     "5036601674611",
+     "0001450002660",
+     "0041250965398",
+     "01450002660",
+     "02114026024",
+     "0092825097044",
+     "04656700518",
+     "5900477000518"
+    ]
+   },
+   "order": 267
+  },
+  {
+   "id": "frozen-mixed-vegetables",
+   "name": "Frozen mixed vegetables",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 58,
+    "protein_g": 2.7,
+    "carbs_g": 10.8,
+    "fat_g": 0.5,
+    "fiber_g": 3.4,
+    "sugar_g": 3.8,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 21
+   },
+   "portion": {
+    "label": "1 serving",
+    "amount": 100
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "20625511",
+     "5000116127788",
+     "5051898990787",
+     "8850035051001",
+     "0078742109077",
+     "0078742237350",
+     "4088600213446",
+     "0014500009371",
+     "0041303021545",
+     "4056489123286",
+     "0011110849625",
+     "5057753894221",
+     "0688267009419",
+     "0767301140995",
+     "9400597008686"
+    ]
+   },
+   "order": 268
+  },
+  {
+   "id": "frozen-spinach",
+   "name": "Frozen spinach",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 22,
+    "protein_g": 2.3,
+    "carbs_g": 0.6,
+    "fat_g": 0.5,
+    "fiber_g": 2.8,
+    "sugar_g": 0.5,
+    "sat_fat_g": 0.1,
+    "sodium_mg": null
+   },
+   "portion": {
+    "label": "1 serving",
+    "amount": 100
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 3,
+    "barcodes": [
+     "6223000034590",
+     "5903161000146",
+     "20859909"
+    ]
+   },
+   "order": 269
+  },
+  {
+   "id": "sun-dried-tomatoes",
+   "name": "Sun-dried tomatoes",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 208,
+    "protein_g": 3.8,
+    "carbs_g": 18.5,
+    "fat_g": 14,
+    "fiber_g": 7.2,
+    "sugar_g": 6.9,
+    "sat_fat_g": 1.4,
+    "sodium_mg": 1065
+   },
+   "portion": {
+    "label": "3 pieces",
+    "amount": 20
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5030343835002",
+     "5057172622290",
+     "5018095183145",
+     "8001310006890",
+     "0070796601231",
+     "8699073290849",
+     "8001060005822",
+     "09013971",
+     "0850003734736",
+     "01710151",
+     "0099482440602",
+     "5099874212737",
+     "5000169523162",
+     "9415472160021",
+     "0069391000495"
+    ]
+   },
+   "order": 270
+  },
+  {
+   "id": "roasted-peppers-jarred",
+   "name": "Roasted peppers, jarred",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 33,
+    "protein_g": 0,
+    "carbs_g": 6.7,
+    "fat_g": 0,
+    "fiber_g": 0.4,
+    "sugar_g": 3.3,
+    "sat_fat_g": 0,
+    "sodium_mg": 324
+   },
+   "portion": {
+    "label": "1 serving",
+    "amount": 50
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5391524930801",
+     "9300602368845",
+     "0070410050216",
+     "0843603036157",
+     "0707595001244",
+     "0843603036133",
+     "0072101282500",
+     "0713733626217",
+     "0053800980072",
+     "0070410050322",
+     "0076479650169",
+     "0099482459758",
+     "0616618001287",
+     "0043717284806",
+     "0888670073124"
+    ]
+   },
+   "order": 271
+  },
+  {
+   "id": "artichoke-hearts",
+   "name": "Artichoke hearts",
+   "group": "vegetable",
+   "unit": "g",
+   "per100": {
+    "kcal": 38,
+    "protein_g": 1.9,
+    "carbs_g": 6.7,
+    "fat_g": 0.4,
+    "fiber_g": 2.7,
+    "sugar_g": 1.1,
+    "sat_fat_g": 0,
+    "sodium_mg": 320
+   },
+   "portion": {
+    "label": "3 pieces",
+    "amount": 60
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 11,
+    "barcodes": [
+     "00407793",
+     "5000362256539",
+     "0099482404062",
+     "5010251834458",
+     "0066086100249",
+     "0022300000085",
+     "0074027070155",
+     "0720794047660",
+     "0041331039192",
+     "0026662750183",
+     "0041303010600"
+    ]
+   },
+   "order": 273
+  },
+  {
+   "id": "fruit-salad",
+   "name": "Fruit salad",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 53,
+    "protein_g": 0.7,
+    "carbs_g": 12.6,
+    "fat_g": 0.1,
+    "fiber_g": 1.1,
+    "sugar_g": 10.5,
+    "sat_fat_g": 0,
+    "sodium_mg": 4
+   },
+   "portion": {
+    "label": "1 bowl",
+    "amount": 150
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "00379250",
+     "20484309",
+     "9415077109630",
+     "9300601223060",
+     "0065250041746",
+     "9310645259666",
+     "9310006244973",
+     "9400547009114",
+     "20176204",
+     "5051379091675",
+     "0787810000689",
+     "9300633396558",
+     "26110684",
+     "9310179007146",
+     "0065250030740"
+    ]
+   },
+   "order": 288
+  },
+  {
+   "id": "canned-peaches",
+   "name": "Canned peaches",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 54,
+    "protein_g": 0.5,
+    "carbs_g": 12.4,
+    "fat_g": 0.1,
+    "fiber_g": 0.9,
+    "sugar_g": 11.2,
+    "sat_fat_g": 0,
+    "sodium_mg": 4
+   },
+   "portion": {
+    "label": "1/2 can",
+    "amount": 120
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 4,
+    "barcodes": [
+     "4061463935397",
+     "5201477709853",
+     "5201434000702",
+     "8718452650101"
+    ]
+   },
+   "order": 290
+  },
+  {
+   "id": "canned-pineapple",
+   "name": "Canned pineapple",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 61,
+    "protein_g": 0.3,
+    "carbs_g": 14.7,
+    "fat_g": 0.3,
+    "fiber_g": 0.4,
+    "sugar_g": 13.6,
+    "sat_fat_g": 0,
+    "sodium_mg": 2
+   },
+   "portion": {
+    "label": "1/2 can",
+    "amount": 120
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 2,
+    "barcodes": [
+     "8718247444496",
+     "0011110130846"
+    ]
+   },
+   "order": 291
+  },
+  {
+   "id": "mixed-nuts",
+   "name": "Mixed nuts",
+   "group": "nut",
+   "unit": "g",
+   "per100": {
+    "kcal": 637,
+    "protein_g": 20,
+    "carbs_g": 11,
+    "fat_g": 57,
+    "fiber_g": 7.1,
+    "sugar_g": 4.1,
+    "sat_fat_g": 6.3,
+    "sodium_mg": 16
+   },
+   "portion": {
+    "label": "1 handful",
+    "amount": 28
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "8719153005542",
+     "5052320564019",
+     "0096619528806",
+     "5057373983367",
+     "01060768",
+     "01892062",
+     "4099100146196",
+     "10063972",
+     "4056489150206",
+     "4061462382574",
+     "4061462782794",
+     "4088600268750",
+     "4088600416007",
+     "4321254178281",
+     "5051399563237"
+    ]
+   },
+   "order": 294
+  },
+  {
+   "id": "coconut-flakes",
+   "name": "Coconut flakes",
+   "group": "fruit",
+   "unit": "g",
+   "per100": {
+    "kcal": 467,
+    "protein_g": 6.7,
+    "carbs_g": 46.7,
+    "fat_g": 33.3,
+    "fiber_g": 13.3,
+    "sugar_g": 33.3,
+    "sat_fat_g": 26.7,
+    "sodium_mg": 133
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 8
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5060122039383",
+     "0041220810413",
+     "0086854068465",
+     "0072928017101",
+     "0794712796299",
+     "80232124",
+     "0085239052495",
+     "0719283290977",
+     "0035826008473",
+     "9339337304590",
+     "0092825110088",
+     "0070552904019",
+     "0669387007127",
+     "3800139144401",
+     "0084279810254"
+    ]
+   },
+   "order": 298
+  },
+  {
+   "id": "rice-vinegar",
+   "name": "Rice vinegar",
+   "group": "sauce",
+   "unit": "g",
+   "per100": {
+    "kcal": 17,
+    "protein_g": 0,
+    "carbs_g": 3.6,
+    "fat_g": 0,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 0,
+    "sodium_mg": 100
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 15
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 11,
+    "barcodes": [
+     "4056489577966",
+     "5014276512025",
+     "5010338404376",
+     "5054070904633",
+     "0726003023364",
+     "5024448568736",
+     "4891434800054",
+     "6939945112360",
+     "0070641444457",
+     "5024448526019",
+     "0074261170154"
+    ]
+   },
+   "order": 299
+  },
+  {
+   "id": "sriracha",
+   "name": "Sriracha",
+   "group": "sauce",
+   "unit": "g",
+   "per100": {
+    "kcal": 88,
+    "protein_g": 1.2,
+    "carbs_g": 20.6,
+    "fat_g": 0.5,
+    "fiber_g": 2,
+    "sugar_g": 15.6,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 1800
+   },
+   "portion": {
+    "label": "1 tsp",
+    "amount": 5
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "0011210697003",
+     "0024463061095",
+     "3379140139473",
+     "5023751600027",
+     "9556041609142",
+     "0787099923150",
+     "0787099922887",
+     "0024463063167",
+     "5060719550000",
+     "0702382999179",
+     "8850344005153",
+     "9556041131612",
+     "5053947250378",
+     "3379140174702",
+     "8853662056203"
+    ]
+   },
+   "order": 300
+  },
+  {
+   "id": "hot-sauce",
+   "name": "Hot sauce",
+   "group": "sauce",
+   "unit": "ml",
+   "per100": {
+    "kcal": 20,
+    "protein_g": 0,
+    "carbs_g": 0.2,
+    "fat_g": 0,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 0,
+    "sodium_mg": 2110
+   },
+   "portion": {
+    "label": "1 tsp",
+    "amount": 5
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 6,
+    "barcodes": [
+     "0049733000215",
+     "0863214000101",
+     "0863214000118",
+     "00443357",
+     "0748309000047",
+     "0048400003931"
+    ]
+   },
+   "order": 301
+  },
+  {
+   "id": "teriyaki-sauce",
+   "name": "Teriyaki sauce",
+   "group": "sauce",
+   "unit": "g",
+   "per100": {
+    "kcal": 100,
+    "protein_g": 1.9,
+    "carbs_g": 22.8,
+    "fat_g": 0,
+    "fiber_g": 0.5,
+    "sugar_g": 16.6,
+    "sat_fat_g": 0,
+    "sodium_mg": 2580
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 17
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 13,
+    "barcodes": [
+     "4056489558262",
+     "5010525232393",
+     "04139441",
+     "5060622270026",
+     "8851081224654",
+     "0011110702081",
+     "5010525109527",
+     "0015400011495",
+     "0760236500292",
+     "8850058008686",
+     "0078895142990",
+     "5099839697227",
+     "0041415061088"
+    ]
+   },
+   "order": 302
+  },
+  {
+   "id": "cream-of-mushroom-soup",
+   "name": "Cream of mushroom soup",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 57,
+    "protein_g": 1.3,
+    "carbs_g": 5.4,
+    "fat_g": 2.6,
+    "fiber_g": 0.5,
+    "sugar_g": 1,
+    "sat_fat_g": 0.5,
+    "sodium_mg": 238
+   },
+   "portion": {
+    "label": "1 bowl",
+    "amount": 300
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5000157062697",
+     "5056053305789",
+     "01220919",
+     "5000436960218",
+     "4088600068374",
+     "0051000060075",
+     "5000169107317",
+     "5010251476658",
+     "8710522675151",
+     "7610100300059",
+     "0051000115515",
+     "0035742229112",
+     "4056489900306",
+     "5060064701454",
+     "9421009471669"
+    ]
+   },
+   "order": 303
+  },
+  {
+   "id": "lentil-soup",
+   "name": "Lentil soup",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 59,
+    "protein_g": 3.1,
+    "carbs_g": 9.5,
+    "fat_g": 1.2,
+    "fiber_g": 1.9,
+    "sugar_g": 1.2,
+    "sat_fat_g": 0.2,
+    "sodium_mg": 236
+   },
+   "portion": {
+    "label": "1 bowl",
+    "amount": 300
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5000157062734",
+     "5034124005325",
+     "5056053305864",
+     "5057753901165",
+     "0041196010220",
+     "4088600352169",
+     "5017601041955",
+     "4056489340652",
+     "0688267576874",
+     "5060110482108",
+     "0042272905027",
+     "00953061",
+     "0042272005833",
+     "4099100049473",
+     "0042272005420"
+    ]
+   },
+   "order": 304
+  },
+  {
+   "id": "minestrone",
+   "name": "Minestrone",
+   "group": "prepared",
+   "unit": "g",
+   "per100": {
+    "kcal": 39,
+    "protein_g": 1.3,
+    "carbs_g": 6.3,
+    "fat_g": 0.5,
+    "fiber_g": 1.1,
+    "sugar_g": 2.1,
+    "sat_fat_g": 0.1,
+    "sodium_mg": 280
+   },
+   "portion": {
+    "label": "1 bowl",
+    "amount": 300
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "3011360007421",
+     "3036815425070",
+     "5000175409122",
+     "5000157062635",
+     "3564700559284",
+     "4088600068381",
+     "5050179966008",
+     "5010251415763",
+     "8714100785454",
+     "4061458009881",
+     "4056489353591",
+     "0747479400046",
+     "20450236",
+     "4779039730290",
+     "9300644123532"
+    ]
+   },
+   "order": 305
+  },
+  {
+   "id": "corned-beef",
+   "name": "Corned beef",
+   "group": "meat",
+   "unit": "g",
+   "per100": {
+    "kcal": 222,
+    "protein_g": 24,
+    "carbs_g": 1,
+    "fat_g": 14,
+    "fiber_g": 0.3,
+    "sugar_g": 0.5,
+    "sat_fat_g": 6.3,
+    "sodium_mg": 640
+   },
+   "portion": {
+    "label": "2 slices",
+    "amount": 50
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5000128968393",
+     "5050854216374",
+     "0055270961100",
+     "7617027018135",
+     "4088600146225",
+     "4056489677321",
+     "23273191",
+     "0054100019370",
+     "0039000081047",
+     "0041331033619",
+     "4056489710752",
+     "4808887010015",
+     "4088700104736",
+     "9415093003226",
+     "5012427310308"
+    ]
+   },
+   "order": 306
+  },
+  {
+   "id": "pastrami",
+   "name": "Pastrami",
+   "group": "meat",
+   "unit": "g",
+   "per100": {
+    "kcal": 123,
+    "protein_g": 21.2,
+    "carbs_g": 1.5,
+    "fat_g": 3.3,
+    "fiber_g": 0,
+    "sugar_g": 1,
+    "sat_fat_g": 1.3,
+    "sodium_mg": 852
+   },
+   "portion": {
+    "label": "3 slices",
+    "amount": 45
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "3095758097010",
+     "4337185904844",
+     "5057545865101",
+     "5010525034034",
+     "01834093",
+     "00151047",
+     "4061459441048",
+     "4006650004722",
+     "4001337978709",
+     "5000169580134",
+     "4088600560410",
+     "5051413822128",
+     "0627735014654",
+     "4388860118612",
+     "0041220759545"
+    ]
+   },
+   "order": 307
+  },
+  {
+   "id": "chicken-sausages",
+   "name": "Chicken sausages",
+   "group": "meat",
+   "unit": "g",
+   "per100": {
+    "kcal": 167,
+    "protein_g": 17.2,
+    "carbs_g": 3.5,
+    "fat_g": 8.7,
+    "fiber_g": 0,
+    "sugar_g": 1.2,
+    "sat_fat_g": 2.6,
+    "sodium_mg": 652
+   },
+   "portion": {
+    "label": "2 sausages",
+    "amount": 100
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5054775603329",
+     "4088600552491",
+     "0828686006860",
+     "0030034930103",
+     "5060108701945",
+     "5391514014214",
+     "0092227888127",
+     "0052294007395",
+     "0725439942966",
+     "0047083123622",
+     "5057624554636",
+     "0033900075335",
+     "0688267177507",
+     "0085239264621",
+     "00988575"
+    ]
+   },
+   "order": 308
+  },
+  {
+   "id": "meatballs",
+   "name": "Meatballs",
+   "group": "meat",
+   "unit": "g",
+   "per100": {
+    "kcal": 235,
+    "protein_g": 16,
+    "carbs_g": 7.1,
+    "fat_g": 14,
+    "fiber_g": 1.5,
+    "sugar_g": 1.2,
+    "sat_fat_g": 5.9,
+    "sodium_mg": 517
+   },
+   "portion": {
+    "label": "4 meatballs",
+    "amount": 100
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5060084344860",
+     "5053526774738",
+     "4088600213309",
+     "4056489557395",
+     "5053526772994",
+     "5057753899974",
+     "4250402400250",
+     "0043695097061",
+     "1040000061693",
+     "0072322935179",
+     "0204524008683",
+     "0077083404254",
+     "0077083407262",
+     "0072036590558",
+     "0700159099992"
+    ]
+   },
+   "order": 309
+  },
+  {
+   "id": "liver-pate",
+   "name": "Liver pate",
+   "group": "meat",
+   "unit": "g",
+   "per100": {
+    "kcal": 289,
+    "protein_g": 10,
+    "carbs_g": 4.6,
+    "fat_g": 25,
+    "fiber_g": 0.8,
+    "sugar_g": 2,
+    "sat_fat_g": 8.9,
+    "sodium_mg": 660
+   },
+   "portion": {
+    "label": "1 tbsp",
+    "amount": 15
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "5941341002283",
+     "5941294001029",
+     "5941866607611",
+     "3838975567016",
+     "5015096993124",
+     "4088600068930",
+     "4056489064695",
+     "00361330",
+     "4751015684407",
+     "4088600437101",
+     "8004030072008",
+     "5060190390539",
+     "4088600225548",
+     "93462976",
+     "5010251557357"
+    ]
+   },
+   "order": 310
+  },
+  {
+   "id": "herring",
+   "name": "Herring",
+   "group": "fish",
+   "unit": "g",
+   "per100": {
+    "kcal": 200,
+    "protein_g": 12,
+    "carbs_g": 4,
+    "fat_g": 12.9,
+    "fiber_g": 0,
+    "sugar_g": 2,
+    "sat_fat_g": 2.4,
+    "sodium_mg": 655
+   },
+   "portion": {
+    "label": "1 fillet",
+    "amount": 80
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 15,
+    "barcodes": [
+     "4056489431053",
+     "5020091000425",
+     "4056489697664",
+     "5060201361015",
+     "00693622",
+     "0066613175061",
+     "5200104521448",
+     "2325520401594",
+     "20009434",
+     "4099100038095",
+     "0070718001712",
+     "61484351",
+     "9300462341149",
+     "0639138560461",
+     "5060081732028"
+    ]
+   },
+   "order": 315
+  },
+  {
+   "id": "anchovies",
+   "name": "Anchovies",
+   "group": "fish",
+   "unit": "g",
+   "per100": {
+    "kcal": 156,
+    "protein_g": 20,
+    "carbs_g": 0,
+    "fat_g": 8.7,
+    "fiber_g": 0,
+    "sugar_g": 0,
+    "sat_fat_g": 0.9,
+    "sodium_mg": 1440
+   },
+   "portion": {
+    "label": "5 fillets",
+    "amount": 20
+   },
+   "provenance": {
+    "method": "median of Open Food Facts products",
+    "n": 9,
+    "barcodes": [
+     "20037604",
+     "8410134105601",
+     "00752886",
+     "5000169876244",
+     "0818446010466",
+     "5000169590102",
+     "5060046647800",
+     "0098754116085",
+     "0076606319891"
+    ]
+   },
+   "order": 316
+  }
+ ]
+}

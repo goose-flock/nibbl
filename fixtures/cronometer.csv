@@ -1,0 +1,9 @@
+Day,Time,Group,Food Name,Amount,Category,Energy (kcal),Alcohol (g),Caffeine (mg),Water (g),Carbs (g),Fiber (g),Starch (g),Sugars (g),Net Carbs (g),Fat (g),Saturated (g),Protein (g),Sodium (mg),Potassium (mg)
+2024-03-04,07:30,Breakfast,"Oats, Rolled",60.00 g,Cereals,224.4,0,0,0,40.1,6.1,33,0.7,34,4.1,0.7,7.9,3,248
+2024-03-04,07:30,Breakfast,"Milk, Semi-Skimmed",200.00 ml,Dairy,94,0,0,176,9.6,0,0,9.6,9.6,3.2,2.0,6.8,88,300
+2024-03-04,12:45,Lunch,Banana,1.00 medium,Fruit,105,0,0,88,27,3.1,5.3,14.4,23.9,0.4,0.1,1.3,1,422
+2024-03-04,12:45,Lunch,"Bread, Wholemeal",2.00 slice,Bakery,200,0,0,0,36,5,0,4,31,3,0.6,9,360,200
+2024-03-04,19:10,Dinner,Chicken Breast (cooked),150 g,Meat,247.5,0,0,0,0,0,0,0,0,5.4,1.5,46.5,111,390
+2024-03-04,19:10,Dinner,"Rice, White, Cooked",200 g,Grains,260,0,0,0,57,0.8,0,0.2,56.2,0.6,0.2,5.4,2,70
+2024-03-05,,Uncategorized,Coffee,240 ml,Beverages,2,0,95,238,0,0,0,0,0,0,0,0.3,5,116
+2024-03-05,22:00,Snacks,Dark Chocolate (70%),1.5 serving(s),Sweets,255,0,22,0,22,4.5,0,14,17.5,18,10.5,3.5,6,230

@@ -1,0 +1,15 @@
+coverage/
+dist/
+.DS_Store
+node_modules
+.vitest/
+.expo/
+web-build/
+dist-web/
+expo-env.d.ts
+android/
+ios/
+*.jks
+*.keystore
+*.apk
+*.aab
