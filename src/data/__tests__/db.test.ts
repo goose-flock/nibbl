@@ -21,7 +21,7 @@ describe('migrations', () => {
     const db = await openMemoryDb()
     const tables = (await db.all<{ name: string }>("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")).map((t) => t.name)
     expect(tables.sort()).toEqual([...TABLES].sort())
-    expect(TABLES).toHaveLength(11)
+    expect(TABLES).toHaveLength(12)
   })
 
   it('every table carries id, updated_at and deleted', async () => {

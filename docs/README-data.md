@@ -29,7 +29,7 @@ src/
     usual.ts           rank usual foods (frequency, recency, slot) and carry the last amount as prefill
     text.ts date.ts units.ts
   data/
-    db.ts schema.ts    db.ts binds @goose/data-core (expo-sqlite driver, migration runner) to schema.ts: 1 migration, 11 tables
+    db.ts schema.ts    db.ts binds @goose/data-core (expo-sqlite driver, migration runner) to schema.ts: 2 migrations, 12 tables
     testDb.ts          in-memory node:sqlite database for tests (data-core's node driver + the migrations)
     reset.ts           wipeAll(db): "Delete everything"
     generic/           the bundled USDA generic food table: index, search
@@ -60,6 +60,7 @@ scripts/                    build-starter.ts + starter-list.txt (the only code t
 | `setting` | key/value JSON (profile, units, training-adjust, starter version) | yes |
 | `off_product` | local cache of OFF products, including "not found" answers; searchable offline | no |
 | `event_inbox` | flock events already handled (event id is the primary key) | no |
+| `local_kv` | this phone's flock inbox: accepted senders and held events | no (not exported either) |
 
 Every table has `id`, `updated_at`, `deleted` so a blob sync can push, pull and soft-delete any row.
 Units: kcal, grams, milligrams, millilitres. Dates are local `YYYY-MM-DD`.

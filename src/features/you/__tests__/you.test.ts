@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Additional permission: see ADDITIONAL-PERMISSION.md
 
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { exportEntriesCsv, exportJson, restoreJson } from '../../../data/export'
 import { importAuto, importEntries } from '../../../data/import'
@@ -24,6 +26,14 @@ describe('settings rows', () => {
     expect(trainingOn({ enabled: true }, 'fat_loss')).toBe(true)
     expect(trainingOn({ enabled: false }, 'maintain')).toBe(false)
     expect(trainingOn({}, 'fat_loss')).toBe(false)
+  })
+
+  it('the training row is part of the release build; only the Dev row stays development-only', () => {
+    const src = readFileSync(join(import.meta.dirname, '..', 'YouScreen.tsx'), 'utf8')
+    const row = src.indexOf('label="Training adds to target"')
+    expect(row).toBeGreaterThan(0)
+    expect(src.slice(Math.max(0, row - 80), row)).not.toContain('__DEV__')
+    expect(src).toMatch(/__DEV__ \? <NavRow label="Dev"/)
   })
 
   it('Sources has the ODbL line, the USDA line, the privacy line and the code line', () => {

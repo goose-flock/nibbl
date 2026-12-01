@@ -70,6 +70,15 @@
         }
       ],
       [
+        "@goose/flock-link",
+        {
+          "receive": true,
+          "acceptFrom": ["com.repr.app", "eu.gooseapps.flock.runr", "eu.gooseapps.flock.recpy"],
+          "knownCerts": [],
+          "queries": ["com.repr.app", "eu.gooseapps.flock.runr", "eu.gooseapps.flock.recpy"]
+        }
+      ],
+      [
         "expo-camera",
         {
           "cameraPermission": "Nibbl reads barcodes on packaged food.",

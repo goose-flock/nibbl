@@ -7,7 +7,7 @@ import { TABLES } from './schema'
 /** Child tables first, so the foreign keys (meal_entry, saved_meal_item and scan_event point at food) never block a delete. */
 const DELETE_ORDER = [
   'meal_entry', 'saved_meal_item', 'scan_event', 'saved_meal', 'water_entry', 'target', 'target_adjustment', 'event_inbox',
-  'off_product', 'setting', 'food',
+  'off_product', 'setting', 'local_kv', 'food',
 ] as const satisfies readonly (typeof TABLES)[number][]
 
 /**

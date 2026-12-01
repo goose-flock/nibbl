@@ -110,7 +110,7 @@ describe('handleFlockEvent', () => {
     expect((await handleFlockEvent(repos, nested, { now: NOW })).status).toBe('rejected')
   })
 
-  it('recpy.meal_cooked is recorded as ignored: not_handled', async () => {
+  it('recpy.meal_cooked is logged as a diary entry (details in meal.test.ts)', async () => {
     const { repos } = await ready()
     const meal = {
       v: 1, type: EVENT_MEAL_COOKED, id: 'recpy:cook:1', source: 'recpy', issuedAt: NOW, sourceRef: 'recpy:cook:1', recipeId: 'r1', title: 'Goulash',
@@ -119,8 +119,8 @@ describe('handleFlockEvent', () => {
       uncertainty: { basis: 'ingredients', confidence: 'fair', relativeError: 0.2, kcalLow: 400, kcalHigh: 600, coverage: 1, unmatched: [], notes: [] },
       suggest: { kcal: 500, kcalLow: 400, kcalHigh: 600, prefill: true },
     }
-    expect(await handleFlockEvent(repos, meal, { now: NOW })).toEqual({ status: 'ignored', reason: 'not_handled' })
-    expect((await repos.inbox.get('recpy:cook:1'))?.result).toMatchObject({ reason: 'not_handled' })
+    expect(await handleFlockEvent(repos, meal, { now: NOW })).toMatchObject({ status: 'logged', kcal: 500, updated: false })
+    expect((await repos.inbox.get('recpy:cook:1'))?.status).toBe('applied')
     expect(await repos.targets.adjustmentsFor('2025-06-10')).toHaveLength(0)
   })
 
