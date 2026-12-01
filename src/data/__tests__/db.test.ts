@@ -24,9 +24,10 @@ describe('migrations', () => {
     expect(TABLES).toHaveLength(12)
   })
 
-  it('every table carries id, updated_at and deleted', async () => {
+  it('every synced table carries id, updated_at and deleted', async () => {
     const db = await openMemoryDb()
-    for (const t of TABLES) {
+    // local_kv is device-only state (never synced), so it has no deleted column.
+    for (const t of TABLES.filter((n) => n !== 'local_kv')) {
       const cols = (await db.all<{ name: string }>(`PRAGMA table_info(${t})`)).map((c) => c.name)
       expect(cols, t).toEqual(expect.arrayContaining(['id', 'updated_at', 'deleted']))
     }
