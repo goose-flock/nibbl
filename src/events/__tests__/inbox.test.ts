@@ -16,12 +16,12 @@ const session = (id: string) => JSON.stringify({
   sessionId: id, date: '2025-06-10', startedAt: NOW - 3_600_000, completedAt: NOW, durationMin: 60, kind: 'strength', avgRpe: 7.5,
 })
 
-/** Mimics the Kotlin store: ids, peeks counted on peek, ack removes. */
+/** Mimics the Kotlin store: ids, peeks counted on peek for the head only, ack removes. */
 function fakeSource(entries: Partial<InboxEntry>[]) {
   const rows: InboxEntry[] = entries.map((e, i) => ({ id: `id${i}`, event: '', sender: FLOCK_PACKAGES.repr, cert: CERT, at: NOW, peeks: 0, ...e }))
   return {
     rows,
-    peekInbox: () => rows.map((r) => ({ ...r, peeks: ++r.peeks })),
+    peekInbox: () => rows.map((r, i) => ({ ...r, peeks: i === 0 ? ++r.peeks : r.peeks })), // only the head counts
     ack: (ids: string[]) => {
       let n = 0
       for (const id of ids) {
@@ -60,6 +60,16 @@ describe('Nibbl inbox', () => {
     await drain(src, inbox, repos)
     expect(src.rows).toHaveLength(0)
     expect(await inbox.held()).toHaveLength(0)
+    expect(await repos.inbox.get('s1')).toBeNull()
+  })
+
+  it('refuses an event whose source app is not the sender that delivered it', async () => {
+    const { repos } = await setup(NOW)
+    const inbox = createNibblInbox(repos, { now: () => NOW })
+    const src = fakeSource([{ event: session('s1'), sender: FLOCK_PACKAGES.runr }])
+    await drain(src, inbox, repos)
+    await inbox.accept()
+    expect(src.rows).toHaveLength(0)
     expect(await repos.inbox.get('s1')).toBeNull()
   })
 

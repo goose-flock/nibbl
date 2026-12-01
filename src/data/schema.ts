@@ -207,8 +207,7 @@ CREATE TABLE setting (
 CREATE TABLE local_kv (
   id TEXT PRIMARY KEY,
   value TEXT NOT NULL,
-  updated_at INTEGER NOT NULL,
-  deleted INTEGER NOT NULL DEFAULT 0
+  updated_at INTEGER NOT NULL
 );
 `,
   },
