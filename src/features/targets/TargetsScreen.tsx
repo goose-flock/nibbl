@@ -240,7 +240,7 @@ const UNIT_OPTIONS = [{ value: 'metric', label: 'kg · cm' }, { value: 'imperial
 export function EstimateFields({ est, setEst }: { est: EstimateForm; setEst: (f: EstimateForm) => void }) {
   return (
     <View style={{ flexDirection: 'row', gap: space[16] }}>
-      <Field flex={1} label="Age" value={est.age} onChangeText={(age) => setEst({ ...est, age })} numeric unit="YEARS" />
+      <Field flex={1} label="Age" value={est.age} onChangeText={(age) => setEst({ ...est, age })} numeric unit="YRS" accessibilityLabel="Age, in years" />
       {est.imperial ? (
         <>
           <Field flex={1} label="Height" value={est.height} onChangeText={(height) => setEst({ ...est, height })} numeric unit="FT" accessibilityLabel="Height, in feet" />
