@@ -56,13 +56,16 @@ describe('hero', () => {
     expect(heroOf(combineTarget(BASE, []), eaten({ kcal: 1282, incompleteMacros: 1 })).line).toBe('≥ 1,282 eaten · target 2,350')
   })
 
-  it('another day drops "today" from the label', () => {
+  it('today says "Left today"', () => {
     expect(heroOf(combineTarget(BASE, []), eaten({ kcal: 100 }), true).label).toBe('Left today')
   })
 
   it('another day reads "Ate 435 of 1,800", never "left"', () => {
     const h = heroOf(combineTarget({ ...BASE, kcal: 1800 }, []), eaten({ kcal: 435 }), false)
     expect(h).toMatchObject({ label: 'Ate', value: 435, state: 'eaten', line: 'of 1,800 kcal' })
+    // A lower bound reads "Ate at least 435 of 1,800 kcal", not "at least of".
+    const lb = heroOf(combineTarget({ ...BASE, kcal: 1800 }, []), eaten({ kcal: 435, incompleteMacros: 1 }), false)
+    expect(lb).toMatchObject({ label: 'Ate at least', line: 'of 1,800 kcal' })
   })
 
   it('compact header: figure, unit and progress', () => {

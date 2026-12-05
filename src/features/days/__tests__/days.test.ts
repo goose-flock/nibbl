@@ -127,6 +127,11 @@ describe('on track, and never below the safe minimum', () => {
     expect(weekModel(week([1900, 1800, 1700, 1900, 1900, 1900, 1900])).onTrackLine).toBeNull()
     expect(weekModel(week([900, 900, 900, 900, 900, 900, 900]), judge).onTrackLine).toBeNull()
   })
+  it('an average that is only a lower bound (unknown macros) is not called below the minimum', () => {
+    const days = week([900, 900, 900, 900, 900, 900, 900], 2000, { atLeast: [0] })
+    expect(weekModel(days, judge).line).not.toMatch(/safe minimum/)
+    expect(weekModel(week([900, 900, 900, 900, 900, 900, 900], 2000), judge).line).toMatch(/safe minimum/)
+  })
   it('the day list marks finished days; today is never judged; no verdict key without a judge', () => {
     const days = [
       { date: '2025-06-08', kcal: 1900, atLeast: false, target: 2000 },

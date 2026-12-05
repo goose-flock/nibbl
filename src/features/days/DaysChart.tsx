@@ -22,7 +22,9 @@ export function DaysChart({ days, max, target, floor }: { days: DayInput[]; max:
   const onLayout = (e: LayoutChangeEvent) => setW(Math.round(e.nativeEvent.layout.width))
   // The last slot is today: unfinished, so no bar, only its name in ink.
   const n = days.length + 1
-  const lowDays = floor == null ? 0 : days.filter((d) => d.kcal != null && isBelowFloor(d.kcal, floor)).length
+  // A day with unknown macros is a lower bound: it is not judged (src/domain/track.ts), so it is not outlined either.
+  const low = (d: DayInput) => floor != null && d.kcal != null && !d.atLeast && isBelowFloor(d.kcal, floor)
+  const lowDays = days.filter(low).length
   const slot = w / n
   const barW = Math.min(44, slot * 0.52)
   const scale = (H - TOP) / (max * 1.08)
@@ -50,7 +52,7 @@ export function DaysChart({ days, max, target, floor }: { days: DayInput[]; max:
           <Line x1={0} y1={H} x2={w} y2={H} stroke={palette.hair} strokeWidth={1} />
           {days.map((d, i) =>
             d.kcal == null ? null : (
-              floor != null && isBelowFloor(d.kcal, floor) ? (
+              low(d) ? (
                 // Below the safe minimum: an outline, never a filled bar that reads like a good day.
                 <Rect key={d.date} x={i * slot + (slot - barW) / 2 + 1} y={y(d.kcal)} width={barW - 2} height={Math.max(2, d.kcal * scale - 1)} fill="none" stroke={palette.ink2} strokeWidth={2} />
               ) : (

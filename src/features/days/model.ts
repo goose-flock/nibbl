@@ -92,7 +92,7 @@ export function weekModel(days: DayInput[], judge?: Judge): WeekModel {
   const target = withTarget.length ? withTarget.reduce((s, d) => s + (d.target as number), 0) / withTarget.length : null
   let line: string | null = null
   // An average under the safe minimum is not "under your target" good news: say the minimum instead.
-  if (average != null && judge && isBelowFloor(average, judge.floor)) line = `Below the safe minimum, ${thousands(judge.floor)} kcal.`
+  if (average != null && judge && !logged.some((d) => d.atLeast) && isBelowFloor(average, judge.floor)) line = `Below the safe minimum, ${thousands(judge.floor)} kcal.`
   else if (average != null && target != null) {
     // Compare the same days on both sides, so a target set halfway through the week does not skew it.
     const avgOnTargetDays = withTarget.reduce((s, d) => s + (d.kcal as number), 0) / withTarget.length

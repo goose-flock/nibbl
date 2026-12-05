@@ -47,7 +47,7 @@ export function heroOf(target: EffectiveTarget, eaten: Pick<Totals, 'kcal' | 'in
   }
   // Another day is over: what was eaten against the target ("Ate 435 of 1,800"), never "left".
   if (!isToday) {
-    return { label: 'Ate', value: Math.round(eaten.kcal), state: 'eaten', line: `${atLeast ? 'at least ' : ''}of ${thousands(target.total.kcal)} kcal`, askTarget: false }
+    return { label: atLeast ? 'Ate at least' : 'Ate', value: Math.round(eaten.kcal), state: 'eaten', line: `of ${thousands(target.total.kcal)} kcal`, askTarget: false }
   }
   const left = target.total.kcal - eaten.kcal
   const state = left >= 0 ? 'left' : 'over'
