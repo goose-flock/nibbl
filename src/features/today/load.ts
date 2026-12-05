@@ -22,7 +22,7 @@ import { loadJudge } from '../care/load'
 import { dayNote, verdictOfDay } from '../care/model'
 import { COMMON_BY_SLOT, starterId } from './common'
 import {
-  blocksOf, compactOf, countsByFood, groupByTime, heroOf, macrosOf, slabLabel, trainingOf, waterOf,
+  blocksOf, compactOf, countsByFood, groupBySlot, heroOf, macrosOf, slabLabel, trainingOf, waterOf,
   type Blocks, type Hero, type MealGroup, type Macros, type TrainingLine, type WaterLine,
 } from './model'
 
@@ -129,7 +129,7 @@ export async function loadToday(repos: Repos, o: { date?: string; now?: number }
     blocks: blocksOf({ entries: entries.length, hasTraining: training !== null, usualCount: usual.length, isToday }),
     usual, common, clockSlot,
     slab: slabLabel({ date, today, now, slot: clockSlot, entries }),
-    groups: groupByTime(entries),
+    groups: groupBySlot(entries),
     counts: countsByFood(entries),
     compact: compactOf(hero, target, eaten),
     track: diaryEmpty

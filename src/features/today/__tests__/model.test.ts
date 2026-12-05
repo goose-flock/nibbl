@@ -8,7 +8,7 @@ import type { Totals } from '../../../domain/nutrients'
 import { emptyTotals } from '../../../domain/nutrients'
 import { COMMON_BY_SLOT } from '../common'
 import {
-  blocksOf, compactOf, groupByTime, heroOf, macrosOf, slabLabel, trainingOf, waterAddText, waterOf, waterText,
+  blocksOf, compactOf, groupBySlot, heroOf, macrosOf, slabLabel, trainingOf, waterAddText, waterOf, waterText,
 } from '../model'
 import { starterFile } from '../../../data/__tests__/helpers'
 
@@ -143,26 +143,27 @@ describe('training line', () => {
   })
 })
 
-describe('groupByTime', () => {
+describe('groupBySlot', () => {
   const at = (h: number, m: number) => new Date(2025, 5, 10, h, m).getTime()
 
-  it('joins an entry to the previous group within 10 minutes of the group\'s last entry', () => {
-    const g = groupByTime([entry('c', at(8, 25)), entry('a', at(8, 10)), entry('b', at(8, 18)), entry('d', at(12, 35))])
-    expect(g.map((x) => x.entries.map((e) => e.id))).toEqual([['a', 'b', 'c'], ['d']])
-    expect(g.map((x) => x.time)).toEqual(['08:10', '12:35'])
-    expect(g[0].kcal).toBe(300)
+  it('groups by meal in the order breakfast, lunch, dinner, snacks, and only meals that have entries', () => {
+    const g = groupBySlot([
+      entry('s', at(16, 0), { slot: 'snack' }), entry('d', at(19, 0), { slot: 'dinner' }),
+      entry('b2', at(8, 30), { slot: 'breakfast' }), entry('b1', at(8, 5), { slot: 'breakfast' }),
+    ])
+    expect(g.map((x) => x.label)).toEqual(['Breakfast', 'Dinner', 'Snacks'])
+    expect(g[0].entries.map((e) => e.id)).toEqual(['b1', 'b2'])
+    expect(g[0].time).toBe('08:05')
+    expect(g[0].kcal).toBe(200)
   })
 
-  it('a gap over 10 minutes starts a new meal', () => {
-    expect(groupByTime([entry('a', at(8, 0)), entry('b', at(8, 11))])).toHaveLength(2)
+  it('a meal the person picked stays where they put it, whatever the clock said', () => {
+    const g = groupBySlot([entry('late', at(23, 10), { slot: 'breakfast' }), entry('noon', at(12, 0), { slot: 'lunch' })])
+    expect(g.map((x) => [x.slot, x.entries[0].id])).toEqual([['breakfast', 'late'], ['lunch', 'noon']])
   })
 
-  it('past-day and imported entries carry slot default times, so they group by meal', () => {
-    const slots = ['breakfast', 'breakfast', 'lunch', 'dinner'] as const
-    const times = [at(8, 0), at(8, 0) + 1, at(12, 30), at(19, 0)]
-    const g = groupByTime(slots.map((s, i) => entry(`e${i}`, times[i], { slot: s })))
-    expect(g.map((x) => x.slot)).toEqual(['breakfast', 'lunch', 'dinner'])
-    expect(g[0].entries).toHaveLength(2)
+  it('no entries, no groups', () => {
+    expect(groupBySlot([])).toEqual([])
   })
 })
 

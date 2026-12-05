@@ -9,7 +9,7 @@
 import type { MealEntry } from '../../data/repo/entry'
 import type { Adjustment, EffectiveTarget } from '../../domain/targets'
 import type { Totals } from '../../domain/nutrients'
-import type { Slot } from '../../domain/types'
+import { SLOTS, type Slot } from '../../domain/types'
 import { slotDefaultMs, usageKey } from '../../domain/usual'
 import { mlToUnit, type WaterUnit } from '../../domain/units'
 import { capitalise, clockText, dayLabel, joinWords, oneDecimal, slotName, thousands } from '../common/format'
@@ -201,37 +201,31 @@ export function trainingOf(target: EffectiveTarget): TrainingLine | null {
 
 // ── The day list ────────────────────────────────────────────────────────────────────────────────────────────────
 
-export const MEAL_GAP_MS = 10 * 60_000
-
 export interface MealGroup {
-  /** `08:10`: the time of the group's first entry. */
+  /** `Breakfast`, `Lunch`, `Dinner` or `Snacks`. */
+  label: string
+  /** `08:10`: the time of the meal's first entry. */
   time: string
-  /** Epoch ms of the group's first entry. */
+  /** Epoch ms of the meal's first entry. */
   at: number
-  /** The slot of the group's first entry. */
+  /** The meal the entries were logged to (the one the person picked, or the one the clock said when they added). */
   slot: Slot
   entries: MealEntry[]
   kcal: number
 }
 
+const SLOT_LABEL: Record<Slot, string> = { breakfast: 'Breakfast', lunch: 'Lunch', dinner: 'Dinner', snack: 'Snacks' }
+
 /**
- * Entries into meals by time: sorted by `logged_at`; an entry joins the previous group when it was logged within
- * `gapMs` (10 minutes) of that group's last entry. Entries from imports and past days carry a slot's default time, so
- * they group by meal.
+ * The day's entries grouped by meal: breakfast, lunch, dinner, snacks, in that order, only the ones with entries; inside
+ * a meal by the time they were logged. The meal is the entry's own slot, which is the time of day unless it was picked.
  */
-export function groupByTime(entries: MealEntry[], gapMs = MEAL_GAP_MS): MealGroup[] {
-  const sorted = [...entries].sort((a, b) => a.loggedAt - b.loggedAt || (a.id < b.id ? -1 : 1))
+export function groupBySlot(entries: MealEntry[]): MealGroup[] {
   const groups: MealGroup[] = []
-  let last = 0
-  for (const e of sorted) {
-    const g = groups[groups.length - 1]
-    if (g && e.loggedAt - last <= gapMs) {
-      g.entries.push(e)
-      g.kcal += e.nutrients.kcal
-    } else {
-      groups.push({ time: clockText(e.loggedAt), at: e.loggedAt, slot: e.slot, entries: [e], kcal: e.nutrients.kcal })
-    }
-    last = e.loggedAt
+  for (const slot of SLOTS) {
+    const list = entries.filter((e) => e.slot === slot).sort((a, b) => a.loggedAt - b.loggedAt || (a.id < b.id ? -1 : 1))
+    if (list.length === 0) continue
+    groups.push({ label: SLOT_LABEL[slot], time: clockText(list[0].loggedAt), at: list[0].loggedAt, slot, entries: list, kcal: list.reduce((s, e) => s + e.nutrients.kcal, 0) })
   }
   return groups
 }
