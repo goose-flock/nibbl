@@ -57,6 +57,11 @@ describe('figure and chips', () => {
     expect(figureFor(banana, 'portion', { quantity: 59, portion: banana.portions[0], count: 0.5 }).value).toBe('0.5')
   })
 
+  it('a portion that is only its weight reads "1 × 100 G", not one gram', () => {
+    const jar = { ...banana, portions: [{ label: '100 g', amount: 100 }] }
+    expect(figureFor(jar, 'portion', { quantity: 100, portion: jar.portions[0], count: 1 })).toEqual({ value: '1', unit: '× 100 G' })
+  })
+
   it('Grams mode: the amount and G or ML', () => {
     expect(figureFor(banana, 'grams', { quantity: 60, portion: null, count: 1 })).toEqual({ value: '60', unit: 'G' })
     expect(figureFor({ ...banana, baseUnit: 'ml' }, 'grams', { quantity: 250, portion: null, count: 1 }).unit).toBe('ML')
