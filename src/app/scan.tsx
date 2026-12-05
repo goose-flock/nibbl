@@ -118,7 +118,6 @@ export default function ScanScreen() {
             ) : null}
             {camera === 'denied' ? (
               <Block title="Camera is off for Nibbl." body="Allow the camera in the phone's settings to scan, or type the number.">
-                <Row label="Type the number" onPress={() => setTyped(true)} />
                 <Row label="Open settings" onPress={() => void Linking.openSettings()} />
               </Block>
             ) : camera === 'unavailable' ? (

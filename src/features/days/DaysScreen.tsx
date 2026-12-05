@@ -55,7 +55,7 @@ export default function DaysScreen() {
   return (
     <Screen scroll>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[12], paddingTop: space[16] }}>
-        <Mark size={20} color={palette.ink} />
+        <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden><Mark size={20} color={palette.ink} /></View>
         <Label color={palette.ink}>{dayLabel(today)}</Label>
       </View>
       {empty ? (

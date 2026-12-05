@@ -40,7 +40,7 @@ export function FoodRow({ name, line2, kcal, atLeast, added, todayCount, onPress
         onPress={onPress}
         disabled={!onPress}
         accessibilityRole={onPress ? 'button' : undefined}
-        accessibilityLabel={onPress ? `${name}${second ? `, ${second}` : ''}` : undefined}
+        accessibilityLabel={onPress ? `${name}${second ? `, ${second}` : ''}, ${kcal === null ? 'energy unknown' : `${atLeast ? 'at least ' : ''}${Math.round(kcal)} kcal`}` : undefined}
         style={{ flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', paddingVertical: 8, gap: 12 }}
       >
         <View style={{ flex: 1, minWidth: 0 }}>

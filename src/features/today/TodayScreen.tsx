@@ -197,7 +197,7 @@ export function TodayScreen({ date, inTabs = true }: { date?: string; inTabs?: b
       {/* Header: the mark and the date; on another day a "Today ›" pill. */}
       <View style={{ height: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: palette.ground }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-          <Mark size={20} color={palette.ink} />
+          <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden><Mark size={20} color={palette.ink} /></View>
           <Label tone="ink" accessibilityRole="header">{dayLabel(v.date)}</Label>
         </View>
         {v.isToday ? null : <Pill label="Today" height={44} onPress={() => router.navigate('/')} trailing={<ChevronRight size={10} color={palette.ink} />} />}
@@ -301,7 +301,7 @@ export function TodayScreen({ date, inTabs = true }: { date?: string; inTabs?: b
                 </Pressable>
                 <View style={{ flex: 1 }}>
                   {g.entries.map((e) => (
-                    <Pressable key={e.id} onPress={() => router.push(toPortion({ entry: e.id }))} accessibilityRole="button" accessibilityLabel={`${e.name}, ${amountText(e)}, ${e.nutrients.kcal} kcal. Change or delete.`} style={{ minHeight: 44, paddingVertical: 8 }}>
+                    <Pressable key={e.id} onPress={() => router.push(toPortion({ entry: e.id }))} accessibilityRole="button" accessibilityLabel={`${e.name}, ${amountText(e)}, ${Math.round(e.nutrients.kcal)} kcal. Change or delete.`} style={{ minHeight: 44, paddingVertical: 8 }}>
                       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
                         <Text style={{ flex: 1, fontFamily: fontFamily.wordRegular, fontSize: 17, color: palette.ink, includeFontPadding: false }} numberOfLines={2}>
                           {e.name} <Text style={{ color: palette.ink3 }}>{amountText(e)}</Text>
