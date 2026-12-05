@@ -9,7 +9,7 @@ import type { Repos } from '../../data/repo'
 import type { Target } from '../../domain/types'
 import { dayOf } from '../../domain/date'
 import { floorAsk, type FloorAsk } from '../care/model'
-import { estimatePreview, goalOf, profileOf, splitFor, type EstimateForm, type GoalChoice } from '../targets/model'
+import { estimatePreview, goalOf, profileOf, splitFor, strictnessOf, type EstimateForm, type GoalChoice } from '../targets/model'
 
 export const WELCOME_KEY = 'welcomed'
 
@@ -63,5 +63,5 @@ export async function saveWelcome(repos: Repos, o: { form: EstimateForm; goal: G
   await repos.targets.setBase(o.proposal.target, dayOf(o.now ?? Date.now()), o.proposal.typed ? 'manual' : 'estimate')
   await repos.settings.set('goal', g)
   const p = profileOf(o.form)
-  if (p) await repos.settings.set('profile', { ...p, goal: g })
+  if (p) await repos.settings.set('profile', { ...p, goal: g, strictness: strictnessOf(o.form.pace) })
 }

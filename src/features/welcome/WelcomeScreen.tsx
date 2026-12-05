@@ -13,7 +13,7 @@ import { KeyboardAware, KeyboardPad } from '../common/KeyboardAware'
 import { Headline, LabelButton, TopBar } from '../chrome'
 import { WrapChoice } from '../chrome'
 import { EstimateFields } from '../targets/TargetsScreen'
-import { ACTIVITY_OPTIONS, SEX_OPTIONS, emptyEstimate, withUnits, type EstimateForm, type GoalChoice } from '../targets/model'
+import { ACTIVITY_OPTIONS, PACE_OPTIONS, SEX_OPTIONS, emptyEstimate, withUnits, type EstimateForm, type GoalChoice } from '../targets/model'
 import { GOALS, askFor, markWelcomed, proposalOf, saveWelcome } from './model'
 
 const UNIT_OPTIONS = [{ value: 'metric', label: 'kg · cm' }, { value: 'imperial', label: 'lb · ft' }] as const
@@ -130,6 +130,12 @@ export default function WelcomeScreen() {
               <Label tone="ink3">Activity</Label>
               <WrapChoice options={ACTIVITY_OPTIONS} value={form.activity} onChange={(activity) => edit({ ...form, activity })} accessibilityLabel="Activity" />
             </View>
+            {goal !== 'keep' ? (
+              <View style={{ gap: space[8] }}>
+                <Label tone="ink3">How fast</Label>
+                <WrapChoice options={PACE_OPTIONS} value={form.pace} onChange={(pace) => edit({ ...form, pace })} accessibilityLabel="Pace" />
+              </View>
+            ) : null}
             <View>
               <Label tone="ink3">Calories a day</Label>
               <FigureInput

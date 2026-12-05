@@ -7,7 +7,7 @@ import { estimateTarget, type Profile } from '../../../domain/estimate'
 import { defaultTrainingAdjust, handleFlockEvent, readGoal } from '../../../events'
 import {
   draftFromBase, emptyEstimate, estimateFormOf, estimatePreview, goalOf, choiceOf, macroKcal, macroNote, profileOf, slabOf, splitFor, toTarget,
-  waterFromInput, waterText, waterToInput, withCarbsFat, withEstimate, withGoal, withKcal, withProtein, withUnits,
+  waterFromInput, waterText, waterToInput, strictnessOf, withCarbsFat, withEstimate, withGoal, withKcal, withProtein, withUnits,
 } from '../model'
 
 const profile: Profile = { sex: 'male', age: 35, heightCm: 180, weightKg: 80, activityLevel: 'moderate' }
@@ -42,8 +42,7 @@ describe('goal and the split of the macros', () => {
     const lose = withGoal(base, 'lose', 80)
     expect(lose.kcal).toBe(2350)
     expect(lose.goal).toBe('fat_loss')
-    expect(lose.protein_g).toBe(160) // 2 g per kg for 80 kg
-    expect(lose.protein_g).toBeGreaterThan(base.protein_g as number)
+    expect(lose.protein_g).toBe(130) // capped near 1.6 g per kg for 80 kg (128, rounded to 5)
     expect(withGoal(draftFromBase(null, null), 'gain', null)).toMatchObject({ goal: 'muscle_gain', kcal: null, protein_g: null })
   })
 
@@ -88,7 +87,7 @@ describe('the macros-vs-calories note', () => {
 
 describe('the estimate sheet', () => {
   it('five fields give the balanced estimate of estimateTarget for the goal, with a live preview', () => {
-    const f = { sex: 'male' as const, age: '35', height: '180', heightIn: '', weight: '80', imperial: false, activity: 'moderate' as const }
+    const f = { sex: 'male' as const, age: '35', height: '180', heightIn: '', weight: '80', imperial: false, pace: 'steady' as const, activity: 'moderate' as const }
     const r = estimatePreview(f, 'maintain')
     const expected = estimateTarget(profile, 'maintain', 'balanced')
     expect(r?.target).toEqual(expected)
@@ -99,15 +98,15 @@ describe('the estimate sheet', () => {
 
   it('waits while a field is empty or silly, and reads decimals with a comma', () => {
     expect(estimatePreview(emptyEstimate(), 'maintain')).toBeNull()
-    expect(profileOf({ sex: 'female', age: '30', height: '165', heightIn: '', weight: '', imperial: false, activity: 'light' })).toBeNull()
-    expect(profileOf({ sex: 'female', age: '3', height: '165', heightIn: '', weight: '60', imperial: false, activity: 'light' })).toBeNull()
-    expect(profileOf({ sex: 'female', age: '30', height: '165', heightIn: '', weight: '60,5', imperial: false, activity: 'light' })?.weightKg).toBe(60.5)
-    expect(estimateFormOf(profile)).toEqual({ sex: 'male', age: '35', height: '180', heightIn: '', weight: '80', imperial: false, activity: 'moderate' })
+    expect(profileOf({ sex: 'female', age: '30', height: '165', heightIn: '', weight: '', imperial: false, pace: 'steady', activity: 'light' })).toBeNull()
+    expect(profileOf({ sex: 'female', age: '3', height: '165', heightIn: '', weight: '60', imperial: false, pace: 'steady', activity: 'light' })).toBeNull()
+    expect(profileOf({ sex: 'female', age: '30', height: '165', heightIn: '', weight: '60,5', imperial: false, pace: 'steady', activity: 'light' })?.weightKg).toBe(60.5)
+    expect(estimateFormOf(profile)).toEqual({ sex: 'male', age: '35', height: '180', heightIn: '', weight: '80', imperial: false, pace: 'steady', activity: 'moderate' })
     expect(estimateFormOf(null)).toEqual(emptyEstimate())
   })
 
   it('lb and ft+in convert to the same profile and back', () => {
-    const f = { sex: 'male' as const, age: '35', height: '180', heightIn: '', weight: '80', imperial: false, activity: 'moderate' as const }
+    const f = { sex: 'male' as const, age: '35', height: '180', heightIn: '', weight: '80', imperial: false, pace: 'steady' as const, activity: 'moderate' as const }
     const imp = withUnits(f, true)
     expect(imp).toMatchObject({ imperial: true, height: '5', heightIn: '11', weight: '176' })
     const p = profileOf(imp)!
@@ -116,6 +115,32 @@ describe('the estimate sheet', () => {
     expect(withUnits(imp, false)).toMatchObject({ imperial: false, height: '180', weight: '79.8' })
     expect(profileOf({ ...emptyEstimate(), imperial: true, age: '30', height: '5', heightIn: '', weight: '150' })?.heightCm).toBeCloseTo(152.4, 1)
     expect(withUnits(emptyEstimate(), true)).toMatchObject({ height: '', weight: '' })
+  })
+
+  it('protein stays near 1.6 g per kg for every goal and pace, and the example from the walk is no longer 165 g', () => {
+    const f = { sex: 'female' as const, age: '35', height: '168', heightIn: '', weight: '82', imperial: false, pace: 'steady' as const, activity: 'light' as const }
+    for (const goal of ['maintain', 'fat_loss', 'muscle_gain'] as const) {
+      const t = estimatePreview(f, goal)!.target
+      expect(t.protein_g).toBeLessThanOrEqual(Math.round(82 * 1.6 / 5) * 5)
+    }
+    expect(estimatePreview(f, 'fat_loss')!.target.protein_g).toBe(130)
+  })
+
+  it('pace: steady is the default, slow is a gentler deficit or surplus, and Keep ignores it', () => {
+    const f = { sex: 'male' as const, age: '35', height: '180', heightIn: '', weight: '80', imperial: false, pace: 'steady' as const, activity: 'moderate' as const }
+    const slow = { ...f, pace: 'slow' as const }
+    expect(emptyEstimate().pace).toBe('steady')
+    const steadyLose = estimatePreview(f, 'fat_loss')!.target.kcal
+    const slowLose = estimatePreview(slow, 'fat_loss')!.target.kcal
+    const keep = estimatePreview(f, 'maintain')!.target.kcal
+    expect(steadyLose).toBeLessThan(slowLose)
+    expect(slowLose).toBeLessThan(keep)
+    expect(estimatePreview(slow, 'maintain')!.target.kcal).toBe(keep)
+    expect(estimatePreview(slow, 'muscle_gain')!.target.kcal).toBeLessThan(estimatePreview(f, 'muscle_gain')!.target.kcal)
+    expect(strictnessOf('slow')).toBe('gentle')
+    expect(strictnessOf('steady')).toBe('balanced')
+    expect(estimateFormOf({ ...profile, strictness: 'gentle' }).pace).toBe('slow')
+    expect(estimateFormOf(profile).pace).toBe('steady')
   })
 
   it('using the estimate fills the figures, and the slab says "Use 2,xxx kcal from today"; a hand edit goes back to "Save target from today"', () => {

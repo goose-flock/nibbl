@@ -37,6 +37,9 @@ const FAT_SHARE: Record<Goal, Record<Strictness, number>> = {
   performance: { gentle: 0.25, balanced: 0.24, precise: 0.23 },
 }
 
+/** Protein is capped near 1.6 g per kg of body weight: more is rarely needed and at a low target it crowds out everything else. */
+export const PROTEIN_CAP_PER_KG = 1.6
+
 const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), hi)
 const roundTo = (v: number, step: number) => Math.round(v / step) * step
 
@@ -71,7 +74,7 @@ export function fitProteinFat(kcal: number, protein: number, fat: number): { pro
 export function estimateTarget(p: Profile, goal: Goal = 'maintain', strictness: Strictness = 'balanced'): Target {
   // The estimate itself never goes below the safe minimum for the person's sex (src/domain/floor.ts).
   const kcal = roundTo(clamp(maintenanceKcal(p) * (1 + CAL_ADJ[goal][strictness]), safeFloorKcal(p.sex), 4500), 50)
-  const wanted = roundTo(p.weightKg * PROTEIN_PER_KG[goal][strictness], 5)
+  const wanted = roundTo(Math.min(p.weightKg * PROTEIN_PER_KG[goal][strictness], p.weightKg * PROTEIN_CAP_PER_KG), 5)
   const wantedFat = Math.max(roundTo(p.weightKg * 0.6, 5), roundTo((kcal * FAT_SHARE[goal][strictness]) / 9, 5))
   const { protein, fat } = fitProteinFat(kcal, wanted, wantedFat)
   const carbs = roundTo(Math.max(kcal - protein * 4 - fat * 9, 0) / 4, 5)

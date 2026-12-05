@@ -9,7 +9,7 @@ import { space } from '@goose/tokens'
 import { useRepos } from '../../app/_db'
 import { readGoal } from '../../events/goal'
 import { dayOf } from '../../domain/date'
-import { isUsableProfile, type Profile } from '../../domain/estimate'
+import { isUsableProfile, type Profile, type Strictness } from '../../domain/estimate'
 import type { WaterUnit } from '../../domain/units'
 import { FigureInput } from '../common/FigureInput'
 import { KeyboardAware, KeyboardPad } from '../common/KeyboardAware'
@@ -17,7 +17,7 @@ import { Field, LabelButton, NavRow, ScreenTitle, TopBar, WrapChoice, goBack } f
 import { floorAsk, type FloorAsk } from '../care/model'
 import type { TargetsParams } from '../routes'
 import {
-  ACTIVITY_OPTIONS, ESTIMATE_WEIGHT_NOTE, GOAL_OPTIONS, SEX_OPTIONS, choiceOf, draftFromBase, emptyEstimate, estimateFormOf, estimatePreview,
+  ACTIVITY_OPTIONS, ESTIMATE_WEIGHT_NOTE, PACE_OPTIONS, strictnessOf, GOAL_OPTIONS, SEX_OPTIONS, choiceOf, draftFromBase, emptyEstimate, estimateFormOf, estimatePreview,
   macroNote, profileOf, slabOf, toTarget, waterFromInput, waterText, waterToInput, waterUnitLabel, withCarbsFat, withEstimate, withGoal, withKcal,
   withProtein, withUnits, type EstimateForm, type GoalChoice, type TargetDraft,
 } from './model'
@@ -30,7 +30,7 @@ export default function TargetsScreen() {
   const params = useLocalSearchParams() as TargetsParams
   const [today] = useState(() => dayOf(Date.now()))
   const [draft, setDraft] = useState<TargetDraft | null>(null)
-  const [profile, setProfile] = useState<Profile | null>(null)
+  const [profile, setProfile] = useState<(Profile & { strictness?: Strictness }) | null>(null)
   const [unit, setUnit] = useState<WaterUnit>('ml')
   const [sheet, setSheet] = useState<SheetKind>(params.estimate === '1' ? 'estimate' : null)
   const [est, setEst] = useState<EstimateForm>(emptyEstimate)
@@ -118,9 +118,9 @@ export default function TargetsScreen() {
   const applyEstimate = async () => {
     const p = profileOf(est)
     if (!p || !preview) return
-    setProfile(p)
+    setProfile({ ...p, strictness: strictnessOf(est.pace) })
     // The typed profile is kept on this phone so the estimate sheet opens filled in.
-    await repos.settings.set('profile', { ...p, goal: draft.goal })
+    await repos.settings.set('profile', { ...p, goal: draft.goal, strictness: strictnessOf(est.pace) })
     set(withEstimate(draft, preview.target))
     setSheet(null)
   }
@@ -212,6 +212,12 @@ export default function TargetsScreen() {
             <Label tone="ink3">Activity</Label>
             <WrapChoice options={ACTIVITY_OPTIONS} value={est.activity} onChange={(activity) => setEst({ ...est, activity })} accessibilityLabel="Activity" />
           </View>
+          {draft.goal !== 'maintain' ? (
+            <View style={{ gap: space[8] }}>
+              <Label tone="ink3">How fast</Label>
+              <WrapChoice options={PACE_OPTIONS} value={est.pace} onChange={(pace) => setEst({ ...est, pace })} accessibilityLabel="Pace" />
+            </View>
+          ) : null}
           <Body tone={preview ? 'ink' : 'ink3'} accessibilityLiveRegion="polite">{preview ? preview.text : 'Fill in the fields above.'}</Body>
           <Body size="secondary" tone="ink3">{ESTIMATE_WEIGHT_NOTE}</Body>
         </View>

@@ -6,7 +6,7 @@
  * the goal's default; the optional estimate sheet; water in the chosen unit; the quiet note when macros and calories
  * disagree. No React Native, so vitest runs it.
  */
-import { estimateTarget, fitProteinFat, isUsableProfile, type ActivityLevel, type Goal, type Profile, type Sex } from '../../domain/estimate'
+import { PROTEIN_CAP_PER_KG, estimateTarget, fitProteinFat, isUsableProfile, type ActivityLevel, type Goal, type Profile, type Sex, type Strictness } from '../../domain/estimate'
 import { mlToUnit, unitToMl, type WaterUnit } from '../../domain/units'
 import type { Target } from '../../domain/types'
 
@@ -37,7 +37,7 @@ export interface Split { protein_g: number; carbs_g: number; fat_g: number }
 
 /** The default split of `kcal` for a goal: what estimateTarget would give, with the weight when it is known. */
 export function splitFor(kcal: number, goal: Goal, weightKg: number | null): Split {
-  const wanted = weightKg ? round5(weightKg * PROTEIN_PER_KG[goal]) : round5((kcal * PROTEIN_SHARE[goal]) / 4)
+  const wanted = weightKg ? round5(Math.min(weightKg * PROTEIN_PER_KG[goal], weightKg * PROTEIN_CAP_PER_KG)) : round5((kcal * PROTEIN_SHARE[goal]) / 4)
   const wantedFat = Math.max(weightKg ? round5(weightKg * 0.6) : 0, round5((kcal * FAT_SHARE[goal]) / 9))
   const { protein, fat } = fitProteinFat(kcal, wanted, wantedFat)
   const carbs = round5(Math.max(kcal - protein * 4 - fat * 9, 0) / 4)
@@ -133,7 +133,17 @@ export interface EstimateForm {
   weight: string
   imperial: boolean
   activity: ActivityLevel
+  /** How fast, for Lose and Gain: slow is a gentler deficit or surplus, steady (the default) the usual one. */
+  pace: Pace
 }
+
+export type Pace = 'slow' | 'steady'
+export const PACE_OPTIONS: readonly { value: Pace; label: string }[] = [
+  { value: 'slow', label: 'Slow' },
+  { value: 'steady', label: 'Steady' },
+]
+/** Slow is the gentle strictness (-10 % / +5 %), steady the balanced one (-15 % / +10 %). */
+export const strictnessOf = (p: Pace): Strictness => (p === 'slow' ? 'gentle' : 'balanced')
 
 export const KG_PER_LB = 0.45359237
 export const CM_PER_IN = 2.54
@@ -151,11 +161,11 @@ export const SEX_OPTIONS: readonly { value: Sex; label: string }[] = [
 
 export const ESTIMATE_WEIGHT_NOTE = 'Nibbl keeps this weight on this phone.'
 
-export const emptyEstimate = (): EstimateForm => ({ sex: 'female', age: '', height: '', heightIn: '', weight: '', imperial: false, activity: 'light' })
+export const emptyEstimate = (): EstimateForm => ({ sex: 'female', age: '', height: '', heightIn: '', weight: '', imperial: false, activity: 'light', pace: 'steady' })
 
-export function estimateFormOf(p: Profile | null | undefined): EstimateForm {
+export function estimateFormOf(p: (Profile & { strictness?: Strictness }) | null | undefined): EstimateForm {
   if (!p || !isUsableProfile(p)) return emptyEstimate()
-  return { sex: p.sex, age: String(p.age), height: String(p.heightCm), heightIn: '', weight: String(p.weightKg), imperial: false, activity: p.activityLevel }
+  return { sex: p.sex, age: String(p.age), height: String(p.heightCm), heightIn: '', weight: String(p.weightKg), imperial: false, activity: p.activityLevel, pace: p.strictness === 'gentle' ? 'slow' : 'steady' }
 }
 
 /** Switch between kg/cm and lb/ft+in; what is typed converts so nothing has to be typed again. */
@@ -193,11 +203,11 @@ export function profileOf(f: EstimateForm): Profile | null {
   return p
 }
 
-/** The live preview "About 2,350 kcal a day" and the target it would give (strictness is not asked: balanced). */
+/** The live preview "About 2,350 kcal a day" and the target it would give (the pace chooses the strictness: steady is balanced). */
 export function estimatePreview(f: EstimateForm, goal: Goal): { text: string; target: Target } | null {
   const p = profileOf(f)
   if (!p) return null
-  const target = estimateTarget(p, goal, 'balanced')
+  const target = estimateTarget(p, goal, strictnessOf(f.pace))
   return { text: `About ${thousands(target.kcal)} kcal a day`, target }
 }
 

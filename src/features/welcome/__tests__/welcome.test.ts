@@ -7,7 +7,7 @@ import { emptyEstimate, withUnits, type EstimateForm } from '../../targets/model
 import { GOALS, askFor, markWelcomed, needsWelcome, proposalOf, saveWelcome } from '../model'
 import { loadToday } from '../../today/load'
 
-const woman: EstimateForm = { sex: 'female', age: '35', height: '168', heightIn: '', weight: '82', imperial: false, activity: 'light' }
+const woman: EstimateForm = { sex: 'female', age: '35', height: '168', heightIn: '', weight: '82', imperial: false, pace: 'steady', activity: 'light' }
 
 describe('the first run is shown once, and only to a phone with no data', () => {
   it('a fresh phone needs it; once marked (or skipped) it never comes back', async () => {
