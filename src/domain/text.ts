@@ -15,7 +15,8 @@ export function normalizeName(s: string): string {
 
 /**
  * "Oat Meal With Raisins" and "OAT MEAL" read as sentence case ("Oat meal with raisins"). Only names written in Title
- * Case or all capitals change; a name that already mixes cases ("iPhone cake", "Chicken tikka") stays as written.
+ * Case or all capitals change; a name that already mixes cases ("iPhone cake", "Chicken tikka") stays as written, and a short
+ * capital word inside a Title Case name ("BBQ Sauce") stays an acronym.
  */
 export function sentenceCase(name: string): string {
   const s = name.trim().replace(/\s+/g, ' ')
@@ -25,8 +26,9 @@ export function sentenceCase(name: string): string {
   const allCaps = letters.length > 3 && letters === letters.toUpperCase()
   const titleCase = words.length >= 2 && words.every((w) => /^[^A-Za-z]*[A-Z]/.test(w) || /^(and|or|of|with|in|the|a|de|la|le|du|&)$/i.test(w)) && words.some((w) => /^[^A-Za-z]*[a-z]/.test(w) || /[a-z]/.test(w))
   if (!allCaps && !titleCase) return s
-  const lower = s.toLowerCase()
-  return lower.charAt(0).toUpperCase() + lower.slice(1)
+  // In a Title Case name a short all-capital word is an acronym ("BBQ Sauce", "UHT Milk"): it stays. In an all-capitals name it cannot be told apart.
+  const out = s.split(' ').map((w) => (!allCaps && /^[A-Z]{2,4}$/.test(w) ? w : w.toLowerCase())).join(' ')
+  return out.charAt(0).toUpperCase() + out.slice(1)
 }
 
 /** Naive singular for matching: "apples" -> "apple", "berries" -> "berry", "tomatoes" -> "tomato". */

@@ -106,5 +106,7 @@ describe('sentenceCase', () => {
     expect(sentenceCase('Oats')).toBe('Oats')
     expect(sentenceCase('Chicken tikka')).toBe('Chicken tikka')
     expect(sentenceCase('iPhone cake')).toBe('iPhone cake')
+    expect(sentenceCase('BBQ Chicken Wings')).toBe('BBQ chicken wings')
+    expect(sentenceCase('UHT Whole Milk')).toBe('UHT whole milk')
   })
 })
