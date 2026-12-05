@@ -117,6 +117,8 @@ export default function YouScreen() {
     setMessage(null)
     try {
       await wipeAll(db)
+      applyLook('black') // the wipe took the Look setting with it
+      setLook('black')
       await seedStarterFoods(repos.foods, repos.settings, starterSet)
       initOffClient(repos, true)
       setConfirming(false)
