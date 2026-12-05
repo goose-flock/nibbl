@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Additional permission: see ADDITIONAL-PERMISSION.md
 
+import { safeFloorKcal } from './floor'
 import type { Target } from './types'
 
 export type Sex = 'female' | 'male'
@@ -56,7 +57,8 @@ export function estimateWaterMl(p: Pick<Profile, 'weightKg'>): number {
 
 /** Starting targets from a body profile and a goal. Rounded to friendly numbers (50 kcal, 5 g). */
 export function estimateTarget(p: Profile, goal: Goal = 'maintain', strictness: Strictness = 'balanced'): Target {
-  const kcal = roundTo(clamp(maintenanceKcal(p) * (1 + CAL_ADJ[goal][strictness]), 1200, 4500), 50)
+  // The estimate itself never goes below the safe minimum for the person's sex (src/domain/floor.ts).
+  const kcal = roundTo(clamp(maintenanceKcal(p) * (1 + CAL_ADJ[goal][strictness]), safeFloorKcal(p.sex), 4500), 50)
   const protein = roundTo(p.weightKg * PROTEIN_PER_KG[goal][strictness], 5)
   const fat = Math.max(roundTo(p.weightKg * 0.6, 5), roundTo((kcal * FAT_SHARE[goal][strictness]) / 9, 5))
   const carbs = roundTo(Math.max(kcal - protein * 4 - fat * 9, 0) / 4, 5)

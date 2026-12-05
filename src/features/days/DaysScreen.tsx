@@ -9,25 +9,33 @@ import { space } from '@goose/tokens'
 import { useRepos } from '../../app/_db'
 import { dayOf } from '../../domain/date'
 import { toDay } from '../routes'
+import { loadJudge } from '../care/load'
+import { dayNote } from '../care/model'
 import { DaysChart } from './DaysChart'
 import { loadDays } from './data'
-import { dayLabel, dayList, lastSevenDates, thousands, weekModel, type DayInput } from './model'
+import { dayLabel, dayList, lastSevenDates, thousands, weekModel, type DayInput, type Judge } from './model'
+import type { DayVerdict } from '../../domain/track'
+
+/** The quiet line of a finished day in the list, or null. */
+const note = (v: DayVerdict | undefined): string | null => (v ? dayNote(v, false)?.text ?? null : null)
 
 /** `/days` (`09-days`, top half): opens on the 7-day average against the target, neutral bars, then the last 30 days. */
 export default function DaysScreen() {
   const repos = useRepos()
   const { palette } = useTheme()
   const [days, setDays] = useState<DayInput[] | null>(null)
+  const [judge, setJudge] = useState<Judge | null>(null)
   const [today, setToday] = useState(() => dayOf(Date.now()))
   const gen = useRef(0)
 
   const refresh = useCallback(() => {
     const t = dayOf(Date.now())
     const g = ++gen.current
-    void loadDays(repos, t).then((d) => {
+    void Promise.all([loadDays(repos, t), loadJudge(repos)]).then(([d, j]) => {
       if (g !== gen.current) return
       setToday(t)
       setDays(d)
+      setJudge(j)
     })
   }, [repos])
 
@@ -39,8 +47,8 @@ export default function DaysScreen() {
   }, [refresh])
 
   const seven = new Set(lastSevenDates(today))
-  const week = days ? weekModel(days.filter((d) => seven.has(d.date))) : null
-  const list = days ? dayList(days) : []
+  const week = days ? weekModel(days.filter((d) => seven.has(d.date)), judge ?? undefined) : null
+  const list = days ? dayList(days, judge ? { ...judge, today } : undefined) : []
   const empty = days != null && list.length === 0
 
   return (
@@ -68,6 +76,8 @@ export default function DaysScreen() {
             </View>
           )}
           {week.line ? <Body tone="ink2" style={{ marginTop: space[4] }}>{week.line}</Body> : null}
+          {week.onTrackLine ? <Body size="secondary" tone="ink" style={{ marginTop: space[4] }}>{week.onTrackLine}</Body> : null}
+          {week.belowLine ? <Body size="secondary" tone="ink3" style={{ marginTop: space[4] }}>{week.belowLine}</Body> : null}
           {week.loggedLine ? <Body size="secondary" tone="ink3" style={{ marginTop: space[4] }}>{week.loggedLine}</Body> : null}
           {week.average != null ? <DaysChart days={week.days} max={week.max} target={week.target} /> : null}
           <View style={{ marginTop: space[32] }}>
@@ -79,11 +89,12 @@ export default function DaysScreen() {
                 key={r.date}
                 onPress={() => router.push(toDay(r.date))}
                 accessibilityRole="button"
-                accessibilityLabel={`${r.label}, ${r.atLeast ? 'at least ' : ''}${thousands(r.kcal)} kcal${r.diff ? `, ${r.diff} from target` : ''}`}
+                accessibilityLabel={`${r.label}, ${r.atLeast ? 'at least ' : ''}${thousands(r.kcal)} kcal${r.diff ? `, ${r.diff} from target` : ''}${note(r.verdict) ? `. ${note(r.verdict)}` : ''}`}
                 style={{ flexDirection: 'row', alignItems: 'center', minHeight: 56, borderTopWidth: 1, borderTopColor: palette.hair2, gap: space[12] }}
               >
                 <View style={{ flex: 1 }}>
                   <Body>{r.label}</Body>
+                  {note(r.verdict) ? <Body size="secondary" tone={r.verdict === 'on_track' ? 'ink2' : 'ink3'}>{note(r.verdict)}</Body> : null}
                 </View>
                 {r.diff ? <Body tone="ink2">{r.diff}</Body> : null}
                 <View style={{ minWidth: 84, alignItems: 'flex-end' }}>

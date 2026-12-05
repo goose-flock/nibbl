@@ -14,6 +14,7 @@ import type { WaterUnit } from '../../domain/units'
 import { FigureInput } from '../common/FigureInput'
 import { KeyboardAware, KeyboardPad } from '../common/KeyboardAware'
 import { Field, LabelButton, NavRow, ScreenTitle, TopBar, goBack } from '../chrome'
+import { floorAsk, type FloorAsk } from '../care/model'
 import type { TargetsParams } from '../routes'
 import {
   ACTIVITY_OPTIONS, ESTIMATE_WEIGHT_NOTE, GOAL_OPTIONS, SEX_OPTIONS, choiceOf, draftFromBase, emptyEstimate, estimateFormOf, estimatePreview,
@@ -34,6 +35,8 @@ export default function TargetsScreen() {
   const [sheet, setSheet] = useState<SheetKind>(params.estimate === '1' ? 'estimate' : null)
   const [est, setEst] = useState<EstimateForm>(emptyEstimate)
   const [saving, setSaving] = useState(false)
+  /** A target under the safe minimum is about to be saved: the "Are you sure?" sheet. Nothing is saved until the person answers. */
+  const [ask, setAsk] = useState<FloorAsk | null>(null)
   const [error, setError] = useState<string | null>(null)
   /** A calories or protein figure was typed and not saved yet: Back keeps it instead of dropping it. */
   const [typed, setTyped] = useState(false)
@@ -75,9 +78,15 @@ export default function TargetsScreen() {
     setTyped(true)
   }
 
-  const save = async () => {
+  const save = async (sure = false) => {
     const t = toTarget(draft, weight)
     if (!t || saving) return
+    // Below the safe minimum: warn and ask, then do exactly what the person chooses. Never blocks.
+    const floor = sure ? null : floorAsk(t.kcal, profile?.sex)
+    if (floor) {
+      setAsk(floor)
+      return
+    }
     setSaving(true)
     try {
       await repos.targets.setBase(t, today, draft.estimated ? 'estimate' : 'manual')
@@ -94,6 +103,15 @@ export default function TargetsScreen() {
   const back = () => {
     if (typed && toTarget(draft, weight)) void save()
     else goBack()
+  }
+
+  const keepSafer = () => {
+    if (ask) set(withKcal(draft, ask.floor, weight))
+    setAsk(null)
+  }
+  const setAnyway = () => {
+    setAsk(null)
+    void save(true)
   }
 
   const preview = estimatePreview(est, draft.goal)
@@ -138,6 +156,18 @@ export default function TargetsScreen() {
       </View>
       {note ? <Body size="secondary" tone="ink3" style={{ marginTop: space[12] }}>{note}</Body> : null}
       {error ? <Body size="secondary" tone="warn" style={{ marginTop: space[12] }}>{error}</Body> : null}
+
+      <Sheet visible={ask !== null} onClose={() => setAsk(null)} scroll={false}>
+        {ask ? (
+          <View style={{ padding: space[24], gap: space[16] }}>
+            <Label>{ask.title}</Label>
+            <Body>{ask.body}</Body>
+            <Body size="secondary" tone="ink3">{ask.floorLine}</Body>
+            <LabelButton label={ask.keepSafer} onPress={keepSafer} />
+            <LabelButton label={ask.setAnyway} tone="ink2" onPress={setAnyway} />
+          </View>
+        ) : null}
+      </Sheet>
 
       <Sheet visible={sheet === 'macros'} onClose={() => setSheet(null)} scroll={false}>
         <View style={{ padding: space[24], gap: space[16] }}>

@@ -3,9 +3,19 @@
 
 /**
  * Days, pure logic: the average of the last 7 days, not counting today, against the target, the bars,
- * and the list of the last 30 days. Neutral by rule: over and under are plain words, never graded, no "within 10 %".
+ * and the list of the last 30 days. Over and under are plain words and the bars are neutral. With a judge (goal and safe
+ * minimum) a finished day can also be "on track"; a day below the safe minimum never is (src/domain/track.ts).
  */
 import { addDays } from '../../domain/date'
+import type { Goal } from '../../domain/estimate'
+import { dayVerdict, weekTally, type DayVerdict } from '../../domain/track'
+import { weekBelowLine, weekOnTrackLine } from '../care/model'
+
+/** What the days are judged against: the person's goal and their safe minimum (src/domain/floor.ts). */
+export interface Judge {
+  goal: Goal | null
+  floor: number
+}
 
 export interface DayInput {
   date: string
@@ -63,6 +73,10 @@ export interface WeekModel {
   target: number | null
   /** Largest bar or target, for the scale. */
   max: number
+  /** "4 of 6 days on track" (of the days logged); null without a judge or with none on track. Never counts a day below the safe minimum. */
+  onTrackLine: string | null
+  /** "2 days below your safe minimum": neutral, only when there were such days. */
+  belowLine: string | null
 }
 
 /** The 7 days before `today`, as the model reads them. */
@@ -70,7 +84,7 @@ export function lastSevenDates(today: string): string[] {
   return Array.from({ length: 7 }, (_, i) => addDays(today, i - 7))
 }
 
-export function weekModel(days: DayInput[]): WeekModel {
+export function weekModel(days: DayInput[], judge?: Judge): WeekModel {
   const logged = days.filter((d) => d.kcal != null)
   const average = logged.length ? logged.reduce((s, d) => s + (d.kcal as number), 0) / logged.length : null
   const withTarget = logged.filter((d) => d.target != null)
@@ -84,7 +98,10 @@ export function weekModel(days: DayInput[]): WeekModel {
     line = diff === 0 ? `On your target of ${t}.` : diff > 0 ? `${thousands(diff)} under your target of ${t}.` : `${thousands(-diff)} over your target of ${t}.`
   }
   const max = Math.max(1, ...days.map((d) => d.kcal ?? 0), ...days.map((d) => d.target ?? 0))
+  const tally = judge ? weekTally(days, judge.goal, judge.floor) : null
   return {
+    onTrackLine: tally ? weekOnTrackLine(tally) : null,
+    belowLine: tally ? weekBelowLine(tally) : null,
     days, average, logged: logged.length, atLeast: logged.some((d) => d.atLeast), line, target,
     loggedLine: logged.length > 0 && logged.length < 7 ? `Logged ${logged.length} of 7 days` : null, max,
   }
@@ -102,15 +119,20 @@ export interface DayRow {
   atLeast: boolean
   /** "−120" / "+80", or null without a target that day. */
   diff: string | null
+  /** Only with a judge: this finished day's verdict. Today is never judged here. */
+  verdict?: DayVerdict
 }
 
 /** The last 30 days that have entries, newest first, today included. */
-export function dayList(days: DayInput[]): DayRow[] {
+export function dayList(days: DayInput[], judge?: Judge & { today: string }): DayRow[] {
   return [...days]
     .filter((d) => d.kcal != null)
     .sort((a, b) => (a.date < b.date ? 1 : -1))
     .map((d) => ({
       date: d.date, label: dayLabel(d.date), kcal: d.kcal as number, atLeast: d.atLeast,
       diff: d.target == null ? null : signed((d.kcal as number) - d.target),
+      ...(judge
+        ? { verdict: dayVerdict({ goal: judge.goal, kcal: d.kcal, atLeast: d.atLeast, target: d.target, floor: judge.floor, phase: d.date < judge.today ? 'closed' : 'open' }) }
+        : {}),
     }))
 }

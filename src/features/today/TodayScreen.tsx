@@ -219,6 +219,12 @@ export function TodayScreen({ date, inTabs = true }: { date?: string; inTabs?: b
               </Pressable>
             ) : null}
           </View>
+          {v.track ? (
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 }} accessible accessibilityLabel={v.track.text}>
+              {v.track.mark ? <Egg state="done" size={10} label={null} /> : null}
+              {v.track.mark ? <Label tone="ink">{v.track.text}</Label> : <Body size="secondary" tone="ink3">{v.track.text}</Body>}
+            </View>
+          ) : null}
         </View>
 
         {/* Macros */}
