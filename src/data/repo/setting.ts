@@ -16,6 +16,8 @@ export interface SettingsMap {
   offEnabled: boolean
   /** The first-run setup has been shown (or skipped, or the phone already had data). */
   welcomed: boolean
+  /** Black (default), Paper or Like phone. */
+  look: 'black' | 'paper' | 'phone'
 }
 
 export function createSettingRepo(db: Db, opts: RepoOptions = {}) {

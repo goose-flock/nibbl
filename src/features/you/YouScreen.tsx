@@ -24,6 +24,8 @@ import { LabelButton, NavRow, Name22, ScreenTitle, Section, WrongLine } from '..
 import {
   DELETE_PHRASE, SENT_EMPTY, SENT_FOOTER, SENT_INTRO, SOURCE_LINES, confirmMatches, sentRows, targetValues, trainingOn,
 } from './model'
+import { LOOKS, lookOf, type Look } from './look'
+import { applyLook } from './applyLook'
 import { iconLabel } from '../appIcons/iconSets'
 import { starterSet } from '../../data/starterSet'
 
@@ -45,25 +47,28 @@ export default function YouScreen() {
   const [about, setAbout] = useState(false)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
+  const [look, setLook] = useState<Look>('black')
   const [icon, setIconId] = useState<string>(() => getIcon())
   const gen = useRef(0)
 
   const refresh = useCallback(() => {
     const g = ++gen.current
     void (async () => {
-      const [b, goal, stored, off, u, items] = await Promise.all([
+      const [b, goal, stored, off, u, items, lk] = await Promise.all([
         repos.targets.baseFor(dayOf(Date.now())),
         readGoal(repos),
         repos.settings.get('trainingAdjust'),
         repos.settings.get('offEnabled'),
         repos.settings.get('waterUnit'),
         listSent(repos),
+        repos.settings.get('look'),
       ])
       if (g !== gen.current) return
       setBase(b)
       setTraining(trainingOn(stored, goal))
       setLookups(off !== false)
       setUnit(u ?? 'ml')
+      setLook(lookOf(lk))
       setSent(items)
       setNow(Date.now())
     })()
@@ -91,6 +96,12 @@ export default function YouScreen() {
     await repos.settings.set('offEnabled', on)
     setLookupsOn(on)
   }
+  const pickLook = async (l: Look) => {
+    setLook(l)
+    applyLook(l)
+    await repos.settings.set('look', l)
+  }
+
   const setWaterUnit = async (u: WaterUnit) => {
     setUnit(u)
     await repos.settings.set('waterUnit', u)
@@ -189,12 +200,11 @@ export default function YouScreen() {
         <Segmented<WaterUnit> options={WATER_UNITS} value={unit} onChange={(u) => void setWaterUnit(u)} accessibilityLabel="Water unit" />
       </View>
 
-      {isIconSwitchingSupported ? (
-        <View style={{ marginTop: space[24], gap: space[8] }}>
-          <Label>Appearance</Label>
-          <NavRow label="App icon" value={iconLabel(icon)} onPress={() => router.push(toAppIcon())} hairline={false} />
-        </View>
-      ) : null}
+      <View style={{ marginTop: space[24], gap: space[8] }}>
+        <Label>Look</Label>
+        <Segmented<Look> options={LOOKS} value={look} onChange={(l) => void pickLook(l)} accessibilityLabel="Look" />
+        {isIconSwitchingSupported ? <NavRow label="App icon" value={iconLabel(icon)} onPress={() => router.push(toAppIcon())} hairline={false} /> : null}
+      </View>
 
       <View style={{ marginTop: space[24] }}>
         <NavRow label="Saved meals" onPress={() => router.push(toMeals())} />
