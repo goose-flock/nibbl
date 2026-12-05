@@ -107,9 +107,9 @@ export function queryScore(name: string, brand: string | null, query: string): n
 }
 
 /** A barcode hit as a draft that remembers it came from a scan and when Open Food Facts was asked ("scanned 12 Nov" on Portion). */
-function scannedDraft(p: Parameters<typeof offToDraft>[0], at: number): FoodDraft {
+function scannedDraft(p: Parameters<typeof offToDraft>[0], at: number, typed = false): FoodDraft {
   const d = offToDraft(p)
-  return { ...d, provenance: { ...d.provenance, via: 'barcode', fetchedAt: at } }
+  return { ...d, provenance: { ...d.provenance, via: typed ? 'typed' : 'barcode', fetchedAt: at } }
 }
 
 const dedupeKey = (r: SearchResult): string => normalizeName(`${r.draft.name} ${r.draft.brand ?? ''}`)
@@ -256,7 +256,7 @@ export type BarcodeOutcome =
  * cache (fresh, or stale when the network is down), then OFF. Every attempt is written to scan_event so a
  * miss can be offered as "add this as a food" later.
  */
-export async function lookupBarcode(deps: SearchDeps, input: string, o: { online?: boolean; signal?: AbortSignal } = {}): Promise<BarcodeOutcome> {
+export async function lookupBarcode(deps: SearchDeps, input: string, o: { online?: boolean; signal?: AbortSignal; /** The number was typed, not read by the camera. */ typed?: boolean } = {}): Promise<BarcodeOutcome> {
   const { repos, client } = deps
   const code = cleanBarcode(input)
   if (!code) return { status: 'invalid', barcode: input }
@@ -270,7 +270,7 @@ export async function lookupBarcode(deps: SearchDeps, input: string, o: { online
   const cached = await repos.offCache.getByBarcode(code)
   if (cached?.product && cached.fresh) {
     await repos.scans.record({ kind: 'barcode', barcode: code, status: 'cached', source: 'cache' })
-    return { status: 'cached', barcode: code, draft: scannedDraft(cached.product, cached.fetchedAt), food: null, source: 'cache' }
+    return { status: 'cached', barcode: code, draft: scannedDraft(cached.product, cached.fetchedAt, o.typed), food: null, source: 'cache' }
   }
   if (cached && !cached.product && cached.fresh) {
     await repos.scans.record({ kind: 'barcode', barcode: code, status: 'not_found', source: 'cache' })
@@ -283,7 +283,7 @@ export async function lookupBarcode(deps: SearchDeps, input: string, o: { online
       if (r.found) {
         await repos.offCache.put(r.product)
         await repos.scans.record({ kind: 'barcode', barcode: code, status: 'found', source: 'off' })
-        return { status: 'found', barcode: code, draft: scannedDraft(r.product, Date.now()), food: null, source: 'off' }
+        return { status: 'found', barcode: code, draft: scannedDraft(r.product, Date.now(), o.typed), food: null, source: 'off' }
       }
       if (r.reason === 'not_found') await repos.offCache.putMissing(code)
       await repos.scans.record({ kind: 'barcode', barcode: code, status: 'not_found', source: 'off', meta: { reason: r.reason } })
@@ -293,7 +293,7 @@ export async function lookupBarcode(deps: SearchDeps, input: string, o: { online
       // Stale cache beats nothing when the network is down.
       if (cached?.product) {
         await repos.scans.record({ kind: 'barcode', barcode: code, status: 'cached', source: 'cache', meta: { stale: true } })
-        return { status: 'cached', barcode: code, draft: scannedDraft(cached.product, cached.fetchedAt), food: null, source: 'cache' }
+        return { status: 'cached', barcode: code, draft: scannedDraft(cached.product, cached.fetchedAt, o.typed), food: null, source: 'cache' }
       }
       const offline = e instanceof OffError && (e.kind === 'network' || e.kind === 'timeout')
       await repos.scans.record({ kind: 'barcode', barcode: code, status: offline ? 'offline' : 'error', meta: { message } })
@@ -303,7 +303,7 @@ export async function lookupBarcode(deps: SearchDeps, input: string, o: { online
 
   if (cached?.product) {
     await repos.scans.record({ kind: 'barcode', barcode: code, status: 'cached', source: 'cache', meta: { stale: true } })
-    return { status: 'cached', barcode: code, draft: scannedDraft(cached.product, cached.fetchedAt), food: null, source: 'cache' }
+    return { status: 'cached', barcode: code, draft: scannedDraft(cached.product, cached.fetchedAt, o.typed), food: null, source: 'cache' }
   }
   await repos.scans.record({ kind: 'barcode', barcode: code, status: 'offline' })
   return { status: 'offline', barcode: code, message: 'No network and not in the local cache' }

@@ -66,7 +66,8 @@ export function normalizeOffProduct(raw: unknown): OffProduct | null {
   const code = typeof raw.code === 'string' ? raw.code.trim() : typeof raw.code === 'number' ? String(raw.code) : ''
   if (!/^\d{6,14}$/.test(code)) return null
 
-  const nameRaw = [raw.product_name, raw.product_name_en, raw.generic_name, raw.generic_name_en].find(
+  // The English name when the product has one (Nibbl speaks English), else the local one.
+  const nameRaw = [raw.product_name_en, raw.product_name, raw.generic_name_en, raw.generic_name].find(
     (v) => typeof v === 'string' && v.trim() !== '',
   ) as string | undefined
   if (!nameRaw) return null

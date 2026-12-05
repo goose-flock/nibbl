@@ -13,6 +13,22 @@ export function normalizeName(s: string): string {
     .trim()
 }
 
+/**
+ * "Oat Meal With Raisins" and "OAT MEAL" read as sentence case ("Oat meal with raisins"). Only names written in Title
+ * Case or all capitals change; a name that already mixes cases ("iPhone cake", "Chicken tikka") stays as written.
+ */
+export function sentenceCase(name: string): string {
+  const s = name.trim().replace(/\s+/g, ' ')
+  const words = s.split(' ').filter((w) => /[A-Za-z]/.test(w))
+  if (words.length === 0) return s
+  const letters = s.replace(/[^A-Za-z]/g, '')
+  const allCaps = letters.length > 3 && letters === letters.toUpperCase()
+  const titleCase = words.length >= 2 && words.every((w) => /^[^A-Za-z]*[A-Z]/.test(w) || /^(and|or|of|with|in|the|a|de|la|le|du|&)$/i.test(w)) && words.some((w) => /^[^A-Za-z]*[a-z]/.test(w) || /[a-z]/.test(w))
+  if (!allCaps && !titleCase) return s
+  const lower = s.toLowerCase()
+  return lower.charAt(0).toUpperCase() + lower.slice(1)
+}
+
 /** Naive singular for matching: "apples" -> "apple", "berries" -> "berry", "tomatoes" -> "tomato". */
 export function singular(word: string): string {
   if (word.length > 4 && word.endsWith('ies')) return `${word.slice(0, -3)}y`

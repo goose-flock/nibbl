@@ -100,3 +100,11 @@ describe('serving label', () => {
     expect(p?.servingLabel).toBe('65 g')
   })
 })
+
+describe('names from online results', () => {
+  const base = { code: '3017620422003', nutriments: { 'energy-kcal_100g': 100, proteins_100g: 1, carbohydrates_100g: 1, fat_100g: 1 } }
+  it('the English name wins over the local one; without one the local name stays', () => {
+    expect(normalizeOffProduct({ ...base, product_name: 'Płatki owsiane', product_name_en: 'Rolled oats' })?.name).toBe('Rolled oats')
+    expect(normalizeOffProduct({ ...base, product_name: 'Płatki owsiane' })?.name).toBe('Płatki owsiane')
+  })
+})

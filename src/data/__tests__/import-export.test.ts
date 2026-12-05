@@ -143,7 +143,7 @@ describe('importEntries', () => {
     expect(oats.portions[0]).toEqual({ label: '60 g', amount: 60 })
     const banana = (await repos.foods.candidates('banana'))[0]
     expect(banana).toMatchObject({ baseUnit: 'serving', basisAmount: 1 })
-    expect((await repos.entries.usual()).map((u) => u.name)).toContain('Oats, Rolled')
+    expect((await repos.entries.usual()).map((u) => u.name)).toContain('Oats, rolled')
   })
 
   it('imports MyFitnessPal rows as serving entries without bloating the foods', async () => {

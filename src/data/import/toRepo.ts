@@ -5,7 +5,7 @@ import type { Repos } from '../repo'
 import { FoodError } from '../repo/food'
 import type { FoodDraft } from '../../domain/types'
 import { scaleNutrients } from '../../domain/nutrients'
-import { normalizeName } from '../../domain/text'
+import { normalizeName, sentenceCase } from '../../domain/text'
 import { slotDefaultMs } from '../../domain/usual'
 import type { ImportedEntry, ImportResult, ImportSummary } from './types'
 
@@ -19,7 +19,7 @@ function draftFor(e: ImportedEntry, format: string): FoodDraft {
   return {
     source: 'import',
     sourceId: `${format}:${normalizeName(`${e.name} ${e.brand ?? ''}`)}:${e.unit}`,
-    name: e.name,
+    name: sentenceCase(e.name),
     brand: e.brand ?? null,
     baseUnit: e.unit,
     basisAmount: basis,
@@ -48,7 +48,7 @@ export async function importEntries(repos: Repos, parsed: ImportResult): Promise
           // A re-export of a row that was edited in the source app replaces the earlier entry instead of adding a second.
           if (e.replaceable && Math.round(prior.nutrients.kcal) !== Math.round(e.nutrients.kcal)) {
             await repos.entries.logRaw({
-              date: e.date, slot: e.slot, name: e.name, brand: e.brand ?? null, quantity: e.quantity, unit: e.unit, nutrients: e.nutrients,
+              date: e.date, slot: e.slot, name: sentenceCase(e.name), brand: e.brand ?? null, quantity: e.quantity, unit: e.unit, nutrients: e.nutrients,
               portionLabel: e.portionLabel ?? null, portionCount: e.portionCount ?? null, foodId: prior.foodId, source: 'import',
               externalId: e.externalId, loggedAt: prior.loggedAt, note: e.note ?? null,
             })
@@ -75,7 +75,7 @@ export async function importEntries(repos: Repos, parsed: ImportResult): Promise
           foodIds.set(d.sourceId as string, foodId)
         }
         await repos.entries.logRaw({
-          date: e.date, slot: e.slot, name: e.name, brand: e.brand ?? null, quantity: e.quantity, unit: e.unit, nutrients: e.nutrients,
+          date: e.date, slot: e.slot, name: sentenceCase(e.name), brand: e.brand ?? null, quantity: e.quantity, unit: e.unit, nutrients: e.nutrients,
           portionLabel: e.portionLabel ?? null, portionCount: e.portionCount ?? null, foodId, source: 'import', externalId: e.externalId,
           loggedAt: e.loggedAt ?? slotDefaultMs(e.date, e.slot) + seq++, note: e.note ?? null,
         })

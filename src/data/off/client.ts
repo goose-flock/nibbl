@@ -19,6 +19,10 @@
  */
 import { cleanBarcode, normalizeOffProduct, OFF_FIELDS } from './normalize'
 import type { OffProduct } from './types'
+import { sentenceCase } from '../../domain/text'
+
+/** Names as the app writes them: sentence case for Title Case and CAPITAL names. */
+const tidy = (p: OffProduct | null): OffProduct | null => (p ? { ...p, name: sentenceCase(p.name) } : null)
 
 export const OFF_USER_AGENT = 'Nibbl/2 (gooseapps.eu)'
 export const OFF_WORLD = 'https://world.openfoodfacts.org'
@@ -162,7 +166,7 @@ export function createOffClient(o: OffClientOptions = {}) {
     const onSent = once(() => o.onRequest?.({ kind: 'barcode', value: code }))
     const body = (await paced(() => getJson(url, signal, onSent))) as { status?: number; product?: unknown }
     if (!body || body.status !== 1 || !body.product) return { found: false, reason: 'not_found' }
-    const product = normalizeOffProduct({ code, ...(body.product as object) })
+    const product = tidy(normalizeOffProduct({ code, ...(body.product as object) }))
     return product ? { found: true, product } : { found: false, reason: 'incomplete' }
   }
 
@@ -173,7 +177,7 @@ export function createOffClient(o: OffClientOptions = {}) {
     const products: OffProduct[] = []
     const seen = new Set<string>()
     for (const raw of list) {
-      const p = normalizeOffProduct(raw)
+      const p = tidy(normalizeOffProduct(raw))
       if (p && !seen.has(p.barcode)) {
         seen.add(p.barcode)
         products.push(p)
