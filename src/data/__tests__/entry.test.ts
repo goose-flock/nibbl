@@ -183,3 +183,14 @@ describe('water', () => {
     await expect(repos.entries.addWater(250, 'yesterday')).rejects.toBeInstanceOf(EntryError)
   })
 })
+
+describe('an unnamed quick add is not a usual food', () => {
+  it('stays out of usual and recent; a named one stays in', async () => {
+    const { repos } = await setup()
+    const n = { kcal: 90, protein_g: 0, carbs_g: 0, fat_g: 0, fiber_g: null, sugar_g: null, sat_fat_g: null, sodium_mg: null }
+    await repos.entries.logRaw({ date: '2025-06-10', slot: 'lunch', name: 'Quick add', nutrients: n, source: 'manual' })
+    await repos.entries.logRaw({ date: '2025-06-10', slot: 'lunch', name: 'Pub lunch', nutrients: n, source: 'manual' })
+    expect((await repos.entries.usual({ limit: 10 })).map((u) => u.name)).toEqual(['Pub lunch'])
+    expect((await repos.entries.recent(10)).map((u) => u.name)).toEqual(['Pub lunch'])
+  })
+})

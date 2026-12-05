@@ -2,8 +2,8 @@
 // Additional permission: see ADDITIONAL-PERMISSION.md
 
 import { useEffect, useState } from 'react'
-import { View } from 'react-native'
-import { router, useLocalSearchParams } from 'expo-router'
+import { Alert, View } from 'react-native'
+import { router, useLocalSearchParams, usePreventRemove } from 'expo-router'
 import { Body, Label, Pill, Screen, Segmented, Sheet, Slab, useTheme } from '@goose/ui-native'
 import { space } from '@goose/tokens'
 import { useRepos } from '../../app/_db'
@@ -34,6 +34,18 @@ export function FoodScreen({ id }: { id?: string }) {
   const [warnings, setWarnings] = useState<string[]>([])
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [saving, setSaving] = useState(false)
+  /** Set once the screen is leaving on purpose (saved, deleted, discarded): the guard below lets it go. */
+  const [done, setDone] = useState(false)
+
+  // A half-typed food is not lost on Back: ask first. Not for a food that is only being looked at.
+  const startForm = food ? formFromFood(food) : emptyForm({ name: params.name, barcode: params.barcode })
+  const dirty = editing && JSON.stringify(form) !== JSON.stringify(startForm)
+  const letGo = usePreventRemove(dirty && !done, ({ repeat }) => {
+    Alert.alert('Discard this food?', 'What you typed is not saved.', [
+      { text: 'Keep editing', style: 'cancel' },
+      { text: 'Discard', style: 'destructive', onPress: () => { setDone(true); repeat() } },
+    ])
+  })
 
   useEffect(() => {
     if (!id) return
@@ -76,6 +88,8 @@ export function FoodScreen({ id }: { id?: string }) {
         })
       } else saved = await repos.foods.create(r.draft)
       setWarnings(r.warnings)
+      setDone(true)
+      letGo()
       const next = afterSave({ log: params.log, barcode: saved.barcode })
       if (!food && next.to === 'portion') {
         const pick = putPick({ draft: draftOfFood(saved), food: saved, last: null, origin: next.origin })
@@ -83,6 +97,7 @@ export function FoodScreen({ id }: { id?: string }) {
       } else if (food && !copy) {
         setFood(saved)
         setEditing(false)
+        setDone(false)
       } else if (food && copy) {
         router.replace({ pathname: '/food/[id]', params: { id: saved.id } })
       } else goBack()
@@ -96,6 +111,8 @@ export function FoodScreen({ id }: { id?: string }) {
   const remove = async () => {
     if (!food) return
     await repos.foods.remove(food.id)
+    setDone(true)
+    letGo()
     setConfirmDelete(false)
     goBack()
   }
@@ -119,7 +136,7 @@ export function FoodScreen({ id }: { id?: string }) {
         scroll
         footer={<Slab variant="ghost" label={copy ? 'YOUR COPY' : 'THIS FOOD'} figure={{ value: copy ? 'Edit a copy' : 'Edit' }} onPress={() => setEditing(true)} />}
       >
-        <TopBar onBack={goBack} right={canDelete(food) ? <LabelButton label="Delete" tone="ink2" onPress={() => setConfirmDelete(true)} /> : undefined} />
+        <TopBar onBack={goBack} right={canDelete(food) ? <LabelButton label="Delete" tone="warn" onPress={() => setConfirmDelete(true)} /> : undefined} />
         <View style={{ gap: space[8], paddingTop: space[16] }}>
           <Headline>{food.name}</Headline>
           {food.brand ? <Body tone="ink2">{food.brand}</Body> : null}
@@ -162,7 +179,7 @@ export function FoodScreen({ id }: { id?: string }) {
             <Body size="secondary" tone="ink2">Your diary keeps what you logged with it.</Body>
             <View style={{ flexDirection: 'row', gap: space[12] }}>
               <Pill label="Cancel" onPress={() => setConfirmDelete(false)} />
-              <Pill label="Delete food" inverted onPress={() => void remove()} />
+              <Pill label="Delete food" height={44} accessibilityLabel="Delete food" onPress={() => void remove()} style={{ backgroundColor: palette.warn, borderColor: palette.warn }} />
             </View>
           </View>
         </Sheet>
@@ -179,12 +196,21 @@ export function FoodScreen({ id }: { id?: string }) {
     <Screen scroll footer={<Slab label={slabLabel} figure={{ value: 'Save food' }} onPress={() => void save()} />}>
       <TopBar
         onBack={() => {
-          if (food && id) {
-            // Leaving the form without saving: the detail shows the food as it was.
-            setForm(formFromFood(food))
-            setError(null)
-            setEditing(false)
-          } else goBack()
+          const back = () => {
+            if (food && id) {
+              // Leaving the form without saving: the detail shows the food as it was.
+              setForm(formFromFood(food))
+              setError(null)
+              setEditing(false)
+            } else goBack()
+          }
+          // Editing in place has no navigation to guard, so ask here; a new food is guarded by beforeRemove.
+          if (food && id && dirty) {
+            Alert.alert('Discard your changes?', 'What you typed is not saved.', [
+              { text: 'Keep editing', style: 'cancel' },
+              { text: 'Discard', style: 'destructive', onPress: back },
+            ])
+          } else back()
         }}
         backLabel={food ? 'Back' : 'Cancel'}
       />
@@ -193,14 +219,14 @@ export function FoodScreen({ id }: { id?: string }) {
         {copy ? <Body size="secondary" tone="ink2">Starter and generic foods stay as they are. This makes your own copy.</Body> : null}
       </View>
       <View style={{ gap: space[16] }}>
-        <Field label="Name" value={form.name} onChangeText={(t) => set('name', t)} autoFocus={!food && !form.name} />
+        <Field label="Name" placeholder="e.g. Greek yoghurt" value={form.name} onChangeText={(t) => set('name', t)} autoFocus={!food && !form.name} />
         <Field label="Brand (optional)" value={form.brand} onChangeText={(t) => set('brand', t)} />
         <View style={{ gap: space[8] }}>
           <Label tone="ink3">The numbers describe</Label>
           <Segmented<Basis> options={BASIS_OPTIONS} value={form.basis} onChange={(b) => set('basis', b)} accessibilityLabel="The numbers describe" />
         </View>
         <View style={{ flexDirection: 'row', gap: space[16] }}>
-          <Field flex={1} label="Calories" value={form.kcal} onChangeText={(t) => set('kcal', t)} numeric unit="KCAL" />
+          <Field flex={1} label="Calories" placeholder={form.basis === 'serving' ? 'per serving' : `per 100 ${form.basis}`} value={form.kcal} onChangeText={(t) => set('kcal', t)} numeric unit="KCAL" />
           <Field flex={1} label="Protein" value={form.protein} onChangeText={(t) => set('protein', t)} numeric unit="G" />
         </View>
         <View style={{ flexDirection: 'row', gap: space[16] }}>

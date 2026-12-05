@@ -350,18 +350,18 @@ export function PortionScreen({ pick, entry, date: dateParam, slot: slotParam }:
         <SheetRow label={favorite ? 'Remove from favourites' : 'Favourite'} onPress={() => void toggleFavorite()} />
         {stored || loaded.pick ? <SheetRow label="Details" onPress={() => void details()} /> : null}
         {editing && editing.date !== today ? <SheetRow label="Copy to today" onPress={() => void copyToToday()} /> : null}
-        {editing ? <SheetRow label="Delete" onPress={() => void removeEntry()} /> : null}
+        {editing ? <SheetRow label="Delete" danger onPress={() => void removeEntry()} /> : null}
       </Sheet>
     </Screen>
     </KeyboardAware>
   )
 }
 
-function SheetRow({ label, onPress, selected }: { label: string; onPress: () => void; selected?: boolean }) {
+function SheetRow({ label, onPress, selected, danger }: { label: string; onPress: () => void; selected?: boolean; danger?: boolean }) {
   const { palette } = useTheme()
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: !!selected }} style={{ minHeight: 52, justifyContent: 'center', borderBottomWidth: 1, borderBottomColor: palette.hair2 }}>
-      <Body strong={!!selected}>{label}</Body>
+      <Body strong={!!selected} tone={danger ? 'warn' : undefined}>{label}</Body>
     </Pressable>
   )
 }

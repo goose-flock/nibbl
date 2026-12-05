@@ -18,9 +18,11 @@ import { slotForTime, usageKey, type UsualFood } from '../../domain/usual'
 import { amountText, defaultAmountOf, foodLike, portionLine, type Amount } from '../portion/amount'
 import { kcalOf } from '../add/model'
 import { logAmount, logUsual } from '../portion/log'
+import { loadJudge } from '../care/load'
+import { dayNote, verdictOfDay } from '../care/model'
 import { COMMON_BY_SLOT, starterId } from './common'
 import {
-  blocksOf, compactOf, countsByFood, groupByTime, heroOf, macrosOf, slabLabel, trainingOf, waterOf,
+  blocksOf, compactOf, countsByFood, groupBySlot, heroOf, macrosOf, slabLabel, trainingOf, waterOf,
   type Blocks, type Hero, type MealGroup, type Macros, type TrainingLine, type WaterLine,
 } from './model'
 
@@ -65,6 +67,8 @@ export interface TodayView {
   /** Logs per food today, by `usageKey`. */
   counts: Map<string, number>
   compact: { value: string; unit: string; progress: number | null }
+  /** The quiet line under the number: "On track" (finished days only) or the below-the-safe-minimum note; null mostly. */
+  track: { text: string; mark: boolean } | null
 }
 
 export const USUAL_ROWS = 3
@@ -93,12 +97,13 @@ export async function loadToday(repos: Repos, o: { date?: string; now?: number }
   const isToday = date === today
   const clockSlot = slotForTime(now)
 
-  const [target, eaten, waterMl, entries, unit] = await Promise.all([
+  const [target, eaten, waterMl, entries, unit, judge] = await Promise.all([
     repos.targets.effective(date),
     repos.entries.totals(date),
     repos.entries.waterTotal(date),
     repos.entries.listByDate(date),
     repos.settings.get('waterUnit'),
+    loadJudge(repos),
   ])
   const diaryEmpty = entries.length === 0
 
@@ -124,9 +129,16 @@ export async function loadToday(repos: Repos, o: { date?: string; now?: number }
     blocks: blocksOf({ entries: entries.length, hasTraining: training !== null, usualCount: usual.length, isToday }),
     usual, common, clockSlot,
     slab: slabLabel({ date, today, now, slot: clockSlot, entries }),
-    groups: groupByTime(entries),
+    groups: groupBySlot(entries),
     counts: countsByFood(entries),
     compact: compactOf(hero, target, eaten),
+    track: diaryEmpty
+      ? null
+      : dayNote(
+          verdictOfDay({ goal: judge.goal, kcal: eaten.kcal, atLeast: eaten.incompleteMacros > 0, target: target.total?.kcal ?? null, floor: judge.floor, date, today, now }),
+          isToday,
+          judge.floor,
+        ),
   }
 }
 

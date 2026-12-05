@@ -107,9 +107,9 @@ export function queryScore(name: string, brand: string | null, query: string): n
 }
 
 /** A barcode hit as a draft that remembers it came from a scan and when Open Food Facts was asked ("scanned 12 Nov" on Portion). */
-function scannedDraft(p: Parameters<typeof offToDraft>[0], at: number): FoodDraft {
+function scannedDraft(p: Parameters<typeof offToDraft>[0], at: number, typed = false): FoodDraft {
   const d = offToDraft(p)
-  return { ...d, provenance: { ...d.provenance, via: 'barcode', fetchedAt: at } }
+  return { ...d, provenance: { ...d.provenance, via: typed ? 'typed' : 'barcode', fetchedAt: at } }
 }
 
 const dedupeKey = (r: SearchResult): string => normalizeName(`${r.draft.name} ${r.draft.brand ?? ''}`)
@@ -206,8 +206,20 @@ export async function searchLocal(deps: SearchDeps, query: string, o: SearchOpti
   // Good enough locally: an exact name match, or a few strong ones. Everything else gets the online top-up.
   const goodEnough = scores.some((x) => x >= 100) || scores.filter((x) => x >= 70).length >= (o.strongEnough ?? 3)
   const needsOnline = !!client && mode !== 'never' && q.length >= 3 && (mode === 'always' || !goodEnough)
-  const ranked = (): SearchResult[] =>
-    [...merged.values()].sort((a, b) => b.score - a.score || a.draft.name.localeCompare(b.draft.name)).slice(0, limit)
+  const ranked = (): SearchResult[] => {
+    const byScore = (a: SearchResult, b: SearchResult) => b.score - a.score || a.draft.name.localeCompare(b.draft.name)
+    const all = [...merged.values()]
+    const mine = all.filter((r) => r.origin !== 'off-online').sort(byScore)
+    // Online products come after everything on the phone, and a near duplicate of a row already shown is left out.
+    const shown: SearchResult[] = []
+    const same = (a: SearchResult, b: SearchResult) =>
+      normalizeName(a.draft.name) === normalizeName(b.draft.name) && Math.abs(a.draft.nutrients.kcal - b.draft.nutrients.kcal) <= Math.max(5, 0.05 * b.draft.nutrients.kcal)
+    for (const r of all.filter((x) => x.origin === 'off-online').sort(byScore)) {
+      if (!mine.some((m) => same(m, r)) && !shown.some((m) => same(m, r))) shown.push(r)
+    }
+    const room = Math.min(shown.length, Math.max(5, Math.floor(limit / 3)))
+    return [...mine.slice(0, limit - room), ...shown].slice(0, limit)
+  }
   const local = ranked()
 
   const topUp = async (signal?: AbortSignal): Promise<SearchOutcome> => {
@@ -244,7 +256,7 @@ export type BarcodeOutcome =
  * cache (fresh, or stale when the network is down), then OFF. Every attempt is written to scan_event so a
  * miss can be offered as "add this as a food" later.
  */
-export async function lookupBarcode(deps: SearchDeps, input: string, o: { online?: boolean; signal?: AbortSignal } = {}): Promise<BarcodeOutcome> {
+export async function lookupBarcode(deps: SearchDeps, input: string, o: { online?: boolean; signal?: AbortSignal; /** The number was typed, not read by the camera. */ typed?: boolean } = {}): Promise<BarcodeOutcome> {
   const { repos, client } = deps
   const code = cleanBarcode(input)
   if (!code) return { status: 'invalid', barcode: input }
@@ -258,7 +270,7 @@ export async function lookupBarcode(deps: SearchDeps, input: string, o: { online
   const cached = await repos.offCache.getByBarcode(code)
   if (cached?.product && cached.fresh) {
     await repos.scans.record({ kind: 'barcode', barcode: code, status: 'cached', source: 'cache' })
-    return { status: 'cached', barcode: code, draft: scannedDraft(cached.product, cached.fetchedAt), food: null, source: 'cache' }
+    return { status: 'cached', barcode: code, draft: scannedDraft(cached.product, cached.fetchedAt, o.typed), food: null, source: 'cache' }
   }
   if (cached && !cached.product && cached.fresh) {
     await repos.scans.record({ kind: 'barcode', barcode: code, status: 'not_found', source: 'cache' })
@@ -271,7 +283,7 @@ export async function lookupBarcode(deps: SearchDeps, input: string, o: { online
       if (r.found) {
         await repos.offCache.put(r.product)
         await repos.scans.record({ kind: 'barcode', barcode: code, status: 'found', source: 'off' })
-        return { status: 'found', barcode: code, draft: scannedDraft(r.product, Date.now()), food: null, source: 'off' }
+        return { status: 'found', barcode: code, draft: scannedDraft(r.product, Date.now(), o.typed), food: null, source: 'off' }
       }
       if (r.reason === 'not_found') await repos.offCache.putMissing(code)
       await repos.scans.record({ kind: 'barcode', barcode: code, status: 'not_found', source: 'off', meta: { reason: r.reason } })
@@ -281,7 +293,7 @@ export async function lookupBarcode(deps: SearchDeps, input: string, o: { online
       // Stale cache beats nothing when the network is down.
       if (cached?.product) {
         await repos.scans.record({ kind: 'barcode', barcode: code, status: 'cached', source: 'cache', meta: { stale: true } })
-        return { status: 'cached', barcode: code, draft: scannedDraft(cached.product, cached.fetchedAt), food: null, source: 'cache' }
+        return { status: 'cached', barcode: code, draft: scannedDraft(cached.product, cached.fetchedAt, o.typed), food: null, source: 'cache' }
       }
       const offline = e instanceof OffError && (e.kind === 'network' || e.kind === 'timeout')
       await repos.scans.record({ kind: 'barcode', barcode: code, status: offline ? 'offline' : 'error', meta: { message } })
@@ -291,7 +303,7 @@ export async function lookupBarcode(deps: SearchDeps, input: string, o: { online
 
   if (cached?.product) {
     await repos.scans.record({ kind: 'barcode', barcode: code, status: 'cached', source: 'cache', meta: { stale: true } })
-    return { status: 'cached', barcode: code, draft: scannedDraft(cached.product, cached.fetchedAt), food: null, source: 'cache' }
+    return { status: 'cached', barcode: code, draft: scannedDraft(cached.product, cached.fetchedAt, o.typed), food: null, source: 'cache' }
   }
   await repos.scans.record({ kind: 'barcode', barcode: code, status: 'offline' })
   return { status: 'offline', barcode: code, message: 'No network and not in the local cache' }

@@ -70,6 +70,12 @@ export function TodayScreen({ date, inTabs = true }: { date?: string; inTabs?: b
     }, [load]),
   )
 
+  // The clock under the Add bar ("BREAKFAST · 09:00") and the afternoon verdicts move on without a tab change.
+  useEffect(() => {
+    const t = setInterval(() => void load(), 60_000)
+    return () => clearInterval(t)
+  }, [load])
+
   // A flock event was applied (a training adjustment, a cooked meal): read again.
   useEffect(() => onFlockApplied(() => void load()), [load])
 
@@ -191,7 +197,7 @@ export function TodayScreen({ date, inTabs = true }: { date?: string; inTabs?: b
       {/* Header: the mark and the date; on another day a "Today ›" pill. */}
       <View style={{ height: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: palette.ground }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-          <Mark size={20} color={palette.ink} />
+          <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden><Mark size={20} color={palette.ink} /></View>
           <Label tone="ink" accessibilityRole="header">{dayLabel(v.date)}</Label>
         </View>
         {v.isToday ? null : <Pill label="Today" height={44} onPress={() => router.navigate('/')} trailing={<ChevronRight size={10} color={palette.ink} />} />}
@@ -205,7 +211,8 @@ export function TodayScreen({ date, inTabs = true }: { date?: string; inTabs?: b
             size="clock"
             weight="regular"
             fit
-            steps={[148, 132, 116, 100]}
+            // Over the target the number is smaller than a day under it: it is a fact, not the headline.
+            steps={v.hero.state === 'over' ? [88, 80, 72, 64] : [148, 132, 116, 100]}
             value={thousands(v.hero.value)}
             unit="KCAL"
             style={{ marginTop: 6 }}
@@ -219,6 +226,12 @@ export function TodayScreen({ date, inTabs = true }: { date?: string; inTabs?: b
               </Pressable>
             ) : null}
           </View>
+          {v.track ? (
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 }} accessible accessibilityLabel={v.track.text}>
+              {v.track.mark ? <Egg state="done" size={10} label={null} /> : null}
+              {v.track.mark ? <Label tone="ink">{v.track.text}</Label> : <Body size="secondary" tone="ink2">{v.track.text}</Body>}
+            </View>
+          ) : null}
         </View>
 
         {/* Macros */}
@@ -283,33 +296,24 @@ export function TodayScreen({ date, inTabs = true }: { date?: string; inTabs?: b
               <Label tone="ink2">{thousands(v.eaten.kcal)} kcal</Label>
             </View>
             {v.groups.map((g) => (
-              <View key={g.at} style={{ flexDirection: 'row', paddingVertical: 4, marginBottom: 6 }}>
-                <Pressable onPress={() => setSheet({ meal: g })} accessibilityRole="button" accessibilityLabel={`Meal at ${g.time}. Copy, save or move.`} hitSlop={4} style={{ width: 56, minHeight: 44, justifyContent: 'flex-start', paddingTop: 12 }}>
-                  <Label tone="ink2">{g.time}</Label>
+              <View key={g.slot} style={{ marginBottom: 12 }}>
+                <Pressable onPress={() => setSheet({ meal: g })} accessibilityRole="button" accessibilityLabel={`${g.label}, ${thousands(g.kcal)} kcal. Copy, save or move.`} hitSlop={4} style={{ minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, borderBottomColor: palette.hair2 }}>
+                  <Label tone="ink">{g.label}</Label>
+                  <Label tone="ink2">{`${thousands(g.kcal)} kcal`}</Label>
                 </Pressable>
-                <View style={{ flex: 1 }}>
-                  {g.entries.map((e) => (
-                    <Pressable key={e.id} onPress={() => router.push(toPortion({ entry: e.id }))} accessibilityRole="button" accessibilityLabel={`${e.name}, ${amountText(e)}, ${e.nutrients.kcal} kcal. Change or delete.`} style={{ minHeight: 44, paddingVertical: 8 }}>
-                      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-                        <Text style={{ flex: 1, fontFamily: fontFamily.wordRegular, fontSize: 17, color: palette.ink, includeFontPadding: false }} numberOfLines={2}>
-                          {e.name} <Text style={{ color: palette.ink3 }}>{amountText(e)}</Text>
-                        </Text>
-                        <Figure size="list" weight="medium" value={thousands(e.nutrients.kcal)} />
-                      </View>
-                      {e.note ? <Body size="secondary" tone="ink3" numberOfLines={2}>{e.note}</Body> : null}
-                    </Pressable>
-                  ))}
-                </View>
+                {g.entries.map((e) => (
+                  <Pressable key={e.id} onPress={() => router.push(toPortion({ entry: e.id }))} accessibilityRole="button" accessibilityLabel={`${e.name}, ${amountText(e)}, ${Math.round(e.nutrients.kcal)} kcal. Change or delete.`} style={{ minHeight: 44, paddingVertical: 8 }}>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                      <Text style={{ flex: 1, fontFamily: fontFamily.wordRegular, fontSize: 17, color: palette.ink, includeFontPadding: false }} numberOfLines={2}>
+                        {e.name} <Text style={{ color: palette.ink3 }}>{amountText(e)}</Text>
+                      </Text>
+                      <Figure size="list" weight="medium" value={thousands(e.nutrients.kcal)} />
+                    </View>
+                    {e.note ? <Body size="secondary" tone="ink3" numberOfLines={2}>{e.note}</Body> : null}
+                  </Pressable>
+                ))}
               </View>
             ))}
-            {v.isToday ? (
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44, marginTop: 4 }}>
-                <Label tone="ink" style={{ width: 44 }}>{new Date(v.now).toTimeString().slice(0, 5)}</Label>
-                <Egg state="now" size={22} label={null} />
-                <Label tone="ink2">Now</Label>
-                <View style={{ flex: 1, borderTopWidth: 1, borderTopColor: palette.ink3, borderStyle: 'dotted' }} />
-              </View>
-            ) : null}
             <Body size="secondary" tone="ink3" style={{ marginTop: 16 }}>Tap a food to change the amount or delete it.</Body>
           </View>
         ) : null}
@@ -389,7 +393,7 @@ export function TodayScreen({ date, inTabs = true }: { date?: string; inTabs?: b
       <Sheet visible={typeof sheet === 'object' && sheet !== null} onClose={() => setSheet(null)}>
         {typeof sheet === 'object' && sheet ? (
           <>
-            <Label tone="ink2">{`${dayLabel(v.date)} · ${sheet.meal.time}`}</Label>
+            <Label tone="ink2">{`${dayLabel(v.date)} · ${sheet.meal.label}`}</Label>
             <SheetRow label={v.isToday ? 'Copy again' : 'Copy to today'} onPress={() => void groupAction(sheet.meal, 'copy')} />
             <SheetRow label="Save as a meal" onPress={() => void groupAction(sheet.meal, 'save')} />
             <Label tone="ink3" style={{ marginTop: 16 }}>Move to</Label>

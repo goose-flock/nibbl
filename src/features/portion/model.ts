@@ -79,7 +79,11 @@ export interface Figure104 {
 export function figureFor(food: AmountFood, mode: PortionMode, a: Amount | { quantity: number; portion: Portion | null; count: number }): Figure104 {
   if (food.baseUnit === 'serving') return { value: oneDecimal(a.quantity), unit: a.quantity === 1 ? 'SERVING' : 'SERVINGS' }
   if (mode === 'grams' || !a.portion) return { value: oneDecimal(a.quantity), unit: food.baseUnit === 'ml' ? 'ML' : 'G' }
-  return { value: oneDecimal(a.count), unit: `${portionWord(a.portion.label)} · ${oneDecimal(a.portion.amount)} ${food.baseUnit === 'ml' ? 'ML' : 'G'}`.toUpperCase() }
+  const u = food.baseUnit === 'ml' ? 'ML' : 'G'
+  const word = portionWord(a.portion.label)
+  // A portion that is only its weight ("100 g") reads "1 × 100 G", never "1 G · 100 G" (one gram).
+  if (/^(g|ml)$/i.test(word)) return { value: oneDecimal(a.count), unit: `× ${oneDecimal(a.portion.amount)} ${u}` }
+  return { value: oneDecimal(a.count), unit: `${word} · ${oneDecimal(a.portion.amount)} ${u}`.toUpperCase() }
 }
 
 export interface Readouts {

@@ -14,6 +14,10 @@ export interface SettingsMap {
   trainingAdjust: { enabled: boolean; eatBackPct: number; weightKg?: number }
   starterVersion: number
   offEnabled: boolean
+  /** The first-run setup has been shown (or skipped, or the phone already had data). */
+  welcomed: boolean
+  /** Black (default), Paper or Like phone. The key the Flock's apps share (earlier builds used `look`). */
+  'flock.look': 'black' | 'paper' | 'phone'
 }
 
 export function createSettingRepo(db: Db, opts: RepoOptions = {}) {

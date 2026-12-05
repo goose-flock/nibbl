@@ -48,7 +48,7 @@ export default function ScanScreen() {
   const typing = typed || camera === 'unavailable'
 
   const handle = useCallback(
-    async (raw: string) => {
+    async (raw: string, typedIn = false) => {
       if (busy.current) return
       if (!cleanBarcode(raw)) return // an unreadable code: keep looking
       busy.current = true
@@ -56,7 +56,7 @@ export default function ScanScreen() {
       setActive(false)
       setWorking(raw)
       try {
-        const step = await resolveScan(repos, getOffClient(), raw, lookupsOn)
+        const step = await resolveScan(repos, getOffClient(), raw, lookupsOn, typedIn)
         if (step.kind === 'portion') {
           const pick = putPick({ draft: step.draft, food: step.food, last: step.last ?? null, origin: 'barcode' })
           router.replace(toPortion({ pick, date, slot }))
@@ -118,7 +118,6 @@ export default function ScanScreen() {
             ) : null}
             {camera === 'denied' ? (
               <Block title="Camera is off for Nibbl." body="Allow the camera in the phone's settings to scan, or type the number.">
-                <Row label="Type the number" onPress={() => setTyped(true)} />
                 <Row label="Open settings" onPress={() => void Linking.openSettings()} />
               </Block>
             ) : camera === 'unavailable' ? (
@@ -127,7 +126,7 @@ export default function ScanScreen() {
               <Block title="Point at a barcode." body="Codes you scanned before work offline. A new code sends its number, only the number, to Open Food Facts.">{null}</Block>
             )}
             {working ? <Body size="secondary" color={WHITE2}>Looking up {groupCode(working)}…</Body> : null}
-            {typing ? <TypedNumber text={text} onChange={setText} onGo={() => void handle(typedCode(text))} /> : null}
+            {typing ? <TypedNumber text={text} onChange={setText} onGo={() => void handle(typedCode(text), true)} /> : null}
           </View>
         )}
       </View>

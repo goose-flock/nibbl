@@ -56,7 +56,7 @@ export function sourceWords(f: Food | FoodDraft): string {
       break
     case 'off': {
       const at = typeof prov.fetchedAt === 'number' ? prov.fetchedAt : stored
-      const verb = prov.via === 'barcode' ? 'scanned' : 'saved'
+      const verb = prov.via === 'barcode' ? 'scanned' : prov.via === 'typed' ? 'typed' : 'saved'
       words = at ? `Open Food Facts · ${verb} ${shortDate(at)}` : 'Open Food Facts'
       break
     }

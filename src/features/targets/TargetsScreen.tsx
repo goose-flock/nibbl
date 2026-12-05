@@ -9,16 +9,17 @@ import { space } from '@goose/tokens'
 import { useRepos } from '../../app/_db'
 import { readGoal } from '../../events/goal'
 import { dayOf } from '../../domain/date'
-import { isUsableProfile, type Profile } from '../../domain/estimate'
+import { isUsableProfile, type Profile, type Strictness } from '../../domain/estimate'
 import type { WaterUnit } from '../../domain/units'
 import { FigureInput } from '../common/FigureInput'
 import { KeyboardAware, KeyboardPad } from '../common/KeyboardAware'
-import { Field, LabelButton, NavRow, ScreenTitle, TopBar, goBack } from '../chrome'
+import { Field, LabelButton, NavRow, ScreenTitle, TopBar, WrapChoice, goBack } from '../chrome'
+import { floorAsk, type FloorAsk } from '../care/model'
 import type { TargetsParams } from '../routes'
 import {
-  ACTIVITY_OPTIONS, ESTIMATE_WEIGHT_NOTE, GOAL_OPTIONS, SEX_OPTIONS, choiceOf, draftFromBase, emptyEstimate, estimateFormOf, estimatePreview,
+  ACTIVITY_OPTIONS, ESTIMATE_WEIGHT_NOTE, PACE_OPTIONS, strictnessOf, GOAL_OPTIONS, SEX_OPTIONS, choiceOf, draftFromBase, emptyEstimate, estimateFormOf, estimatePreview,
   macroNote, profileOf, slabOf, toTarget, waterFromInput, waterText, waterToInput, waterUnitLabel, withCarbsFat, withEstimate, withGoal, withKcal,
-  withProtein, type EstimateForm, type GoalChoice, type TargetDraft,
+  withProtein, withUnits, type EstimateForm, type GoalChoice, type TargetDraft,
 } from './model'
 
 type SheetKind = 'macros' | 'water' | 'estimate' | null
@@ -29,11 +30,13 @@ export default function TargetsScreen() {
   const params = useLocalSearchParams() as TargetsParams
   const [today] = useState(() => dayOf(Date.now()))
   const [draft, setDraft] = useState<TargetDraft | null>(null)
-  const [profile, setProfile] = useState<Profile | null>(null)
+  const [profile, setProfile] = useState<(Profile & { strictness?: Strictness }) | null>(null)
   const [unit, setUnit] = useState<WaterUnit>('ml')
   const [sheet, setSheet] = useState<SheetKind>(params.estimate === '1' ? 'estimate' : null)
   const [est, setEst] = useState<EstimateForm>(emptyEstimate)
   const [saving, setSaving] = useState(false)
+  /** A target under the safe minimum is about to be saved: the "Are you sure?" sheet. Nothing is saved until the person answers. */
+  const [ask, setAsk] = useState<FloorAsk | null>(null)
   const [error, setError] = useState<string | null>(null)
   /** A calories or protein figure was typed and not saved yet: Back keeps it instead of dropping it. */
   const [typed, setTyped] = useState(false)
@@ -75,9 +78,15 @@ export default function TargetsScreen() {
     setTyped(true)
   }
 
-  const save = async () => {
+  const save = async (sure = false) => {
     const t = toTarget(draft, weight)
     if (!t || saving) return
+    // Below the safe minimum: warn and ask, then do exactly what the person chooses. Never blocks.
+    const floor = sure ? null : floorAsk(t.kcal, profile?.sex)
+    if (floor) {
+      setAsk(floor)
+      return
+    }
     setSaving(true)
     try {
       await repos.targets.setBase(t, today, draft.estimated ? 'estimate' : 'manual')
@@ -96,13 +105,22 @@ export default function TargetsScreen() {
     else goBack()
   }
 
+  const keepSafer = () => {
+    if (ask) set(withKcal(draft, ask.floor, weight))
+    setAsk(null)
+  }
+  const setAnyway = () => {
+    setAsk(null)
+    void save(true)
+  }
+
   const preview = estimatePreview(est, draft.goal)
   const applyEstimate = async () => {
     const p = profileOf(est)
     if (!p || !preview) return
-    setProfile(p)
-    // The typed weight is kept in `profile` for the weight trend of the next version.
-    await repos.settings.set('profile', { ...p, goal: draft.goal })
+    setProfile({ ...p, strictness: strictnessOf(est.pace) })
+    // The typed profile is kept on this phone so the estimate sheet opens filled in.
+    await repos.settings.set('profile', { ...p, goal: draft.goal, strictness: strictnessOf(est.pace) })
     set(withEstimate(draft, preview.target))
     setSheet(null)
   }
@@ -113,8 +131,8 @@ export default function TargetsScreen() {
       <BackSaves active={typed && toTarget(draft, weight) != null && !saving} onBack={() => void save()} />
       <TopBar onBack={back} />
       <View style={{ paddingTop: space[16], gap: space[8] }}>
-        <Label>Target</Label>
-        <ScreenTitle>Your day</ScreenTitle>
+        <Label>You</Label>
+        <ScreenTitle>Daily target</ScreenTitle>
       </View>
       <View style={{ marginTop: space[24] }}>
         <Segmented<GoalChoice> options={GOAL_OPTIONS} value={choiceOf(draft.goal)} onChange={(c) => set(withGoal(draft, c, weight))} accessibilityLabel="Goal" />
@@ -138,6 +156,18 @@ export default function TargetsScreen() {
       </View>
       {note ? <Body size="secondary" tone="ink3" style={{ marginTop: space[12] }}>{note}</Body> : null}
       {error ? <Body size="secondary" tone="warn" style={{ marginTop: space[12] }}>{error}</Body> : null}
+
+      <Sheet visible={ask !== null} onClose={() => setAsk(null)} scroll={false}>
+        {ask ? (
+          <View style={{ padding: space[24], gap: space[16] }}>
+            <Label>{ask.title}</Label>
+            <Body>{ask.body}</Body>
+            <Body size="secondary" tone="ink3">{ask.floorLine}</Body>
+            <LabelButton label={ask.keepSafer} onPress={keepSafer} />
+            <LabelButton label={ask.setAnyway} tone="ink2" onPress={setAnyway} />
+          </View>
+        ) : null}
+      </Sheet>
 
       <Sheet visible={sheet === 'macros'} onClose={() => setSheet(null)} scroll={false}>
         <View style={{ padding: space[24], gap: space[16] }}>
@@ -176,16 +206,19 @@ export default function TargetsScreen() {
         <View style={{ padding: space[24], gap: space[16] }}>
           <Label>Estimate for me</Label>
           <Segmented options={SEX_OPTIONS} value={est.sex} onChange={(sex) => setEst({ ...est, sex })} accessibilityLabel="Sex" />
-          <View style={{ flexDirection: 'row', gap: space[16] }}>
-            <Field flex={1} label="Age" value={est.age} onChangeText={(age) => setEst({ ...est, age })} numeric unit="YEARS" />
-            <Field flex={1} label="Height" value={est.heightCm} onChangeText={(heightCm) => setEst({ ...est, heightCm })} numeric unit="CM" />
-            <Field flex={1} label="Weight" value={est.weightKg} onChangeText={(weightKg) => setEst({ ...est, weightKg })} numeric unit="KG" />
-          </View>
+          <Segmented options={UNIT_OPTIONS} value={est.imperial ? 'imperial' : 'metric'} onChange={(u) => setEst(withUnits(est, u === 'imperial'))} accessibilityLabel="Units" />
+          <EstimateFields est={est} setEst={setEst} />
           <View style={{ gap: space[8] }}>
             <Label tone="ink3">Activity</Label>
-            <Segmented options={ACTIVITY_OPTIONS} value={est.activity} onChange={(activity) => setEst({ ...est, activity })} accessibilityLabel="Activity" />
+            <WrapChoice options={ACTIVITY_OPTIONS} value={est.activity} onChange={(activity) => setEst({ ...est, activity })} accessibilityLabel="Activity" />
           </View>
-          <Body tone={preview ? 'ink' : 'ink3'} accessibilityLiveRegion="polite">{preview ? preview.text : 'Fill in the five fields.'}</Body>
+          {draft.goal !== 'maintain' ? (
+            <View style={{ gap: space[8] }}>
+              <Label tone="ink3">How fast</Label>
+              <WrapChoice options={PACE_OPTIONS} value={est.pace} onChange={(pace) => setEst({ ...est, pace })} accessibilityLabel="Pace" />
+            </View>
+          ) : null}
+          <Body tone={preview ? 'ink' : 'ink3'} accessibilityLiveRegion="polite">{preview ? preview.text : 'Fill in the fields above.'}</Body>
           <Body size="secondary" tone="ink3">{ESTIMATE_WEIGHT_NOTE}</Body>
         </View>
         <Slab
@@ -198,6 +231,26 @@ export default function TargetsScreen() {
       </Sheet>
     </Screen>
     </KeyboardAware>
+  )
+}
+
+const UNIT_OPTIONS = [{ value: 'metric', label: 'kg · cm' }, { value: 'imperial', label: 'lb · ft' }] as const
+
+/** Age, height and weight in the chosen units (shared with the first-run setup). */
+export function EstimateFields({ est, setEst }: { est: EstimateForm; setEst: (f: EstimateForm) => void }) {
+  return (
+    <View style={{ flexDirection: 'row', gap: space[16] }}>
+      <Field flex={1} label="Age" value={est.age} onChangeText={(age) => setEst({ ...est, age })} numeric unit="YRS" accessibilityLabel="Age, in years" />
+      {est.imperial ? (
+        <>
+          <Field flex={1} label="Height" value={est.height} onChangeText={(height) => setEst({ ...est, height })} numeric unit="FT" accessibilityLabel="Height, in feet" />
+          <Field flex={1} label="Inches" value={est.heightIn} onChangeText={(heightIn) => setEst({ ...est, heightIn })} numeric unit="IN" accessibilityLabel="Height, extra inches" />
+        </>
+      ) : (
+        <Field flex={1} label="Height" value={est.height} onChangeText={(height) => setEst({ ...est, height })} numeric unit="CM" />
+      )}
+      <Field flex={1} label="Weight" value={est.weight} onChangeText={(weight) => setEst({ ...est, weight })} numeric unit={est.imperial ? 'LB' : 'KG'} accessibilityLabel={est.imperial ? 'Weight, in pounds' : 'Weight, in kilograms'} />
+    </View>
   )
 }
 

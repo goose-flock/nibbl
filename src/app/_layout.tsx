@@ -76,6 +76,7 @@ export default function Layout() {
           <FlockInbox />
           <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: ground } }}>
             <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="welcome" options={{ gestureEnabled: false, animation: 'none' }} />
             <Stack.Screen name="day/[date]" />
             <Stack.Screen name="add" />
             <Stack.Screen name="portion" />

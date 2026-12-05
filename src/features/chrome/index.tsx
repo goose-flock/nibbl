@@ -158,6 +158,9 @@ export function WrongLine({ children }: { children: string }) {
   )
 }
 
+/** What a field's unit is called aloud, so a screen reader says "Protein, in grams", not just "Protein". */
+const UNIT_WORDS: Record<string, string> = { KCAL: 'calories', G: 'grams', MG: 'milligrams', ML: 'millilitres', FT: 'feet', IN: 'inches', LB: 'pounds', KG: 'kilograms', CM: 'centimetres' }
+
 /** A text field in the kit's style: small label above, 17 text on a hairline. Numbers use the decimal keyboard. */
 export function Field({ label, value, onChangeText, unit, numeric, placeholder, flex, autoFocus, accessibilityLabel, maxLength, autoCapitalize = 'sentences' }: {
   label: string
@@ -187,11 +190,39 @@ export function Field({ label, value, onChangeText, unit, numeric, placeholder, 
           maxLength={maxLength}
           autoCapitalize={numeric ? 'none' : autoCapitalize}
           autoCorrect={false}
-          accessibilityLabel={accessibilityLabel ?? label}
+          accessibilityLabel={accessibilityLabel ?? (unit && UNIT_WORDS[unit] ? `${label}, in ${UNIT_WORDS[unit]}` : label)}
           style={{ flex: 1, minHeight: 48, color: palette.ink, fontFamily: fontFamily.wordRegular, fontSize: 17 }}
         />
         {unit ? <Label tone="ink3">{unit}</Label> : null}
       </View>
+    </View>
+  )
+}
+
+/** A choice of a few short options that wraps onto a second line instead of running off the edge (the kit's Segmented never wraps). */
+export function WrapChoice<T extends string>({ options, value, onChange, accessibilityLabel }: {
+  options: readonly { value: T; label: string }[]
+  value: T
+  onChange: (v: T) => void
+  accessibilityLabel: string
+}) {
+  const { palette } = useTheme()
+  return (
+    <View accessibilityRole="radiogroup" accessibilityLabel={accessibilityLabel} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space[8] }}>
+      {options.map((o) => {
+        const on = o.value === value
+        return (
+          <Pressable
+            key={o.value}
+            accessibilityRole="radio"
+            accessibilityState={{ selected: on }}
+            onPress={() => onChange(o.value)}
+            style={{ minHeight: 44, paddingHorizontal: 18, justifyContent: 'center', borderRadius: 22, borderWidth: 1, borderColor: on ? palette.invBg : palette.hair, backgroundColor: on ? palette.invBg : 'transparent' }}
+          >
+            <Text style={{ fontFamily: fontFamily.wordMedium, fontSize: 15, color: on ? palette.invFg : palette.ink2, includeFontPadding: false }}>{o.label}</Text>
+          </Pressable>
+        )
+      })}
     </View>
   )
 }

@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from 'vitest'
 import { addDays, dateRange, dateToString, dayOf, isDateString, startOfDay } from '../date'
-import { bigramSimilarity, normalizeName, singular, textMatchScore, tokens } from '../text'
+import { bigramSimilarity, normalizeName, sentenceCase, singular, textMatchScore, tokens } from '../text'
 import { mlToUnit, toBase, unitToMl } from '../units'
 
 describe('text', () => {
@@ -84,5 +84,29 @@ describe('units', () => {
     expect(toBase(1, 'l')).toEqual({ amount: 1000, unit: 'ml' })
     expect(toBase(2, 'slice')).toBeUndefined()
     expect(toBase(-1, 'g')).toBeUndefined()
+  })
+})
+
+describe('search ranking words', () => {
+  it('"oat meal" finds oats and oatmeal, not meatballs', () => {
+    expect(textMatchScore('Oats, rolled', 'oat meal')).toBeGreaterThan(70)
+    expect(textMatchScore('Oat meal with raisins', 'oat meal')).toBeGreaterThan(70)
+    expect(textMatchScore('Meatballs', 'meal')).toBeLessThan(0)
+    expect(textMatchScore('Oat milk', 'oat meal')).toBeLessThan(0)
+  })
+  it('whole words beat word starts', () => {
+    expect(textMatchScore('Brown rice flour', 'rice flour')).toBeGreaterThan(textMatchScore('Brown ricefield flour', 'rice flour'))
+  })
+})
+
+describe('sentenceCase', () => {
+  it('Title Case and CAPITAL names become sentence case; mixed names stay', () => {
+    expect(sentenceCase('Oat Meal With Raisins')).toBe('Oat meal with raisins')
+    expect(sentenceCase('GREEK YOGURT')).toBe('Greek yogurt')
+    expect(sentenceCase('Oats')).toBe('Oats')
+    expect(sentenceCase('Chicken tikka')).toBe('Chicken tikka')
+    expect(sentenceCase('iPhone cake')).toBe('iPhone cake')
+    expect(sentenceCase('BBQ Chicken Wings')).toBe('BBQ chicken wings')
+    expect(sentenceCase('UHT Whole Milk')).toBe('UHT whole milk')
   })
 })

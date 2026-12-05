@@ -24,6 +24,8 @@ import { LabelButton, NavRow, Name22, ScreenTitle, Section, WrongLine } from '..
 import {
   DELETE_PHRASE, SENT_EMPTY, SENT_FOOTER, SENT_INTRO, SOURCE_LINES, confirmMatches, sentRows, targetValues, trainingOn,
 } from './model'
+import { LOOK_KEY, LOOKS, readLook, type Look } from './look'
+import { applyLook } from './applyLook'
 import { iconLabel } from '../appIcons/iconSets'
 import { starterSet } from '../../data/starterSet'
 
@@ -42,27 +44,31 @@ export default function YouScreen() {
   const [now, setNow] = useState(() => Date.now())
   const [confirming, setConfirming] = useState(false)
   const [typed, setTyped] = useState('')
+  const [about, setAbout] = useState(false)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
+  const [look, setLook] = useState<Look>('black')
   const [icon, setIconId] = useState<string>(() => getIcon())
   const gen = useRef(0)
 
   const refresh = useCallback(() => {
     const g = ++gen.current
     void (async () => {
-      const [b, goal, stored, off, u, items] = await Promise.all([
+      const [b, goal, stored, off, u, items, lk] = await Promise.all([
         repos.targets.baseFor(dayOf(Date.now())),
         readGoal(repos),
         repos.settings.get('trainingAdjust'),
         repos.settings.get('offEnabled'),
         repos.settings.get('waterUnit'),
         listSent(repos),
+        readLook(repos.settings),
       ])
       if (g !== gen.current) return
       setBase(b)
       setTraining(trainingOn(stored, goal))
       setLookups(off !== false)
       setUnit(u ?? 'ml')
+      setLook(lk)
       setSent(items)
       setNow(Date.now())
     })()
@@ -90,6 +96,12 @@ export default function YouScreen() {
     await repos.settings.set('offEnabled', on)
     setLookupsOn(on)
   }
+  const pickLook = async (l: Look) => {
+    setLook(l)
+    applyLook(l)
+    await repos.settings.set(LOOK_KEY, l)
+  }
+
   const setWaterUnit = async (u: WaterUnit) => {
     setUnit(u)
     await repos.settings.set('waterUnit', u)
@@ -105,6 +117,8 @@ export default function YouScreen() {
     setMessage(null)
     try {
       await wipeAll(db)
+      applyLook('black') // the wipe took the Look setting with it
+      setLook('black')
       await seedStarterFoods(repos.foods, repos.settings, starterSet)
       initOffClient(repos, true)
       setConfirming(false)
@@ -136,6 +150,7 @@ export default function YouScreen() {
       </View>
 
       <View style={{ marginTop: space[24] }}>
+        <NavRow label="Bring your data" sub="From MyFitnessPal, Cronometer or a Nibbl backup" onPress={() => router.push(toImport())} hairline={false} />
         <NavRow label="Target" value={values.target} onPress={() => router.push(toTargets())} />
         <NavRow label="Protein" value={values.protein} onPress={() => router.push(toTargets())} />
         <NavRow
@@ -187,16 +202,14 @@ export default function YouScreen() {
         <Segmented<WaterUnit> options={WATER_UNITS} value={unit} onChange={(u) => void setWaterUnit(u)} accessibilityLabel="Water unit" />
       </View>
 
-      {isIconSwitchingSupported ? (
-        <View style={{ marginTop: space[24], gap: space[8] }}>
-          <Label>Appearance</Label>
-          <NavRow label="App icon" value={iconLabel(icon)} onPress={() => router.push(toAppIcon())} hairline={false} />
-        </View>
-      ) : null}
+      <View style={{ marginTop: space[24], gap: space[8] }}>
+        <Label>Look</Label>
+        <Segmented<Look> options={LOOKS} value={look} onChange={(l) => void pickLook(l)} accessibilityLabel="Look" />
+        {isIconSwitchingSupported ? <NavRow label="App icon" value={iconLabel(icon)} onPress={() => router.push(toAppIcon())} hairline={false} /> : null}
+      </View>
 
       <View style={{ marginTop: space[24] }}>
         <NavRow label="Saved meals" onPress={() => router.push(toMeals())} />
-        <NavRow label="Import" onPress={() => router.push(toImport())} />
         <NavRow label="Export" onPress={() => router.push(toExport())} />
         <NavRow label="Restore a backup" onPress={() => router.push(toImport())} />
         <NavRow label="Delete everything" onPress={() => setConfirming((c) => !c)} />
@@ -222,21 +235,34 @@ export default function YouScreen() {
         </View>
       ) : null}
 
-      <Section label="Sources">
-        {SOURCE_LINES.map((l) => (
-          <Body key={l} size="secondary" tone="ink2">{l}</Body>
-        ))}
-      </Section>
-
-      {/* The same About block as every flock app, last. In development builds a long press on it opens Dev. */}
-      <Pressable
-        onLongPress={__DEV__ ? () => router.push(toDev()) : undefined}
-        delayLongPress={1200}
-        accessible={false}
-        style={{ marginTop: space[32], borderTopWidth: 1, borderTopColor: palette.hair, paddingTop: space[16] }}
-      >
-        <FlockAbout app="nibbl" version={version} />
-      </Pressable>
+      {/* Sources, licences and the flock's About block: one row, open on demand. */}
+      <View style={{ marginTop: space[24] }}>
+        <NavRow
+          label="About Nibbl"
+          sub={`Version ${version}, food sources and licences`}
+          right={<Label tone="ink2">{about ? 'Hide' : 'Show'}</Label>}
+          onPress={() => setAbout((a) => !a)}
+          accessibilityLabel={`About Nibbl, version ${version}, food sources and licences. ${about ? 'Hide' : 'Show'}`}
+        />
+      </View>
+      {about ? (
+        <>
+          <Section label="Sources">
+            {SOURCE_LINES.map((l) => (
+              <Body key={l} size="secondary" tone="ink2">{l}</Body>
+            ))}
+          </Section>
+          {/* The same About block as every flock app. In development builds a long press on it opens Dev. */}
+          <Pressable
+            onLongPress={__DEV__ ? () => router.push(toDev()) : undefined}
+            delayLongPress={1200}
+            accessible={false}
+            style={{ marginTop: space[32], borderTopWidth: 1, borderTopColor: palette.hair, paddingTop: space[16] }}
+          >
+            <FlockAbout app="nibbl" version={version} hasAccount={false} />
+          </Pressable>
+        </>
+      ) : null}
     </Screen>
     </KeyboardAware>
   )

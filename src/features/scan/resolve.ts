@@ -14,8 +14,8 @@ export type ResolvedScan = ScanStep & { last?: SearchResult['last'] }
  * Own foods first, then the OFF cache, then Open Food Facts only when lookups are on. A food already logged gets its
  * last amount as the prefill (one tap again).
  */
-export async function resolveScan(repos: Repos, client: OffClient | null, code: string, lookupsOn: boolean): Promise<ResolvedScan> {
-  const outcome = await lookupBarcode({ repos, client }, code, { online: lookupsOn })
+export async function resolveScan(repos: Repos, client: OffClient | null, code: string, lookupsOn: boolean, typed = false): Promise<ResolvedScan> {
+  const outcome = await lookupBarcode({ repos, client }, code, { online: lookupsOn, typed })
   const step = scanNext(outcome, { lookupsOn })
   if (step.kind !== 'portion') return step
   let last: SearchResult['last'] = null

@@ -65,7 +65,7 @@ describe('the 7 days, not counting today', () => {
 describe('words and numbers', () => {
   it('formats dates, letters, thousands and signed differences', () => {
     expect(dayLabel('2025-11-20')).toBe('Thu 20 Nov')
-    expect(dayLetter('2025-06-09')).toBe('M')
+    expect(dayLetter('2025-06-09')).toBe('Mon')
     expect(thousands(2350)).toBe('2,350')
     expect(thousands(999.6)).toBe('1,000')
     expect(signed(-120)).toBe('−120')
@@ -113,5 +113,35 @@ describe('loadDays: the data behind the screen', () => {
     expect(m.average).toBe(562.5)
     expect(m.line).toBe('1,877 under your target of 2,440.')
     expect(dayList(days).map((r) => r.date)).toEqual(['2025-06-10', '2025-06-09', '2025-06-06'])
+  })
+})
+
+describe('on track, and never below the safe minimum', () => {
+  const judge = { goal: 'fat_loss' as const, floor: 1200 }
+  it('the week says "N of M days on track" and counts below-floor days as not on track', () => {
+    const m = weekModel(week([1900, 1800, 2400, 900, null, 1999, 1100], 2000), judge)
+    expect(m.onTrackLine).toBe('3 of 6 days on track')
+    expect(m.belowLine).toBe('2 days below your safe minimum')
+  })
+  it('without a judge the week has no verdicts; with none on track no "0 of 6"', () => {
+    expect(weekModel(week([1900, 1800, 1700, 1900, 1900, 1900, 1900])).onTrackLine).toBeNull()
+    expect(weekModel(week([900, 900, 900, 900, 900, 900, 900]), judge).onTrackLine).toBeNull()
+  })
+  it('an average that is only a lower bound (unknown macros) is not called below the minimum', () => {
+    const days = week([900, 900, 900, 900, 900, 900, 900], 2000, { atLeast: [0] })
+    expect(weekModel(days, judge).line).not.toMatch(/safe minimum/)
+    expect(weekModel(week([900, 900, 900, 900, 900, 900, 900], 2000), judge).line).toMatch(/safe minimum/)
+  })
+  it('the day list marks finished days; today is never judged; no verdict key without a judge', () => {
+    const days = [
+      { date: '2025-06-08', kcal: 1900, atLeast: false, target: 2000 },
+      { date: '2025-06-09', kcal: 800, atLeast: false, target: 2000 },
+      { date: '2025-06-10', kcal: 1900, atLeast: false, target: 2000 },
+    ]
+    // newest first: today ("on track so far"), yesterday below the floor, the day before on track
+    const list = dayList(days, { ...judge, today: '2025-06-10' })
+    expect(list.map((r) => r.verdict)).toEqual(['on_track', 'below_floor', 'on_track'])
+    expect(list.map((r) => r.soFar)).toEqual([true, false, false])
+    expect('verdict' in dayList(days)[0]).toBe(false)
   })
 })
