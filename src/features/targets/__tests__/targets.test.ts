@@ -7,7 +7,7 @@ import { estimateTarget, type Profile } from '../../../domain/estimate'
 import { defaultTrainingAdjust, handleFlockEvent, readGoal } from '../../../events'
 import {
   draftFromBase, emptyEstimate, estimateFormOf, estimatePreview, goalOf, choiceOf, macroKcal, macroNote, profileOf, slabOf, splitFor, toTarget,
-  waterFromInput, waterText, waterToInput, withCarbsFat, withEstimate, withGoal, withKcal, withProtein,
+  waterFromInput, waterText, waterToInput, withCarbsFat, withEstimate, withGoal, withKcal, withProtein, withUnits,
 } from '../model'
 
 const profile: Profile = { sex: 'male', age: 35, heightCm: 180, weightKg: 80, activityLevel: 'moderate' }
@@ -88,7 +88,7 @@ describe('the macros-vs-calories note', () => {
 
 describe('the estimate sheet', () => {
   it('five fields give the balanced estimate of estimateTarget for the goal, with a live preview', () => {
-    const f = { sex: 'male' as const, age: '35', heightCm: '180', weightKg: '80', activity: 'moderate' as const }
+    const f = { sex: 'male' as const, age: '35', height: '180', heightIn: '', weight: '80', imperial: false, activity: 'moderate' as const }
     const r = estimatePreview(f, 'maintain')
     const expected = estimateTarget(profile, 'maintain', 'balanced')
     expect(r?.target).toEqual(expected)
@@ -99,11 +99,23 @@ describe('the estimate sheet', () => {
 
   it('waits while a field is empty or silly, and reads decimals with a comma', () => {
     expect(estimatePreview(emptyEstimate(), 'maintain')).toBeNull()
-    expect(profileOf({ sex: 'female', age: '30', heightCm: '165', weightKg: '', activity: 'light' })).toBeNull()
-    expect(profileOf({ sex: 'female', age: '3', heightCm: '165', weightKg: '60', activity: 'light' })).toBeNull()
-    expect(profileOf({ sex: 'female', age: '30', heightCm: '165', weightKg: '60,5', activity: 'light' })?.weightKg).toBe(60.5)
-    expect(estimateFormOf(profile)).toEqual({ sex: 'male', age: '35', heightCm: '180', weightKg: '80', activity: 'moderate' })
+    expect(profileOf({ sex: 'female', age: '30', height: '165', heightIn: '', weight: '', imperial: false, activity: 'light' })).toBeNull()
+    expect(profileOf({ sex: 'female', age: '3', height: '165', heightIn: '', weight: '60', imperial: false, activity: 'light' })).toBeNull()
+    expect(profileOf({ sex: 'female', age: '30', height: '165', heightIn: '', weight: '60,5', imperial: false, activity: 'light' })?.weightKg).toBe(60.5)
+    expect(estimateFormOf(profile)).toEqual({ sex: 'male', age: '35', height: '180', heightIn: '', weight: '80', imperial: false, activity: 'moderate' })
     expect(estimateFormOf(null)).toEqual(emptyEstimate())
+  })
+
+  it('lb and ft+in convert to the same profile and back', () => {
+    const f = { sex: 'male' as const, age: '35', height: '180', heightIn: '', weight: '80', imperial: false, activity: 'moderate' as const }
+    const imp = withUnits(f, true)
+    expect(imp).toMatchObject({ imperial: true, height: '5', heightIn: '11', weight: '176' })
+    const p = profileOf(imp)!
+    expect(p.heightCm).toBeCloseTo(180.3, 0)
+    expect(p.weightKg).toBeCloseTo(79.8, 0)
+    expect(withUnits(imp, false)).toMatchObject({ imperial: false, height: '180', weight: '79.8' })
+    expect(profileOf({ ...emptyEstimate(), imperial: true, age: '30', height: '5', heightIn: '', weight: '150' })?.heightCm).toBeCloseTo(152.4, 1)
+    expect(withUnits(emptyEstimate(), true)).toMatchObject({ height: '', weight: '' })
   })
 
   it('using the estimate fills the figures, and the slab says "Use 2,xxx kcal from today"; a hand edit goes back to "Save target from today"', () => {

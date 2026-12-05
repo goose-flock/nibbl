@@ -125,10 +125,18 @@ export function slabOf(d: Pick<TargetDraft, 'kcal' | 'estimated'>): { label: str
 export interface EstimateForm {
   sex: Sex
   age: string
-  heightCm: string
-  weightKg: string
+  /** Centimetres, or feet when `imperial`. */
+  height: string
+  /** Inches, only when `imperial`. */
+  heightIn: string
+  /** Kilograms, or pounds when `imperial`. */
+  weight: string
+  imperial: boolean
   activity: ActivityLevel
 }
+
+export const KG_PER_LB = 0.45359237
+export const CM_PER_IN = 2.54
 
 export const ACTIVITY_OPTIONS: readonly { value: ActivityLevel; label: string }[] = [
   { value: 'sedentary', label: 'Seated' },
@@ -143,18 +151,43 @@ export const SEX_OPTIONS: readonly { value: Sex; label: string }[] = [
 
 export const ESTIMATE_WEIGHT_NOTE = 'Nibbl keeps this weight on this phone.'
 
-export const emptyEstimate = (): EstimateForm => ({ sex: 'female', age: '', heightCm: '', weightKg: '', activity: 'light' })
+export const emptyEstimate = (): EstimateForm => ({ sex: 'female', age: '', height: '', heightIn: '', weight: '', imperial: false, activity: 'light' })
 
 export function estimateFormOf(p: Profile | null | undefined): EstimateForm {
   if (!p || !isUsableProfile(p)) return emptyEstimate()
-  return { sex: p.sex, age: String(p.age), heightCm: String(p.heightCm), weightKg: String(p.weightKg), activity: p.activityLevel }
+  return { sex: p.sex, age: String(p.age), height: String(p.heightCm), heightIn: '', weight: String(p.weightKg), imperial: false, activity: p.activityLevel }
+}
+
+/** Switch between kg/cm and lb/ft+in; what is typed converts so nothing has to be typed again. */
+export function withUnits(f: EstimateForm, imperial: boolean): EstimateForm {
+  if (f.imperial === imperial) return f
+  const w = num(f.weight)
+  const weight = f.weight.trim() === '' || !Number.isFinite(w) ? '' : String(imperial ? Math.round(w / KG_PER_LB) : Math.round(w * KG_PER_LB * 10) / 10)
+  let height = ''
+  let heightIn = ''
+  if (imperial) {
+    const cm = num(f.height)
+    if (f.height.trim() !== '' && Number.isFinite(cm)) {
+      const totalIn = Math.round(cm / CM_PER_IN)
+      height = String(Math.floor(totalIn / 12))
+      heightIn = String(totalIn % 12)
+    }
+  } else {
+    const ft = num(f.height)
+    const inch = f.heightIn.trim() === '' ? 0 : num(f.heightIn)
+    if (f.height.trim() !== '' && Number.isFinite(ft) && Number.isFinite(inch)) height = String(Math.round((ft * 12 + inch) * CM_PER_IN))
+  }
+  return { ...f, imperial, weight, height, heightIn }
 }
 
 const num = (s: string): number => Number(s.trim().replace(',', '.'))
 
 /** The profile the five fields make, or null while a field is empty or silly (so the preview waits). */
 export function profileOf(f: EstimateForm): Profile | null {
-  const p: Profile = { sex: f.sex, age: Math.round(num(f.age)), heightCm: num(f.heightCm), weightKg: num(f.weightKg), activityLevel: f.activity }
+  const inch = f.heightIn.trim() === '' ? 0 : num(f.heightIn)
+  const heightCm = f.imperial ? (num(f.height) * 12 + inch) * CM_PER_IN : num(f.height)
+  const weightKg = f.imperial ? num(f.weight) * KG_PER_LB : num(f.weight)
+  const p: Profile = { sex: f.sex, age: Math.round(num(f.age)), heightCm: f.imperial ? Math.round(heightCm * 10) / 10 : heightCm, weightKg: f.imperial ? Math.round(weightKg * 10) / 10 : weightKg, activityLevel: f.activity }
   if (!isUsableProfile(p)) return null
   if (p.age < 14 || p.age > 100 || p.heightCm < 100 || p.heightCm > 230 || p.weightKg < 30 || p.weightKg > 250) return null
   return p

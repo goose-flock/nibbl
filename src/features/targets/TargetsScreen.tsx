@@ -13,13 +13,13 @@ import { isUsableProfile, type Profile } from '../../domain/estimate'
 import type { WaterUnit } from '../../domain/units'
 import { FigureInput } from '../common/FigureInput'
 import { KeyboardAware, KeyboardPad } from '../common/KeyboardAware'
-import { Field, LabelButton, NavRow, ScreenTitle, TopBar, goBack } from '../chrome'
+import { Field, LabelButton, NavRow, ScreenTitle, TopBar, WrapChoice, goBack } from '../chrome'
 import { floorAsk, type FloorAsk } from '../care/model'
 import type { TargetsParams } from '../routes'
 import {
   ACTIVITY_OPTIONS, ESTIMATE_WEIGHT_NOTE, GOAL_OPTIONS, SEX_OPTIONS, choiceOf, draftFromBase, emptyEstimate, estimateFormOf, estimatePreview,
   macroNote, profileOf, slabOf, toTarget, waterFromInput, waterText, waterToInput, waterUnitLabel, withCarbsFat, withEstimate, withGoal, withKcal,
-  withProtein, type EstimateForm, type GoalChoice, type TargetDraft,
+  withProtein, withUnits, type EstimateForm, type GoalChoice, type TargetDraft,
 } from './model'
 
 type SheetKind = 'macros' | 'water' | 'estimate' | null
@@ -206,16 +206,13 @@ export default function TargetsScreen() {
         <View style={{ padding: space[24], gap: space[16] }}>
           <Label>Estimate for me</Label>
           <Segmented options={SEX_OPTIONS} value={est.sex} onChange={(sex) => setEst({ ...est, sex })} accessibilityLabel="Sex" />
-          <View style={{ flexDirection: 'row', gap: space[16] }}>
-            <Field flex={1} label="Age" value={est.age} onChangeText={(age) => setEst({ ...est, age })} numeric unit="YEARS" />
-            <Field flex={1} label="Height" value={est.heightCm} onChangeText={(heightCm) => setEst({ ...est, heightCm })} numeric unit="CM" />
-            <Field flex={1} label="Weight" value={est.weightKg} onChangeText={(weightKg) => setEst({ ...est, weightKg })} numeric unit="KG" />
-          </View>
+          <Segmented options={UNIT_OPTIONS} value={est.imperial ? 'imperial' : 'metric'} onChange={(u) => setEst(withUnits(est, u === 'imperial'))} accessibilityLabel="Units" />
+          <EstimateFields est={est} setEst={setEst} />
           <View style={{ gap: space[8] }}>
             <Label tone="ink3">Activity</Label>
-            <Segmented options={ACTIVITY_OPTIONS} value={est.activity} onChange={(activity) => setEst({ ...est, activity })} accessibilityLabel="Activity" />
+            <WrapChoice options={ACTIVITY_OPTIONS} value={est.activity} onChange={(activity) => setEst({ ...est, activity })} accessibilityLabel="Activity" />
           </View>
-          <Body tone={preview ? 'ink' : 'ink3'} accessibilityLiveRegion="polite">{preview ? preview.text : 'Fill in the five fields.'}</Body>
+          <Body tone={preview ? 'ink' : 'ink3'} accessibilityLiveRegion="polite">{preview ? preview.text : 'Fill in the fields above.'}</Body>
           <Body size="secondary" tone="ink3">{ESTIMATE_WEIGHT_NOTE}</Body>
         </View>
         <Slab
@@ -228,6 +225,26 @@ export default function TargetsScreen() {
       </Sheet>
     </Screen>
     </KeyboardAware>
+  )
+}
+
+const UNIT_OPTIONS = [{ value: 'metric', label: 'kg · cm' }, { value: 'imperial', label: 'lb · ft' }] as const
+
+/** Age, height and weight in the chosen units (shared with the first-run setup). */
+export function EstimateFields({ est, setEst }: { est: EstimateForm; setEst: (f: EstimateForm) => void }) {
+  return (
+    <View style={{ flexDirection: 'row', gap: space[16] }}>
+      <Field flex={1} label="Age" value={est.age} onChangeText={(age) => setEst({ ...est, age })} numeric unit="YEARS" />
+      {est.imperial ? (
+        <>
+          <Field flex={1} label="Height" value={est.height} onChangeText={(height) => setEst({ ...est, height })} numeric unit="FT" accessibilityLabel="Height, in feet" />
+          <Field flex={1} label="Inches" value={est.heightIn} onChangeText={(heightIn) => setEst({ ...est, heightIn })} numeric unit="IN" accessibilityLabel="Height, extra inches" />
+        </>
+      ) : (
+        <Field flex={1} label="Height" value={est.height} onChangeText={(height) => setEst({ ...est, height })} numeric unit="CM" />
+      )}
+      <Field flex={1} label="Weight" value={est.weight} onChangeText={(weight) => setEst({ ...est, weight })} numeric unit={est.imperial ? 'LB' : 'KG'} accessibilityLabel={est.imperial ? 'Weight, in pounds' : 'Weight, in kilograms'} />
+    </View>
   )
 }
 
