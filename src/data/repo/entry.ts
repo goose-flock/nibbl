@@ -288,8 +288,9 @@ export function createEntryRepo(db: Db, opts: RepoOptions = {}) {
 
   async function usageRows(sinceMs: number): Promise<UsageRow[]> {
     const rows = await db.all(
-      // Meal totals from exports without food names are not foods and never become suggestions.
-      "SELECT * FROM meal_entry WHERE deleted=0 AND is_supplement=0 AND logged_at>=? AND NOT (source='import' AND food_id IS NULL AND name LIKE ?) ORDER BY logged_at DESC LIMIT 4000",
+      // Meal totals from exports without food names are not foods and never become suggestions; neither does an
+      // unnamed quick add ("Quick add / 1 serving / 90"), which is a number, not a food to offer again.
+      "SELECT * FROM meal_entry WHERE deleted=0 AND is_supplement=0 AND logged_at>=? AND NOT (source='import' AND food_id IS NULL AND name LIKE ?) AND NOT (source='manual' AND food_id IS NULL AND name='Quick add') ORDER BY logged_at DESC LIMIT 4000",
       [sinceMs, `%${UNNAMED_SUFFIX}`],
     )
     return rows.map((r) => {

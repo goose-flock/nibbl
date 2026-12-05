@@ -17,7 +17,7 @@ import { getOffClient, useLookupsOn } from '../data/offClient'
 import { FigureInput } from '../common/FigureInput'
 import { KeyboardPad } from '../common/KeyboardAware'
 import { FoodRow } from '../common/FoodRow'
-import { Hairline, SectionHeader } from '../common/Section'
+import { SectionHeader } from '../common/Section'
 import { SearchField } from '../common/SearchField'
 import { TopBar } from '../common/TopBar'
 import { handleError } from '../common/errors'
@@ -205,8 +205,15 @@ export function AddScreen({ date: dateParam, slot: slotParam }: { date?: string;
     >
       <TopBar left={{ label: 'Cancel', icon: 'close', onPress: () => router.back() }} right={{ label: 'Scan', onPress: () => router.push(toScan({ date, slot })) }} />
       <Label tone="ink2" style={{ marginTop: 6, marginBottom: 2 }}>Search</Label>
-      <SearchField value={query} onChangeText={setQuery} onSubmit={() => void submitOnline()} autoFocus />
-      {counter ? <Label tone="ink2" style={{ marginTop: 10 }} accessibilityLiveRegion="polite">{counter}</Label> : null}
+      <SearchField value={query} onChangeText={setQuery} onSubmit={() => void submitOnline()} />
+      {/* The counter's line is always there, so the list does not jump when the first "+" fills it. */}
+      <View style={{ minHeight: 44, justifyContent: 'center' }}>
+        {counter ? <Label tone="ink2" accessibilityLiveRegion="polite">{counter}</Label> : null}
+      </View>
+      <View style={{ flexDirection: 'row', gap: 24, borderTopWidth: 1, borderTopColor: palette.hair2, borderBottomWidth: 1, borderBottomColor: palette.hair2 }}>
+        <ActionLink label="Quick add" a11y="Quick add calories" onPress={() => setQuick(true)} />
+        <ActionLink label="Create food" a11y={q ? createLabel(q) : 'Create a food'} onPress={() => router.push(toNewFood({ name: q || undefined, date, slot, log: true }))} />
+      </View>
 
       <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 32 }}>
         {q ? (
@@ -265,12 +272,6 @@ export function AddScreen({ date: dateParam, slot: slotParam }: { date?: string;
           </>
         )}
 
-        {/* Always at the end: quick add, and creating the food you typed. */}
-        <View style={{ marginTop: 12 }}>
-          <Hairline strong />
-          <EndRow label="Quick add calories" onPress={() => setQuick(true)} />
-          {q ? <EndRow label={createLabel(q)} onPress={() => router.push(toNewFood({ name: q, date, slot, log: true }))} /> : null}
-        </View>
       </ScrollView>
 
       <QuickAddSheet
@@ -286,12 +287,12 @@ export function AddScreen({ date: dateParam, slot: slotParam }: { date?: string;
   )
 }
 
-function EndRow({ label, onPress }: { label: string; onPress: () => void }) {
+function ActionLink({ label, a11y, onPress }: { label: string; a11y: string; onPress: () => void }) {
   const { palette } = useTheme()
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" style={{ minHeight: 56, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: 1, borderBottomColor: palette.hair2 }}>
-      <Body strong>{label}</Body>
-      <ChevronRight size={10} color={palette.ink2} />
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={a11y} style={{ minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+      <Label tone="ink">{label}</Label>
+      <ChevronRight size={10} color={palette.ink} />
     </Pressable>
   )
 }
@@ -368,8 +369,8 @@ function QuickAddSheet({ visible, onClose, onLog, palette }: {
         style={{ marginTop: 16, minHeight: 48, fontFamily: fontFamily.wordRegular, fontSize: 17, color: palette.ink, borderBottomWidth: 1, borderBottomColor: palette.hair }}
       />
       {!r.ok && kcal !== null ? <Body size="secondary" tone="warn" style={{ marginTop: 8 }}>{r.error}</Body> : null}
-      <View style={{ marginTop: 16, alignItems: 'flex-start' }}>
-        <Pill label={r.slab} inverted height={56} onPress={r.ok ? () => onLog(r.name, r.nutrients) : undefined} accessibilityLabel={r.slab} />
+      <View style={{ marginTop: 16, alignItems: 'stretch' }}>
+        <Pill label={r.slab} inverted height={56} onPress={r.ok ? () => onLog(r.name, r.nutrients) : undefined} accessibilityLabel={r.slab} style={{ alignSelf: 'stretch', justifyContent: 'center' }} />
       </View>
       <KeyboardPad />
     </Sheet>

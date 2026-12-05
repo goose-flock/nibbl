@@ -158,6 +158,9 @@ export function WrongLine({ children }: { children: string }) {
   )
 }
 
+/** What a field's unit is called aloud, so a screen reader says "Protein, in grams", not just "Protein". */
+const UNIT_WORDS: Record<string, string> = { KCAL: 'calories', G: 'grams', MG: 'milligrams', ML: 'millilitres', KG: 'kilograms', CM: 'centimetres' }
+
 /** A text field in the kit's style: small label above, 17 text on a hairline. Numbers use the decimal keyboard. */
 export function Field({ label, value, onChangeText, unit, numeric, placeholder, flex, autoFocus, accessibilityLabel, maxLength, autoCapitalize = 'sentences' }: {
   label: string
@@ -187,7 +190,7 @@ export function Field({ label, value, onChangeText, unit, numeric, placeholder, 
           maxLength={maxLength}
           autoCapitalize={numeric ? 'none' : autoCapitalize}
           autoCorrect={false}
-          accessibilityLabel={accessibilityLabel ?? label}
+          accessibilityLabel={accessibilityLabel ?? (unit && UNIT_WORDS[unit] ? `${label}, in ${UNIT_WORDS[unit]}` : label)}
           style={{ flex: 1, minHeight: 48, color: palette.ink, fontFamily: fontFamily.wordRegular, fontSize: 17 }}
         />
         {unit ? <Label tone="ink3">{unit}</Label> : null}
