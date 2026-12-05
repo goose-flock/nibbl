@@ -21,6 +21,7 @@ describe('sourceWords', () => {
 
   it('Open Food Facts carries the date it was scanned or saved', () => {
     expect(sourceWords(draft({ source: 'off', provenance: { via: 'barcode', fetchedAt: at } }))).toBe('Open Food Facts · scanned 12 Nov')
+    expect(sourceWords(draft({ source: 'off', provenance: { via: 'typed', fetchedAt: at } }))).toBe('Open Food Facts · typed 12 Nov')
     expect(sourceWords(draft({ source: 'off', provenance: { fetchedAt: at } }))).toBe('Open Food Facts · saved 12 Nov')
     expect(sourceWords(draft({ source: 'off' }))).toBe('Open Food Facts')
   })
