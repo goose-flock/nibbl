@@ -42,6 +42,7 @@ export default function YouScreen() {
   const [now, setNow] = useState(() => Date.now())
   const [confirming, setConfirming] = useState(false)
   const [typed, setTyped] = useState('')
+  const [about, setAbout] = useState(false)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
   const [icon, setIconId] = useState<string>(() => getIcon())
@@ -136,6 +137,7 @@ export default function YouScreen() {
       </View>
 
       <View style={{ marginTop: space[24] }}>
+        <NavRow label="Bring your data" sub="From MyFitnessPal, Cronometer or a Nibbl backup" onPress={() => router.push(toImport())} hairline={false} />
         <NavRow label="Target" value={values.target} onPress={() => router.push(toTargets())} />
         <NavRow label="Protein" value={values.protein} onPress={() => router.push(toTargets())} />
         <NavRow
@@ -196,7 +198,6 @@ export default function YouScreen() {
 
       <View style={{ marginTop: space[24] }}>
         <NavRow label="Saved meals" onPress={() => router.push(toMeals())} />
-        <NavRow label="Import" onPress={() => router.push(toImport())} />
         <NavRow label="Export" onPress={() => router.push(toExport())} />
         <NavRow label="Restore a backup" onPress={() => router.push(toImport())} />
         <NavRow label="Delete everything" onPress={() => setConfirming((c) => !c)} />
@@ -222,21 +223,34 @@ export default function YouScreen() {
         </View>
       ) : null}
 
-      <Section label="Sources">
-        {SOURCE_LINES.map((l) => (
-          <Body key={l} size="secondary" tone="ink2">{l}</Body>
-        ))}
-      </Section>
-
-      {/* The same About block as every flock app, last. In development builds a long press on it opens Dev. */}
-      <Pressable
-        onLongPress={__DEV__ ? () => router.push(toDev()) : undefined}
-        delayLongPress={1200}
-        accessible={false}
-        style={{ marginTop: space[32], borderTopWidth: 1, borderTopColor: palette.hair, paddingTop: space[16] }}
-      >
-        <FlockAbout app="nibbl" version={version} />
-      </Pressable>
+      {/* Sources, licences and the flock's About block: one row, open on demand. */}
+      <View style={{ marginTop: space[24] }}>
+        <NavRow
+          label="About Nibbl"
+          sub={`Version ${version}, food sources and licences`}
+          right={<Label tone="ink2">{about ? 'Hide' : 'Show'}</Label>}
+          onPress={() => setAbout((a) => !a)}
+          accessibilityLabel={`About Nibbl, version ${version}, food sources and licences. ${about ? 'Hide' : 'Show'}`}
+        />
+      </View>
+      {about ? (
+        <>
+          <Section label="Sources">
+            {SOURCE_LINES.map((l) => (
+              <Body key={l} size="secondary" tone="ink2">{l}</Body>
+            ))}
+          </Section>
+          {/* The same About block as every flock app. In development builds a long press on it opens Dev. */}
+          <Pressable
+            onLongPress={__DEV__ ? () => router.push(toDev()) : undefined}
+            delayLongPress={1200}
+            accessible={false}
+            style={{ marginTop: space[32], borderTopWidth: 1, borderTopColor: palette.hair, paddingTop: space[16] }}
+          >
+            <FlockAbout app="nibbl" version={version} />
+          </Pressable>
+        </>
+      ) : null}
     </Screen>
     </KeyboardAware>
   )
