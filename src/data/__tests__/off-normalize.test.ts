@@ -93,3 +93,10 @@ describe('normalizeOffProduct', () => {
     expect(d.provenance).toMatchObject({ from: 'Open Food Facts', licence: 'ODbL' })
   })
 })
+
+describe('serving label', () => {
+  it('writes a bare number and unit the way the app does ("65.0g" -> "65 g")', () => {
+    const p = normalizeOffProduct({ code: '5000112637922', product_name: 'Bar', serving_size: '65.0g', serving_quantity: 65, nutriments: { 'energy-kcal_100g': 400, proteins_100g: 5, carbohydrates_100g: 50, fat_100g: 10 } })
+    expect(p?.servingLabel).toBe('65 g')
+  })
+})

@@ -86,3 +86,15 @@ describe('units', () => {
     expect(toBase(-1, 'g')).toBeUndefined()
   })
 })
+
+describe('search ranking words', () => {
+  it('"oat meal" finds oats and oatmeal, not meatballs', () => {
+    expect(textMatchScore('Oats, rolled', 'oat meal')).toBeGreaterThan(70)
+    expect(textMatchScore('Oat meal with raisins', 'oat meal')).toBeGreaterThan(70)
+    expect(textMatchScore('Meatballs', 'meal')).toBeLessThan(0)
+    expect(textMatchScore('Oat milk', 'oat meal')).toBeLessThan(0)
+  })
+  it('whole words beat word starts', () => {
+    expect(textMatchScore('Brown rice flour', 'rice flour')).toBeGreaterThan(textMatchScore('Brown ricefield flour', 'rice flour'))
+  })
+})

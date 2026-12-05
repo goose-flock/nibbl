@@ -43,7 +43,10 @@ export function cleanBarcode(input: string): string | null {
 }
 
 function parseServing(sizeText: string | null, qty: number | null, unit: 'g' | 'ml' = 'g'): { amount: number | null; label: string | null } {
-  const label = sizeText ? sizeText.trim().replace(/\s+/g, ' ') : null
+  let label = sizeText ? sizeText.trim().replace(/\s+/g, ' ') : null
+  // "65.0g" is "65 g": a label that is only a number and a unit is written the way the rest of the app writes it.
+  const plain = label ? /^(\d+(?:[.,]\d+)?)\s*(g|ml)$/i.exec(label) : null
+  if (plain) label = `${Number(plain[1].replace(',', '.'))} ${plain[2].toLowerCase()}`
   let amount = qty != null && qty > 0 && qty <= 2000 ? qty : null
   if (amount == null && label) {
     const m = /(\d+(?:[.,]\d+)?)\s*(g|ml|cl|l)\b/i.exec(label)

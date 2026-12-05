@@ -206,8 +206,20 @@ export async function searchLocal(deps: SearchDeps, query: string, o: SearchOpti
   // Good enough locally: an exact name match, or a few strong ones. Everything else gets the online top-up.
   const goodEnough = scores.some((x) => x >= 100) || scores.filter((x) => x >= 70).length >= (o.strongEnough ?? 3)
   const needsOnline = !!client && mode !== 'never' && q.length >= 3 && (mode === 'always' || !goodEnough)
-  const ranked = (): SearchResult[] =>
-    [...merged.values()].sort((a, b) => b.score - a.score || a.draft.name.localeCompare(b.draft.name)).slice(0, limit)
+  const ranked = (): SearchResult[] => {
+    const byScore = (a: SearchResult, b: SearchResult) => b.score - a.score || a.draft.name.localeCompare(b.draft.name)
+    const all = [...merged.values()]
+    const mine = all.filter((r) => r.origin !== 'off-online').sort(byScore)
+    // Online products come after everything on the phone, and a near duplicate of a row already shown is left out.
+    const shown: SearchResult[] = []
+    const same = (a: SearchResult, b: SearchResult) =>
+      normalizeName(a.draft.name) === normalizeName(b.draft.name) && Math.abs(a.draft.nutrients.kcal - b.draft.nutrients.kcal) <= Math.max(5, 0.05 * b.draft.nutrients.kcal)
+    for (const r of all.filter((x) => x.origin === 'off-online').sort(byScore)) {
+      if (!mine.some((m) => same(m, r)) && !shown.some((m) => same(m, r))) shown.push(r)
+    }
+    const room = Math.min(shown.length, Math.max(5, Math.floor(limit / 3)))
+    return [...mine.slice(0, limit - room), ...shown].slice(0, limit)
+  }
   const local = ranked()
 
   const topUp = async (signal?: AbortSignal): Promise<SearchOutcome> => {
