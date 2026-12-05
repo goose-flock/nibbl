@@ -19,9 +19,12 @@ export const WELCOME_KEY = 'welcomed'
  */
 export async function needsWelcome(repos: Repos): Promise<boolean> {
   if (await repos.settings.get<boolean>(WELCOME_KEY)) return false
+  // Anything a person on an earlier build could have set marks them as an existing user (a phone that only has a goal,
+  // a water unit or a Look chosen has no target or diary yet).
+  const touched = await Promise.all(['profile', 'goal', 'trainingAdjust', 'waterUnit', 'offEnabled', 'flock.look', 'look'].map((k) => repos.settings.get(k as 'profile')))
   const existing =
+    touched.some((v) => v != null) ||
     (await repos.targets.listBases()).length > 0 ||
-    (await repos.settings.get('profile')) != null ||
     (await repos.entries.listRange('0000-01-01', '9999-12-31')).length > 0
   if (existing) {
     await repos.settings.set(WELCOME_KEY, true)

@@ -28,6 +28,10 @@ describe('the first run is shown once, and only to a phone with no data', () => 
     await b.repos.settings.set('profile', { sex: 'male', age: 30, heightCm: 180, weightKg: 80, activityLevel: 'light' })
     expect(await needsWelcome(b.repos)).toBe(false)
 
+    const d = await setup()
+    await d.repos.settings.set('waterUnit', 'oz')
+    expect(await needsWelcome(d.repos)).toBe(false)
+
     const c = await setup()
     const food = await c.repos.foods.create(drafts.oats)
     await c.repos.entries.logFood({ food, quantity: 40, date: '2025-06-10', slot: 'breakfast' })
