@@ -14,6 +14,8 @@ export interface SettingsMap {
   trainingAdjust: { enabled: boolean; eatBackPct: number; weightKg?: number }
   starterVersion: number
   offEnabled: boolean
+  /** The first-run setup has been shown (or skipped, or the phone already had data). */
+  welcomed: boolean
 }
 
 export function createSettingRepo(db: Db, opts: RepoOptions = {}) {
