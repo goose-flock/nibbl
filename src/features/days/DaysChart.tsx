@@ -6,6 +6,7 @@ import { View, type LayoutChangeEvent } from 'react-native'
 import Svg, { Line, Path, Rect } from 'react-native-svg'
 import { Label, useTheme } from '@goose/ui-native'
 import { space } from '@goose/tokens'
+import { isBelowFloor } from '../../domain/floor'
 import { dayLetter, targetSteps, thousands, type DayInput } from './model'
 
 const H = 168
@@ -15,11 +16,13 @@ const TOP = 28
  * `09-days`: one neutral bar per day (ink 2: no colour for over or under, no bar for today), the target as a dashed
  * line that steps when a day's target differs, `TARGET 2,350` at its right end, day letters under the bars.
  */
-export function DaysChart({ days, max, target }: { days: DayInput[]; max: number; target: number | null }) {
+export function DaysChart({ days, max, target, floor }: { days: DayInput[]; max: number; target: number | null; floor?: number }) {
   const { palette } = useTheme()
   const [w, setW] = useState(0)
   const onLayout = (e: LayoutChangeEvent) => setW(Math.round(e.nativeEvent.layout.width))
-  const n = days.length
+  // The last slot is today: unfinished, so no bar, only its name in ink.
+  const n = days.length + 1
+  const lowDays = floor == null ? 0 : days.filter((d) => d.kcal != null && isBelowFloor(d.kcal, floor)).length
   const slot = w / n
   const barW = Math.min(44, slot * 0.52)
   const scale = (H - TOP) / (max * 1.08)
@@ -47,7 +50,12 @@ export function DaysChart({ days, max, target }: { days: DayInput[]; max: number
           <Line x1={0} y1={H} x2={w} y2={H} stroke={palette.hair} strokeWidth={1} />
           {days.map((d, i) =>
             d.kcal == null ? null : (
-              <Rect key={d.date} x={i * slot + (slot - barW) / 2} y={y(d.kcal)} width={barW} height={Math.max(1, d.kcal * scale)} fill={palette.ink2} />
+              floor != null && isBelowFloor(d.kcal, floor) ? (
+                // Below the safe minimum: an outline, never a filled bar that reads like a good day.
+                <Rect key={d.date} x={i * slot + (slot - barW) / 2 + 1} y={y(d.kcal)} width={barW - 2} height={Math.max(2, d.kcal * scale - 1)} fill="none" stroke={palette.ink2} strokeWidth={2} />
+              ) : (
+                <Rect key={d.date} x={i * slot + (slot - barW) / 2} y={y(d.kcal)} width={barW} height={Math.max(1, d.kcal * scale)} fill={palette.ink2} />
+              )
             ),
           )}
           {path ? <Path d={path} stroke={palette.ink} strokeWidth={1.5} strokeDasharray="4 4" fill="none" /> : null}
@@ -58,10 +66,15 @@ export function DaysChart({ days, max, target }: { days: DayInput[]; max: number
       <View style={{ flexDirection: 'row', marginTop: space[8] }}>
         {days.map((d) => (
           <View key={d.date} style={{ width: `${100 / n}%`, alignItems: 'center' }}>
-            <Label tone="ink3">{dayLetter(d.date)}</Label>
+            <Label tone="ink2">{dayLetter(d.date)}</Label>
           </View>
         ))}
+        <View style={{ width: `${100 / n}%`, alignItems: 'center' }}>
+          <Label tone="ink">Today</Label>
+          <View style={{ height: 2, width: 18, marginTop: 4, backgroundColor: palette.ink }} />
+        </View>
       </View>
+      {lowDays > 0 ? <Label tone="ink3" style={{ marginTop: space[8] }}>Outlined: below the safe minimum</Label> : null}
     </View>
   )
 }

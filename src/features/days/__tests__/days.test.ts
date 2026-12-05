@@ -65,7 +65,7 @@ describe('the 7 days, not counting today', () => {
 describe('words and numbers', () => {
   it('formats dates, letters, thousands and signed differences', () => {
     expect(dayLabel('2025-11-20')).toBe('Thu 20 Nov')
-    expect(dayLetter('2025-06-09')).toBe('M')
+    expect(dayLetter('2025-06-09')).toBe('Mon')
     expect(thousands(2350)).toBe('2,350')
     expect(thousands(999.6)).toBe('1,000')
     expect(signed(-120)).toBe('−120')

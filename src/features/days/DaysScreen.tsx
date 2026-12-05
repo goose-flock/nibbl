@@ -80,7 +80,7 @@ export default function DaysScreen() {
           {week.onTrackLine ? <Body size="secondary" tone="ink" style={{ marginTop: space[4] }}>{week.onTrackLine}</Body> : null}
           {week.belowLine ? <Body size="secondary" tone="ink2" style={{ marginTop: space[4] }}>{week.belowLine}</Body> : null}
           {week.loggedLine ? <Body size="secondary" tone="ink2" style={{ marginTop: space[4] }}>{week.loggedLine}</Body> : null}
-          {week.average != null ? <DaysChart days={week.days} max={week.max} target={week.target} /> : null}
+          {week.average != null ? <DaysChart days={week.days} max={week.max} target={week.target} floor={judge?.floor} /> : null}
           <View style={{ marginTop: space[32] }}>
             <Label>Last 30 days</Label>
           </View>

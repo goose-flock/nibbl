@@ -42,9 +42,9 @@ export function dayLabel(date: string): string {
   return `${WEEKDAYS[p.wd]} ${p.d} ${MONTHS[p.m - 1]}`
 }
 
-/** One letter under a bar: F, S, S, M, T, W, T. */
+/** Three letters under a bar: Fri, Sat, Sun (single letters repeat: S, S and T, T). */
 export function dayLetter(date: string): string {
-  return WEEKDAYS[parts(date).wd][0]
+  return WEEKDAYS[parts(date).wd]
 }
 
 /** 2,350 */

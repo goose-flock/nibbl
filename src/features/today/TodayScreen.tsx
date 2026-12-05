@@ -211,7 +211,8 @@ export function TodayScreen({ date, inTabs = true }: { date?: string; inTabs?: b
             size="clock"
             weight="regular"
             fit
-            steps={[148, 132, 116, 100]}
+            // Over the target the number is smaller than a day under it: it is a fact, not the headline.
+            steps={v.hero.state === 'over' ? [88, 80, 72, 64] : [148, 132, 116, 100]}
             value={thousands(v.hero.value)}
             unit="KCAL"
             style={{ marginTop: 6 }}
