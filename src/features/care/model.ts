@@ -14,8 +14,7 @@ import { thousands } from '../common/format'
 
 export const COPY = {
   onTrack: 'On track',
-  belowToday: 'Below your safe minimum today.',
-  belowThatDay: 'Below your safe minimum that day.',
+  onTrackSoFar: 'On track so far',
   warnTitle: 'Are you sure?',
   warnBody: 'This is below the safe minimum for you. Eating this little for long can harm your health; talk to a doctor or dietitian first.',
   keepSafer: 'Keep it safer',
@@ -24,21 +23,25 @@ export const COPY = {
 
 export const floorText = (floor: number): string => `Safe minimum for you: ${thousands(floor)} kcal a day.`
 
-/** The quiet line (and mark) under a day's number, or null. `onTrack` verdicts carry the mark; below-floor ones never do. */
-export function dayNote(v: DayVerdict, isToday: boolean): { text: string; mark: boolean } | null {
-  if (v === 'on_track') return { text: COPY.onTrack, mark: true }
-  if (v === 'below_floor') return { text: isToday ? COPY.belowToday : COPY.belowThatDay, mark: false }
+/**
+ * The quiet line (and mark) under a day's number, or null. `onTrack` verdicts carry the mark ("On track so far" on
+ * today); below-floor ones never do and name the number: "Safe minimum 1,200 kcal".
+ */
+export function dayNote(v: DayVerdict, isToday: boolean, floor = safeFloorKcal(null)): { text: string; mark: boolean } | null {
+  if (v === 'on_track') return { text: isToday ? COPY.onTrackSoFar : COPY.onTrack, mark: true }
+  if (v === 'below_floor') return { text: isToday ? `Safe minimum ${thousands(floor)} kcal` : `Below the safe minimum, ${thousands(floor)} kcal`, mark: false }
   return null
 }
 
 /** The verdict of one viewed day. */
 export function verdictOfDay(o: { goal: Goal | null; kcal: number | null; atLeast: boolean; target: number | null; floor: number; date: string; today: string; now: number }): DayVerdict {
-  return dayVerdict({ goal: o.goal, kcal: o.kcal, atLeast: o.atLeast, target: o.target, floor: o.floor, phase: phaseOf(o.date, o.today, o.now) })
+  const belowHalf = o.kcal != null && o.kcal > 0 && o.kcal < o.floor / 2
+  return dayVerdict({ goal: o.goal, kcal: o.kcal, atLeast: o.atLeast, target: o.target, floor: o.floor, phase: phaseOf(o.date, o.today, o.now, belowHalf) })
 }
 
 /** "4 of 6 days on track" (of the days logged); null when none were, so a bad week never shows "0 of 6". */
 export function weekOnTrackLine(t: WeekTally): string | null {
-  return t.onTrack > 0 ? `${t.onTrack} of ${t.logged} days on track` : null
+  return t.onTrack > 0 ? `${t.onTrack} of ${t.logged} ${t.logged === 1 ? 'day' : 'days'} on track` : null
 }
 
 /** "2 days below your safe minimum": one neutral line, only when there were such days. */

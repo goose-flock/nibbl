@@ -133,8 +133,10 @@ describe('on track, and never below the safe minimum', () => {
       { date: '2025-06-09', kcal: 800, atLeast: false, target: 2000 },
       { date: '2025-06-10', kcal: 1900, atLeast: false, target: 2000 },
     ]
-    // newest first: today (open, neutral), yesterday below the floor, the day before on track
-    expect(dayList(days, { ...judge, today: '2025-06-10' }).map((r) => r.verdict)).toEqual(['neutral', 'below_floor', 'on_track'])
+    // newest first: today ("on track so far"), yesterday below the floor, the day before on track
+    const list = dayList(days, { ...judge, today: '2025-06-10' })
+    expect(list.map((r) => r.verdict)).toEqual(['on_track', 'below_floor', 'on_track'])
+    expect(list.map((r) => r.soFar)).toEqual([true, false, false])
     expect('verdict' in dayList(days)[0]).toBe(false)
   })
 })

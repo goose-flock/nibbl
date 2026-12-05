@@ -97,3 +97,14 @@ describe('estimateTarget', () => {
     expect(isUsableProfile(null)).toBe(false)
   })
 })
+
+describe('macros at a low calorie target', () => {
+  it('protein and fat are scaled down so they never exceed the energy', async () => {
+    const { fitProteinFat, estimateTarget } = await import('../estimate')
+    const f = fitProteinFat(1000, 165, 50)
+    expect(f.protein * 4 + f.fat * 9).toBeLessThanOrEqual(1000 * 0.85 + 20)
+    expect(fitProteinFat(2000, 100, 60)).toEqual({ protein: 100, fat: 60 })
+    const t = estimateTarget({ sex: 'female', age: 40, heightCm: 150, weightKg: 82, activityLevel: 'sedentary' }, 'fat_loss')
+    expect(t.protein_g * 4 + t.fat_g * 9).toBeLessThanOrEqual(t.kcal)
+  })
+})

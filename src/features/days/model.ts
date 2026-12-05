@@ -8,7 +8,8 @@
  */
 import { addDays } from '../../domain/date'
 import type { Goal } from '../../domain/estimate'
-import { dayVerdict, weekTally, type DayVerdict } from '../../domain/track'
+import { isBelowFloor } from '../../domain/floor'
+import { phaseOf, dayVerdict, weekTally, type DayVerdict } from '../../domain/track'
 import { weekBelowLine, weekOnTrackLine } from '../care/model'
 
 /** What the days are judged against: the person's goal and their safe minimum (src/domain/floor.ts). */
@@ -90,7 +91,9 @@ export function weekModel(days: DayInput[], judge?: Judge): WeekModel {
   const withTarget = logged.filter((d) => d.target != null)
   const target = withTarget.length ? withTarget.reduce((s, d) => s + (d.target as number), 0) / withTarget.length : null
   let line: string | null = null
-  if (average != null && target != null) {
+  // An average under the safe minimum is not "under your target" good news: say the minimum instead.
+  if (average != null && judge && isBelowFloor(average, judge.floor)) line = `Below the safe minimum, ${thousands(judge.floor)} kcal.`
+  else if (average != null && target != null) {
     // Compare the same days on both sides, so a target set halfway through the week does not skew it.
     const avgOnTargetDays = withTarget.reduce((s, d) => s + (d.kcal as number), 0) / withTarget.length
     const diff = Math.round(target) - Math.round(avgOnTargetDays)
@@ -119,8 +122,10 @@ export interface DayRow {
   atLeast: boolean
   /** "−120" / "+80", or null without a target that day. */
   diff: string | null
-  /** Only with a judge: this finished day's verdict. Today is never judged here. */
+  /** Only with a judge: this day's verdict. */
   verdict?: DayVerdict
+  /** The row is today (a good day reads "On track so far"). */
+  soFar?: boolean
 }
 
 /** The last 30 days that have entries, newest first, today included. */
@@ -132,7 +137,13 @@ export function dayList(days: DayInput[], judge?: Judge & { today: string }): Da
       date: d.date, label: dayLabel(d.date), kcal: d.kcal as number, atLeast: d.atLeast,
       diff: d.target == null ? null : signed((d.kcal as number) - d.target),
       ...(judge
-        ? { verdict: dayVerdict({ goal: judge.goal, kcal: d.kcal, atLeast: d.atLeast, target: d.target, floor: judge.floor, phase: d.date < judge.today ? 'closed' : 'open' }) }
+        ? {
+            soFar: d.date >= judge.today,
+            verdict: dayVerdict({
+              goal: judge.goal, kcal: d.kcal, atLeast: d.atLeast, target: d.target, floor: judge.floor,
+              phase: d.date < judge.today ? 'closed' : phaseOf(d.date, judge.today, Date.now(), (d.kcal ?? 0) > 0 && (d.kcal ?? 0) < judge.floor / 2),
+            }),
+          }
         : {}),
     }))
 }

@@ -19,18 +19,26 @@ import { isBelowFloor } from './floor'
 export type DayVerdict = 'on_track' | 'below_floor' | 'neutral'
 
 /**
- * How finished the day is. `open`: today before the evening, nothing is judged. `late`: today after
- * LATE_HOUR, only the below-floor note may show. `closed`: a past day, everything may show.
+ * How finished the day is. `open`: today before the evening; "on track so far" may show, below the floor does not.
+ * `late`: today after LATE_HOUR (or a clearly low afternoon): both may show. `closed`: a past day, both may show.
  */
 export type DayPhase = 'open' | 'late' | 'closed'
 
 /** From this local hour on, today's below-the-floor note may show (a morning with one coffee logged is not a verdict). */
 export const LATE_HOUR = 20
 
-export function phaseOf(date: string, today: string, now: number): DayPhase {
+/** From this hour, a day that is under half the safe minimum is clearly low, not just early (a coffee at nine is still "early"). */
+export const CLEARLY_LOW_HOUR = 15
+
+/**
+ * `belowHalf`: the day's energy so far is under half the safe minimum. Today then counts as late from 15:00, so the
+ * safe-minimum line shows in the afternoon of a clearly low day rather than only after 20:00.
+ */
+export function phaseOf(date: string, today: string, now: number, belowHalf = false): DayPhase {
   if (date < today) return 'closed'
   if (date > today) return 'open'
-  return new Date(now).getHours() >= LATE_HOUR ? 'late' : 'open'
+  const h = new Date(now).getHours()
+  return h >= LATE_HOUR || (belowHalf && h >= CLEARLY_LOW_HOUR) ? 'late' : 'open'
 }
 
 export interface DayFacts {
@@ -54,9 +62,11 @@ function bandOf(goal: Goal | null): [number, number] {
 }
 
 export function dayVerdict(f: DayFacts): DayVerdict {
-  if (f.kcal == null || !(f.kcal > 0) || f.atLeast || f.phase === 'open') return 'neutral'
+  if (f.kcal == null || !(f.kcal > 0) || f.atLeast) return 'neutral'
+  // Below the floor is only said once the day is late or over: a morning with one coffee logged is not a verdict.
+  if (f.phase === 'open' && isBelowFloor(f.kcal, f.floor)) return 'neutral'
   if (isBelowFloor(f.kcal, f.floor)) return 'below_floor'
-  if (f.phase !== 'closed' || f.target == null || !(f.target > 0)) return 'neutral'
+  if (f.target == null || !(f.target > 0)) return 'neutral'
   const [lo, hi] = bandOf(f.goal)
   const ratio = f.kcal / f.target
   return ratio >= lo && ratio <= hi ? 'on_track' : 'neutral'

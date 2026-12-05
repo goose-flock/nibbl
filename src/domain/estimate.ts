@@ -55,12 +55,25 @@ export function estimateWaterMl(p: Pick<Profile, 'weightKg'>): number {
   return roundTo(clamp(p.weightKg * 35, 1500, 4000), 100)
 }
 
+/**
+ * At a low calorie target the per-kg protein and the minimum fat can add up to more than the target itself (1,000 kcal
+ * with 165 g protein). Both are then scaled down together so they take at most 85 % of the energy and carbs keep the rest.
+ */
+export function fitProteinFat(kcal: number, protein: number, fat: number): { protein: number; fat: number } {
+  const used = protein * 4 + fat * 9
+  const room = kcal * 0.85
+  if (used <= room || used <= 0) return { protein, fat }
+  const f = room / used
+  return { protein: roundTo(protein * f, 5), fat: roundTo(fat * f, 5) }
+}
+
 /** Starting targets from a body profile and a goal. Rounded to friendly numbers (50 kcal, 5 g). */
 export function estimateTarget(p: Profile, goal: Goal = 'maintain', strictness: Strictness = 'balanced'): Target {
   // The estimate itself never goes below the safe minimum for the person's sex (src/domain/floor.ts).
   const kcal = roundTo(clamp(maintenanceKcal(p) * (1 + CAL_ADJ[goal][strictness]), safeFloorKcal(p.sex), 4500), 50)
-  const protein = roundTo(p.weightKg * PROTEIN_PER_KG[goal][strictness], 5)
-  const fat = Math.max(roundTo(p.weightKg * 0.6, 5), roundTo((kcal * FAT_SHARE[goal][strictness]) / 9, 5))
+  const wanted = roundTo(p.weightKg * PROTEIN_PER_KG[goal][strictness], 5)
+  const wantedFat = Math.max(roundTo(p.weightKg * 0.6, 5), roundTo((kcal * FAT_SHARE[goal][strictness]) / 9, 5))
+  const { protein, fat } = fitProteinFat(kcal, wanted, wantedFat)
   const carbs = roundTo(Math.max(kcal - protein * 4 - fat * 9, 0) / 4, 5)
   return { kcal, protein_g: protein, carbs_g: carbs, fat_g: fat, water_ml: estimateWaterMl(p) }
 }

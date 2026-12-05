@@ -17,7 +17,8 @@ import { dayLabel, dayList, lastSevenDates, thousands, weekModel, type DayInput,
 import type { DayVerdict } from '../../domain/track'
 
 /** The quiet line of a finished day in the list, or null. */
-const note = (v: DayVerdict | undefined): string | null => (v ? dayNote(v, false)?.text ?? null : null)
+const note = (v: DayVerdict | undefined, soFar: boolean | undefined, floor: number | undefined): string | null =>
+  v ? dayNote(v, !!soFar, floor)?.text ?? null : null
 
 /** `/days` (`09-days`, top half): opens on the 7-day average against the target, neutral bars, then the last 30 days. */
 export default function DaysScreen() {
@@ -77,8 +78,8 @@ export default function DaysScreen() {
           )}
           {week.line ? <Body tone="ink2" style={{ marginTop: space[4] }}>{week.line}</Body> : null}
           {week.onTrackLine ? <Body size="secondary" tone="ink" style={{ marginTop: space[4] }}>{week.onTrackLine}</Body> : null}
-          {week.belowLine ? <Body size="secondary" tone="ink3" style={{ marginTop: space[4] }}>{week.belowLine}</Body> : null}
-          {week.loggedLine ? <Body size="secondary" tone="ink3" style={{ marginTop: space[4] }}>{week.loggedLine}</Body> : null}
+          {week.belowLine ? <Body size="secondary" tone="ink2" style={{ marginTop: space[4] }}>{week.belowLine}</Body> : null}
+          {week.loggedLine ? <Body size="secondary" tone="ink2" style={{ marginTop: space[4] }}>{week.loggedLine}</Body> : null}
           {week.average != null ? <DaysChart days={week.days} max={week.max} target={week.target} /> : null}
           <View style={{ marginTop: space[32] }}>
             <Label>Last 30 days</Label>
@@ -87,16 +88,17 @@ export default function DaysScreen() {
             {list.map((r) => (
               <Pressable
                 key={r.date}
-                onPress={() => router.push(toDay(r.date))}
+                // Today is a tab: open that one, not a second copy of it without the tab bar.
+                onPress={() => (r.date === today ? router.navigate('/') : router.push(toDay(r.date)))}
                 accessibilityRole="button"
-                accessibilityLabel={`${r.label}, ${r.atLeast ? 'at least ' : ''}${thousands(r.kcal)} kcal${r.diff ? `, ${r.diff} from target` : ''}${note(r.verdict) ? `. ${note(r.verdict)}` : ''}`}
+                accessibilityLabel={`${r.label}, ${r.atLeast ? 'at least ' : ''}${thousands(r.kcal)} kcal${r.diff ? `, ${r.diff} from target` : ''}${note(r.verdict, r.soFar, judge?.floor) ? `. ${note(r.verdict, r.soFar, judge?.floor)}` : ''}`}
                 style={{ flexDirection: 'row', alignItems: 'center', minHeight: 56, borderTopWidth: 1, borderTopColor: palette.hair2, gap: space[12] }}
               >
                 <View style={{ flex: 1 }}>
                   <Body>{r.label}</Body>
-                  {note(r.verdict) ? <Body size="secondary" tone={r.verdict === 'on_track' ? 'ink2' : 'ink3'}>{note(r.verdict)}</Body> : null}
+                  {note(r.verdict, r.soFar, judge?.floor) ? <Body size="secondary" tone="ink2">{note(r.verdict, r.soFar, judge?.floor)}</Body> : null}
                 </View>
-                {r.diff ? <Body tone="ink2">{r.diff}</Body> : null}
+                {r.diff ? <Body tone="ink2">{`${r.diff} kcal`}</Body> : null}
                 <View style={{ minWidth: 84, alignItems: 'flex-end' }}>
                   <Figure size="list" value={`${r.atLeast ? '≥ ' : ''}${thousands(r.kcal)}`} />
                 </View>

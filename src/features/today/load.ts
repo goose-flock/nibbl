@@ -137,6 +137,7 @@ export async function loadToday(repos: Repos, o: { date?: string; now?: number }
       : dayNote(
           verdictOfDay({ goal: judge.goal, kcal: eaten.kcal, atLeast: eaten.incompleteMacros > 0, target: target.total?.kcal ?? null, floor: judge.floor, date, today, now }),
           isToday,
+          judge.floor,
         ),
   }
 }

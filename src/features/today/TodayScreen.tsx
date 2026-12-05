@@ -70,6 +70,12 @@ export function TodayScreen({ date, inTabs = true }: { date?: string; inTabs?: b
     }, [load]),
   )
 
+  // The clock under the Add bar ("BREAKFAST · 09:00") and the afternoon verdicts move on without a tab change.
+  useEffect(() => {
+    const t = setInterval(() => void load(), 60_000)
+    return () => clearInterval(t)
+  }, [load])
+
   // A flock event was applied (a training adjustment, a cooked meal): read again.
   useEffect(() => onFlockApplied(() => void load()), [load])
 
@@ -222,7 +228,7 @@ export function TodayScreen({ date, inTabs = true }: { date?: string; inTabs?: b
           {v.track ? (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 }} accessible accessibilityLabel={v.track.text}>
               {v.track.mark ? <Egg state="done" size={10} label={null} /> : null}
-              {v.track.mark ? <Label tone="ink">{v.track.text}</Label> : <Body size="secondary" tone="ink3">{v.track.text}</Body>}
+              {v.track.mark ? <Label tone="ink">{v.track.text}</Label> : <Body size="secondary" tone="ink2">{v.track.text}</Body>}
             </View>
           ) : null}
         </View>
@@ -310,7 +316,7 @@ export function TodayScreen({ date, inTabs = true }: { date?: string; inTabs?: b
             ))}
             {v.isToday ? (
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44, marginTop: 4 }}>
-                <Label tone="ink" style={{ width: 44 }}>{new Date(v.now).toTimeString().slice(0, 5)}</Label>
+                <Label tone="ink" style={{ minWidth: 56 }}>{new Date(v.now).toTimeString().slice(0, 5)}</Label>
                 <Egg state="now" size={22} label={null} />
                 <Label tone="ink2">Now</Label>
                 <View style={{ flex: 1, borderTopWidth: 1, borderTopColor: palette.ink3, borderStyle: 'dotted' }} />

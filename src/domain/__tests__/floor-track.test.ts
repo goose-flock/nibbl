@@ -51,8 +51,17 @@ describe('a day on track', () => {
     expect(dayVerdict(facts({ kcal: null }))).toBe('neutral')
     expect(dayVerdict(facts({ target: null }))).toBe('neutral')
     expect(dayVerdict(facts({ atLeast: true }))).toBe('neutral')
-    expect(dayVerdict(facts({ phase: 'open' }))).toBe('neutral')
-    expect(dayVerdict(facts({ phase: 'late' }))).toBe('neutral')
+  })
+  it('today before the evening: "on track so far" may show, the safe-minimum note may not', () => {
+    expect(dayVerdict(facts({ phase: 'open' }))).toBe('on_track')
+    expect(dayVerdict(facts({ phase: 'open', kcal: 400 }))).toBe('neutral')
+    expect(dayVerdict(facts({ phase: 'late', kcal: 400 }))).toBe('below_floor')
+  })
+  it('phaseOf: a clearly low afternoon counts as late, a low morning does not', () => {
+    const at = (h: number) => new Date(2025, 5, 10, h, 0).getTime()
+    expect(phaseOf('2025-06-10', '2025-06-10', at(9), true)).toBe('open')
+    expect(phaseOf('2025-06-10', '2025-06-10', at(16), true)).toBe('late')
+    expect(phaseOf('2025-06-10', '2025-06-10', at(16), false)).toBe('open')
   })
 })
 

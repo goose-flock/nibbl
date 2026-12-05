@@ -29,8 +29,10 @@ describe('the warning when a target is under the safe minimum', () => {
 describe('the quiet lines', () => {
   it('on track has the mark; below the floor has a neutral line without one; neutral has nothing', () => {
     expect(dayNote('on_track', false)).toEqual({ text: 'On track', mark: true })
-    expect(dayNote('below_floor', true)).toEqual({ text: 'Below your safe minimum today.', mark: false })
-    expect(dayNote('below_floor', false)).toEqual({ text: 'Below your safe minimum that day.', mark: false })
+    expect(dayNote('on_track', true)).toEqual({ text: 'On track so far', mark: true })
+    expect(dayNote('below_floor', true, 1200)).toEqual({ text: 'Safe minimum 1,200 kcal', mark: false })
+    expect(dayNote('below_floor', true, 1500)).toEqual({ text: 'Safe minimum 1,500 kcal', mark: false })
+    expect(dayNote('below_floor', false, 1200)).toEqual({ text: 'Below the safe minimum, 1,200 kcal', mark: false })
     expect(dayNote('neutral', false)).toBeNull()
   })
   it('no praise words, emoji or exclamation marks in any of the copy', () => {
@@ -41,6 +43,7 @@ describe('the quiet lines', () => {
   })
   it('the week lines: "4 of 6 days on track", hidden at none; the below count is neutral', () => {
     expect(weekOnTrackLine({ logged: 6, onTrack: 4, belowFloor: 0 })).toBe('4 of 6 days on track')
+    expect(weekOnTrackLine({ logged: 1, onTrack: 1, belowFloor: 0 })).toBe('1 of 1 day on track')
     expect(weekOnTrackLine({ logged: 6, onTrack: 0, belowFloor: 2 })).toBeNull()
     expect(weekBelowLine({ logged: 6, onTrack: 4, belowFloor: 1 })).toBe('1 day below your safe minimum')
     expect(weekBelowLine({ logged: 6, onTrack: 3, belowFloor: 2 })).toBe('2 days below your safe minimum')
@@ -51,7 +54,9 @@ describe('the quiet lines', () => {
     const base = { goal: 'fat_loss' as const, atLeast: false, target: 2000, floor: 1200, today: '2025-06-10', now }
     expect(verdictOfDay({ ...base, kcal: 900, date: '2025-06-09' })).toBe('below_floor')
     expect(verdictOfDay({ ...base, kcal: 1700, date: '2025-06-09' })).toBe('on_track')
-    expect(verdictOfDay({ ...base, kcal: 1700, date: '2025-06-10' })).toBe('neutral') // today, morning
+    expect(verdictOfDay({ ...base, kcal: 1700, date: '2025-06-10' })).toBe('on_track') // today, so far
+    expect(verdictOfDay({ ...base, kcal: 300, date: '2025-06-10' })).toBe('neutral') // today, morning, low
+    expect(verdictOfDay({ ...base, kcal: 900, date: '2025-06-10' })).toBe('neutral') // morning, under the floor but not under half
   })
 })
 
@@ -75,9 +80,9 @@ describe('on the day view', () => {
     await repos.entries.logFood({ date: '2025-06-09', slot: 'lunch', food: oats, quantity: 100 }) // 375, under 1,200
     await repos.entries.logFood({ date: '2025-06-10', slot: 'lunch', food: oats, quantity: 100 })
     expect((await loadToday(repos, { date: '2025-06-08', now: NOW })).track).toEqual({ text: 'On track', mark: true })
-    expect((await loadToday(repos, { date: '2025-06-09', now: NOW })).track).toEqual({ text: 'Below your safe minimum that day.', mark: false })
-    expect((await loadToday(repos, { date: '2025-06-10', now: NOW })).track).toBeNull()
+    expect((await loadToday(repos, { date: '2025-06-09', now: NOW })).track).toEqual({ text: 'Below the safe minimum, 1,200 kcal', mark: false })
+    expect((await loadToday(repos, { date: '2025-06-10', now: NOW })).track).toBeNull() // 375 on a morning: nothing yet
     const evening = new Date(2025, 5, 10, 21, 0).getTime()
-    expect((await loadToday(repos, { date: '2025-06-10', now: evening })).track).toEqual({ text: 'Below your safe minimum today.', mark: false })
+    expect((await loadToday(repos, { date: '2025-06-10', now: evening })).track).toEqual({ text: 'Safe minimum 1,200 kcal', mark: false })
   })
 })

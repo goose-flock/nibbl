@@ -57,7 +57,12 @@ describe('hero', () => {
   })
 
   it('another day drops "today" from the label', () => {
-    expect(heroOf(combineTarget(BASE, []), eaten({ kcal: 100 }), false).label).toBe('Left')
+    expect(heroOf(combineTarget(BASE, []), eaten({ kcal: 100 }), true).label).toBe('Left today')
+  })
+
+  it('another day reads "Ate 435 of 1,800", never "left"', () => {
+    const h = heroOf(combineTarget({ ...BASE, kcal: 1800 }, []), eaten({ kcal: 435 }), false)
+    expect(h).toMatchObject({ label: 'Ate', value: 435, state: 'eaten', line: 'of 1,800 kcal' })
   })
 
   it('compact header: figure, unit and progress', () => {

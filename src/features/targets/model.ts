@@ -6,7 +6,7 @@
  * the goal's default; the optional estimate sheet; water in the chosen unit; the quiet note when macros and calories
  * disagree. No React Native, so vitest runs it.
  */
-import { estimateTarget, isUsableProfile, type ActivityLevel, type Goal, type Profile, type Sex } from '../../domain/estimate'
+import { estimateTarget, fitProteinFat, isUsableProfile, type ActivityLevel, type Goal, type Profile, type Sex } from '../../domain/estimate'
 import { mlToUnit, unitToMl, type WaterUnit } from '../../domain/units'
 import type { Target } from '../../domain/types'
 
@@ -37,8 +37,9 @@ export interface Split { protein_g: number; carbs_g: number; fat_g: number }
 
 /** The default split of `kcal` for a goal: what estimateTarget would give, with the weight when it is known. */
 export function splitFor(kcal: number, goal: Goal, weightKg: number | null): Split {
-  const protein = weightKg ? round5(weightKg * PROTEIN_PER_KG[goal]) : round5((kcal * PROTEIN_SHARE[goal]) / 4)
-  const fat = Math.max(weightKg ? round5(weightKg * 0.6) : 0, round5((kcal * FAT_SHARE[goal]) / 9))
+  const wanted = weightKg ? round5(weightKg * PROTEIN_PER_KG[goal]) : round5((kcal * PROTEIN_SHARE[goal]) / 4)
+  const wantedFat = Math.max(weightKg ? round5(weightKg * 0.6) : 0, round5((kcal * FAT_SHARE[goal]) / 9))
+  const { protein, fat } = fitProteinFat(kcal, wanted, wantedFat)
   const carbs = round5(Math.max(kcal - protein * 4 - fat * 9, 0) / 4)
   return { protein_g: protein, carbs_g: carbs, fat_g: fat }
 }
@@ -132,7 +133,7 @@ export interface EstimateForm {
 export const ACTIVITY_OPTIONS: readonly { value: ActivityLevel; label: string }[] = [
   { value: 'sedentary', label: 'Seated' },
   { value: 'light', label: 'Light' },
-  { value: 'moderate', label: 'Moderate' },
+  { value: 'moderate', label: 'Medium' },
   { value: 'active', label: 'Active' },
 ]
 export const SEX_OPTIONS: readonly { value: Sex; label: string }[] = [
@@ -140,7 +141,7 @@ export const SEX_OPTIONS: readonly { value: Sex; label: string }[] = [
   { value: 'male', label: 'Male' },
 ]
 
-export const ESTIMATE_WEIGHT_NOTE = 'Nibbl keeps this weight on this phone. From the next version it checks your target against your weight each week.'
+export const ESTIMATE_WEIGHT_NOTE = 'Nibbl keeps this weight on this phone.'
 
 export const emptyEstimate = (): EstimateForm => ({ sex: 'female', age: '', heightCm: '', weightKg: '', activity: 'light' })
 

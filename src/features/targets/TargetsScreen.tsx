@@ -119,7 +119,7 @@ export default function TargetsScreen() {
     const p = profileOf(est)
     if (!p || !preview) return
     setProfile(p)
-    // The typed weight is kept in `profile` for the weight trend of the next version.
+    // The typed profile is kept on this phone so the estimate sheet opens filled in.
     await repos.settings.set('profile', { ...p, goal: draft.goal })
     set(withEstimate(draft, preview.target))
     setSheet(null)
@@ -131,8 +131,8 @@ export default function TargetsScreen() {
       <BackSaves active={typed && toTarget(draft, weight) != null && !saving} onBack={() => void save()} />
       <TopBar onBack={back} />
       <View style={{ paddingTop: space[16], gap: space[8] }}>
-        <Label>Target</Label>
-        <ScreenTitle>Your day</ScreenTitle>
+        <Label>You</Label>
+        <ScreenTitle>Daily target</ScreenTitle>
       </View>
       <View style={{ marginTop: space[24] }}>
         <Segmented<GoalChoice> options={GOAL_OPTIONS} value={choiceOf(draft.goal)} onChange={(c) => set(withGoal(draft, c, weight))} accessibilityLabel="Goal" />

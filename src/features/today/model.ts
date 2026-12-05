@@ -45,6 +45,10 @@ export function heroOf(target: EffectiveTarget, eaten: Pick<Totals, 'kcal' | 'in
   if (!target.total) {
     return { label: `Eaten${day}`, value: Math.round(eaten.kcal), state: 'eaten', line: 'No target yet.', askTarget: true }
   }
+  // Another day is over: what was eaten against the target ("Ate 435 of 1,800"), never "left".
+  if (!isToday) {
+    return { label: 'Ate', value: Math.round(eaten.kcal), state: 'eaten', line: `${atLeast ? 'at least ' : ''}of ${thousands(target.total.kcal)} kcal`, askTarget: false }
+  }
   const left = target.total.kcal - eaten.kcal
   const state = left >= 0 ? 'left' : 'over'
   let targetText: string
@@ -271,7 +275,7 @@ export interface Blocks {
   macros: boolean
   water: boolean
   training: boolean
-  /** USUAL NOW: the diary has at least one entry and there is something to offer. */
+  /** USUAL NOW: today only, the diary has at least one entry and there is something to offer. */
   usual: boolean
   /** COMMON AT <SLOT>: only while the diary is empty, in place of usual (today only). */
   common: boolean
@@ -285,7 +289,7 @@ export function blocksOf(o: { entries: number; hasTraining: boolean; usualCount:
     macros: !empty,
     water: true,
     training: o.hasTraining,
-    usual: !empty && o.usualCount > 0,
+    usual: !empty && o.usualCount > 0 && o.isToday,
     common: empty && o.isToday,
     dayList: !empty,
     emptyDay: empty && !o.isToday,
