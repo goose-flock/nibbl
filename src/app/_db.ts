@@ -21,7 +21,7 @@ import { loadGenericIndex, type GenericFile, type GenericIndex } from '../data/g
 import { initOffClient } from '../features/data/offClient'
 import { starterSet } from '../data/starterSet'
 import { applyLook } from '../features/you/applyLook'
-import { lookOf } from '../features/you/look'
+import { readLook } from '../features/you/look'
 
 export interface AppData {
   db: Db
@@ -38,7 +38,7 @@ export function bootstrapData(): Promise<AppData> {
     await seedStarterFoods(repos.foods, repos.settings, starterSet)
     await repos.offCache.prune()
     // The Look (Black by default) is applied before the first screen draws, so there is no flash of the phone's scheme.
-    applyLook(lookOf(await repos.settings.get('look')))
+    applyLook(await readLook(repos.settings))
     initOffClient(repos, (await repos.settings.get('offEnabled')) !== false)
     return { db, repos }
   })()

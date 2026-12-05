@@ -24,7 +24,7 @@ import { LabelButton, NavRow, Name22, ScreenTitle, Section, WrongLine } from '..
 import {
   DELETE_PHRASE, SENT_EMPTY, SENT_FOOTER, SENT_INTRO, SOURCE_LINES, confirmMatches, sentRows, targetValues, trainingOn,
 } from './model'
-import { LOOKS, lookOf, type Look } from './look'
+import { LOOK_KEY, LOOKS, readLook, type Look } from './look'
 import { applyLook } from './applyLook'
 import { iconLabel } from '../appIcons/iconSets'
 import { starterSet } from '../../data/starterSet'
@@ -61,14 +61,14 @@ export default function YouScreen() {
         repos.settings.get('offEnabled'),
         repos.settings.get('waterUnit'),
         listSent(repos),
-        repos.settings.get('look'),
+        readLook(repos.settings),
       ])
       if (g !== gen.current) return
       setBase(b)
       setTraining(trainingOn(stored, goal))
       setLookups(off !== false)
       setUnit(u ?? 'ml')
-      setLook(lookOf(lk))
+      setLook(lk)
       setSent(items)
       setNow(Date.now())
     })()
@@ -99,7 +99,7 @@ export default function YouScreen() {
   const pickLook = async (l: Look) => {
     setLook(l)
     applyLook(l)
-    await repos.settings.set('look', l)
+    await repos.settings.set(LOOK_KEY, l)
   }
 
   const setWaterUnit = async (u: WaterUnit) => {
@@ -257,7 +257,7 @@ export default function YouScreen() {
             accessible={false}
             style={{ marginTop: space[32], borderTopWidth: 1, borderTopColor: palette.hair, paddingTop: space[16] }}
           >
-            <FlockAbout app="nibbl" version={version} />
+            <FlockAbout app="nibbl" version={version} hasAccount={false} />
           </Pressable>
         </>
       ) : null}
